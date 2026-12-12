@@ -288,6 +288,34 @@
     }).catch(function () { /* rules may deny — non-blocking */ });
   }
 
+  // ── WhatsApp "Reserve" clicks → Firestore `reserve_clicks` ──
+  // Any link with data-cnd-reserve="<where>" (plus optional data-dish-id /
+  // data-cook-uid) is counted once per dish per browser-tab session. Reservations
+  // happen in WhatsApp, so this is the only demand signal the site can see.
+  function cut(v, n) { return String(v || '').slice(0, n); }
+  function logReserveClick(source, dishId, cookUid) {
+    var key = 'cnd_reserve_' + source + '_' + dishId + '_' + cookUid;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
+    Promise.all([
+      import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js')
+    ]).then(function (mods) {
+      var appMod = mods[0], fs = mods[1];
+      var apps = appMod.getApps();
+      var app = apps.length ? apps[0] : appMod.initializeApp(FB_CONFIG);
+      var db = fs.getFirestore(app);
+      return fs.addDoc(fs.collection(db, 'reserve_clicks'), {
+        source: cut(source, 30), dishId: cut(dishId, 64), cookUid: cut(cookUid, 128),
+        page: cut(location.pathname, 200), ts: fs.serverTimestamp()
+      });
+    }).catch(function () { /* non-blocking */ });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a[data-cnd-reserve]');
+    if (!a) return;
+    logReserveClick(a.getAttribute('data-cnd-reserve'), a.getAttribute('data-dish-id'), a.getAttribute('data-cook-uid'));
+  }, true);
+
   function onReady(fn) { if (document.readyState !== 'loading') fn(); else document.addEventListener('DOMContentLoaded', fn); }
   onReady(function () {
     injectCSS();

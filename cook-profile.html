@@ -699,6 +699,10 @@
       modalWaBtn.href = cookPhone
         ? 'https://wa.me/' + cookPhone + '?text=' + reserveMsg
         : 'https://wa.me/?text=' + shareMsg;
+      if (cookPhone) {
+        modalWaBtn.setAttribute('data-cnd-reserve', 'profile-popup');
+        modalWaBtn.setAttribute('data-cook-uid', uid || '');
+      }
     }
 
     // Store for copy function
@@ -779,7 +783,7 @@
         } else if (cookPhone) {
           const num = cookPhone.replace(/\D/g,'');
           const msg = encodeURIComponent('Hi! I saw your ' + (dish.dishName || 'dish') + ' on CookNextDoor — is it still available?');
-          actionHtml = `<a href="https://wa.me/${num}?text=${msg}" target="_blank" rel="noopener"
+          actionHtml = `<a href="https://wa.me/${num}?text=${msg}" target="_blank" rel="noopener" data-cnd-reserve="profile-dish" data-dish-id="${dishId}" data-cook-uid="${escHtml(dish.cookUid || '')}"
             style="display:inline-flex;align-items:center;gap:6px;background:#25D366;color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.78rem;padding:8px 14px;border-radius:100px;text-decoration:none;margin-top:10px;">
             ${_t('profile.reserveWABtn', '💬 Reserve via WhatsApp')}</a>`;
         }
@@ -949,6 +953,9 @@
         const num = phone.replace(/\D/g, '');
         const msg = encodeURIComponent('Hi! I saw your ' + (d.dishName || 'dish') + ' on CookNextDoor — is it still available?');
         waEl.href = 'https://wa.me/' + num + '?text=' + msg;
+        waEl.setAttribute('data-cnd-reserve', 'dish-popup');
+        waEl.setAttribute('data-dish-id', dishId || '');
+        waEl.setAttribute('data-cook-uid', d.cookUid || '');
       } else if (waEl) {
         waEl.style.display = 'none';
       }
