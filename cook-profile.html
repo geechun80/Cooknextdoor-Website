@@ -167,7 +167,7 @@
 
 <!-- Nav -->
 <nav>
-  <a class="nav__logo" href="index.html"><img src="brand_assets/logo.png?v=20260417" alt="CookNextDoor"/></a>
+  <a class="nav__logo" href="index.html"><img src="brand_assets/logo-nav.png?v=20261213" alt="CookNextDoor"/></a>
   <a class="nav__back" href="index.html" data-i18n="profile.navBack">← Home</a>
 </nav>
 
@@ -278,6 +278,7 @@
   <!-- Owner quick-action panel (shown only to the cook themselves) -->
   <div id="owner-panel" style="display:none;background:rgba(227,239,38,0.07);border:1.5px solid rgba(227,239,38,0.25);border-radius:20px;padding:20px 24px;margin-bottom:16px;">
     <div data-i18n="profile.dashTitle" style="font-family:'Poppins',sans-serif;font-weight:700;font-size:0.78rem;color:var(--orange);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:14px;">👨‍🍳 Your cook dashboard</div>
+    <div id="owner-nodish-note" style="display:none;background:rgba(227,239,38,0.12);border:1px solid rgba(227,239,38,0.35);border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:0.84rem;color:rgba(255,255,255,0.85);"></div>
     <div style="display:flex;flex-direction:column;gap:10px;">
       <a href="cook-list-dish.html" data-i18n="profile.addDish" style="display:flex;align-items:center;justify-content:center;gap:8px;background:var(--orange);color:#06231D;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.95rem;padding:14px 20px;border-radius:14px;text-decoration:none;transition:transform 0.2s;box-shadow:0 4px 16px rgba(227,239,38,0.25);" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
         🍽️ Add New Dish
@@ -732,6 +733,20 @@
       const activeDocs = snap.docs
         .filter(d => d.data().isActive !== false)
         .sort((a, b) => (b.data().createdAt?.seconds || 0) - (a.data().createdAt?.seconds || 0));
+      // Owner nudge: no dish neighbors can see (none listed, or every pickup date passed)
+      {
+        const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });
+        const upcoming = activeDocs.filter(d => !d.data().pickupDate || d.data().pickupDate >= today).length;
+        const note = document.getElementById('owner-nodish-note');
+        if (note && upcoming === 0) {
+          const _tn = (k, fb) => (window.CND_i18n && window.CND_i18n.t && window.CND_i18n.t(k) !== k ? window.CND_i18n.t(k) : fb);
+          note.setAttribute('data-i18n', activeDocs.length === 0 ? 'profile.noDishNote' : 'profile.allPastNote');
+          note.textContent = activeDocs.length === 0
+            ? _tn('profile.noDishNote', "You haven't listed a dish yet, so neighbors can't find you. Tap Add New Dish below — it takes about a minute.")
+            : _tn('profile.allPastNote', 'All your pickup dates have passed. Tap Edit on a dish to set a new date, or add a new dish.');
+          note.style.display = 'block';
+        }
+      }
       if (activeDocs.length === 0) return; // no listings — section stays hidden
 
       const card = document.getElementById('prof-listings-card');

@@ -758,7 +758,7 @@
 <!-- ── Nav ─────────────────────────────────────────────────── -->
 <nav id="mainNav">
   <div class="nav__inner">
-    <a class="nav__logo" href="index.html"><img src="brand_assets/logo.png?v=20260417" alt="CookNextDoor" style="width:115px;height:72px;object-fit:contain;display:block;"/></a>
+    <a class="nav__logo" href="index.html"><img src="brand_assets/logo-nav.png?v=20261213" alt="CookNextDoor" style="width:115px;height:72px;object-fit:contain;display:block;"/></a>
     <div class="nav__links">
       <a href="#listings" data-i18n="nav.browse">Browse food</a>
       <a href="#how" data-i18n="nav.howItWorks">How it works</a>
@@ -868,12 +868,12 @@
         <div class="sticker sticker--white  sticker--3" data-i18n="index.sticker3">🤝 Self pickup</div>
         <div class="food-info-card fic--top">
           <img class="fic__thumb" src="food_images/nasi-briyani-mutton.jpg" alt="Nasi Briyani" loading="lazy" />
-          <div><div class="fic__label" data-i18n="index.ficLabel1">Nasi Briyani</div><div class="fic__sub">0.3 km · Auntie Siti</div></div>
+          <div><div class="fic__label" data-i18n="index.ficLabel1">Nasi Briyani</div><div class="fic__sub" data-i18n="index.ficSub1">Home-cooked · self pickup</div></div>
           <div class="fic__price">$5</div>
         </div>
         <div class="food-info-card fic--bot">
           <img class="fic__thumb" src="food_images/singapore-laksa.jpg" alt="Singapore Laksa" loading="lazy" />
-          <div><div class="fic__label" data-i18n="index.ficLabel2">Singapore Laksa</div><div class="fic__sub">0.6 km · Uncle Tan</div></div>
+          <div><div class="fic__label" data-i18n="index.ficLabel2">Singapore Laksa</div><div class="fic__sub" data-i18n="index.ficSub2">Home-cooked · within 1 km</div></div>
           <div class="fic__price">$4</div>
         </div>
       </div>
@@ -1102,7 +1102,7 @@
   <div class="cnd-vid-row">
     <button class="cnd-vid-btn" onclick="cndOpenVid('Xpl1-o4ZUxI')">
       <div class="cnd-vid-thumb">
-        <img src="https://img.youtube.com/vi/Xpl1-o4ZUxI/maxresdefault.jpg" alt="Eater guide">
+        <img src="https://img.youtube.com/vi/Xpl1-o4ZUxI/mqdefault.jpg" alt="Eater guide" width="72" height="44">
         <div class="cnd-vid-play"><div class="cnd-vid-play-inner"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
         <div class="cnd-yt-badge">YT</div>
       </div>
@@ -1110,7 +1110,7 @@
     </button>
     <button class="cnd-vid-btn" onclick="cndOpenVid('QD4JWVQBfgI')">
       <div class="cnd-vid-thumb">
-        <img src="https://img.youtube.com/vi/QD4JWVQBfgI/maxresdefault.jpg" alt="Cook guide">
+        <img src="https://img.youtube.com/vi/QD4JWVQBfgI/mqdefault.jpg" alt="Cook guide" width="72" height="44">
         <div class="cnd-vid-play"><div class="cnd-vid-play-inner"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
         <div class="cnd-yt-badge">YT</div>
       </div>
@@ -1118,7 +1118,7 @@
     </button>
     <button class="cnd-vid-btn" onclick="cndOpenVid('Jc9ULZJxG8w')">
       <div class="cnd-vid-thumb">
-        <img src="https://img.youtube.com/vi/Jc9ULZJxG8w/maxresdefault.jpg" alt="Watch intro">
+        <img src="https://img.youtube.com/vi/Jc9ULZJxG8w/mqdefault.jpg" alt="Watch intro" width="72" height="44">
         <div class="cnd-vid-play"><div class="cnd-vid-play-inner"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
         <div class="cnd-yt-badge">YT</div>
       </div>
@@ -1252,19 +1252,18 @@
         <div class="t-img t-img--sm2">
           <img src="food_images/nasi-lemak.jpg" alt="Nasi Lemak" loading="lazy" />
         </div>
-        <div class="t-sold"><div class="t-sold__num">5</div><div class="t-sold__label" data-i18n="index.portionsSold">portions sold</div></div>
-        <div class="t-time"><div class="t-time__icon">⚡</div><div><div class="t-time__label" data-i18n="index.soldOut">Sold out in 15 min</div><div class="t-time__sub" data-i18n="index.earningsKept">100% earnings kept</div></div></div>
+        <div class="t-sold"><div class="t-sold__num">5</div><div class="t-sold__label" data-i18n="index.portionsSold">extra portions</div></div>
+        <div class="t-time"><div class="t-time__icon">⚡</div><div><div class="t-time__label" data-i18n="index.soldOut">Posted in about a minute</div><div class="t-time__sub" data-i18n="index.earningsKept">100% earnings kept</div></div></div>
       </div>
       <div class="testimonial__text fade-up" style="transition-delay:0.2s">
-        <div class="tag" data-i18n="index.realStoryTag">Real story</div>
+        <div class="tag" data-i18n="index.realStoryTag">Example listing</div>
         <h2 data-i18n-html="index.realStoryH2">Real food.<br/>Real neighbors.<br/>Real impact.</h2>
         <div class="quote-card">
-          <div class="quote-stars">★★★★★</div>
-          <p data-i18n="index.quoteText">"I cooked extra curry for 5 people, posted it on CookNextDoor, and sold out in 15 minutes. My neighbors loved it and I made enough to cover ingredients — plus a little extra. No apps, no drivers, just real people."</p>
+          <p data-i18n="index.quoteText">Cook 5 extra portions of the curry you were making anyway, and post it in about a minute. Neighbors within 1 km message you on WhatsApp, pick it up at your door, and pay you by PayNow, PayLah or cash. You keep every dollar.</p>
         </div>
         <div class="quote-author">
-          <div class="quote-avatar">👩</div>
-          <div><strong data-i18n="index.quoteAuthor">Auntie Siti, Tampines</strong><span data-i18n="index.quoteMeta">Home cook · Listed 3× this week</span></div>
+          <div class="quote-avatar">🍳</div>
+          <div><strong data-i18n="index.quoteAuthor">How a listing works</strong><span data-i18n="index.quoteMeta">An example · your kitchen, your price</span></div>
         </div>
       </div>
     </div>
@@ -2066,7 +2065,7 @@
   <div class="container">
     <div class="footer__inner">
       <div class="footer__brand">
-        <img src="brand_assets/logo.png?v=20260417" alt="CookNextDoor" style="width:115px;height:72px;object-fit:contain;display:block;"/>
+        <img src="brand_assets/logo-nav.png?v=20261213" alt="CookNextDoor" style="width:115px;height:72px;object-fit:contain;display:block;"/>
         <p data-i18n="footer.tagline">A free hyperlocal platform where neighborhood home cooks share extra food with people just around the corner.</p>
       </div>
       <div class="footer__col"><h4 data-i18n="footer.product">Product</h4><ul><li><a href="#how" data-i18n="footer.howItWorks">How it works</a></li><li><a href="user-auth.html" data-i18n="footer.findFood">Find food</a></li><li><a href="cook-register.html" data-i18n="footer.startCooking">Start cooking</a></li><li><a href="food-mood.html" data-i18n="footer.foodMood">🎭 Food Mood</a></li><li><a href="news.html" data-i18n="footer.news">📰 News</a></li><li><a href="meetup-guide.html" data-i18n="footer.meetupGuide">Meetup guide</a></li></ul></div>

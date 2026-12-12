@@ -224,7 +224,7 @@
 
 <!-- Top bar -->
 <div class="topbar">
-  <a class="topbar__logo" href="index.html"><img src="brand_assets/logo.png?v=20260417" alt="CookNextDoor" style="width:115px;height:72px;object-fit:contain;display:block;"/></a>
+  <a class="topbar__logo" href="index.html"><img src="brand_assets/logo-nav.png?v=20261213" alt="CookNextDoor" style="width:115px;height:72px;object-fit:contain;display:block;"/></a>
   <a class="topbar__back" href="index.html" data-i18n="guide.backHome">← Back to home</a>
 </div>
 
@@ -688,6 +688,11 @@
       <div style="font-size:0.8rem;color:#78350F;margin-bottom:10px;">Neighbors cannot see your listing. Tap below to reactivate your profile.</div>
       <button onclick="reactivateProfile()" style="background:var(--lime,#E3EF26);border:none;border-radius:8px;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.85rem;color:#06231D;padding:9px 18px;cursor:pointer;width:100%;">✅ Reactivate my profile</button>
     </div>
+    <div id="ex-nodish-panel" style="display:none;background:#F5FAF7;border:1.5px solid #076653;border-radius:14px;padding:16px;margin-bottom:16px;text-align:left;">
+      <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:0.92rem;color:#06231D;margin-bottom:4px;" id="ex-nodish-title">You haven't listed a dish yet</div>
+      <div style="font-size:0.82rem;color:#3f5a52;margin-bottom:12px;" id="ex-nodish-sub">Neighbors can't find you until you do. Listing one takes about a minute.</div>
+      <a href="cook-list-dish.html" class="btn-primary" style="display:block;text-align:center;text-decoration:none;">🍽️ List a dish →</a>
+    </div>
     <a id="ex-profile-link" href="cook-profile.html" class="btn-primary" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px;">👀 View your live profile →</a>
     <a href="cook-list-dish.html" style="display:block;text-align:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.88rem;color:var(--orange);text-decoration:none;margin-bottom:10px;">🍽️ List a new dish</a>
     <a href="meetup-guide.html" style="display:block;text-align:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.88rem;color:var(--orange);text-decoration:none;margin-bottom:16px;">📋 Pickup guide</a>
@@ -701,13 +706,13 @@
     <div class="success-card">
       <div class="success-icon">🎉</div>
       <div class="success-title">You're now a CookNextDoor cook!</div>
-      <div class="success-sub">Your profile is live. Neighbors within 1 km can now discover and reserve your food. Here's what happens next:</div>
+      <div class="success-sub">Your profile is set up. Now add your first dish — that's what neighbors within 1 km see and reserve. It takes about a minute.</div>
       <div class="next-steps">
         <div class="next-step">
           <div class="next-step__icon">📱</div>
           <div>
-            <div class="next-step__title">You'll get notified when someone reserves</div>
-            <div class="next-step__sub">We'll SMS and email you with the buyer's name and pickup time request</div>
+            <div class="next-step__title">Neighbors message you on WhatsApp</div>
+            <div class="next-step__sub">When someone wants your dish, they tap Reserve and message your number directly</div>
           </div>
         </div>
         <div class="next-step">
@@ -732,8 +737,8 @@
           </div>
         </div>
       </div>
-      <a id="cook-profile-link" href="cook-profile.html" class="btn-primary" style="display:block;text-align:center;text-decoration:none;margin-bottom:12px;">👀 View your live profile →</a>
-      <a href="cook-list-dish.html" style="display:block;text-align:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.88rem;color:var(--orange);text-decoration:none;margin-bottom:10px;">🍽️ List your first dish</a>
+      <a href="cook-list-dish.html" class="btn-primary" style="display:block;text-align:center;text-decoration:none;margin-bottom:12px;">🍽️ List your first dish →</a>
+      <a id="cook-profile-link" href="cook-profile.html" style="display:block;text-align:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.88rem;color:var(--orange);text-decoration:none;margin-bottom:10px;">👀 View your profile</a>
       <a href="meetup-guide.html" style="display:block;text-align:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.88rem;color:var(--orange);text-decoration:none;margin-bottom:10px;">📋 Read the pickup guide</a>
       <a href="index.html" style="display:block;text-align:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.88rem;color:rgba(255,255,255,0.45);text-decoration:none;">← Back to home</a>
     </div>
@@ -750,7 +755,8 @@
   } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
   import {
     initializeFirestore, persistentLocalCache,
-    doc, setDoc, getDoc, serverTimestamp, waitForPendingWrites
+    doc, setDoc, getDoc, serverTimestamp, waitForPendingWrites,
+    collection, query, where, getDocs
   } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
   const firebaseConfig = {
@@ -967,6 +973,18 @@
       // Set profile link with uid param (also stored on window for the click handler)
       window._cndUid = user.uid;
       document.getElementById('ex-profile-link').href = 'cook-profile.html?uid=' + user.uid;
+      // Nudge cooks who have no dish neighbors can see (none listed, or every pickup date passed)
+      getDocs(query(collection(db, 'dishes'), where('cookUid', '==', user.uid))).then(snap => {
+        const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });
+        const active = snap.docs.map(d => d.data()).filter(d => d.isActive !== false);
+        const upcoming = active.filter(d => !d.pickupDate || d.pickupDate >= today);
+        if (upcoming.length) return;
+        if (active.length) {
+          document.getElementById('ex-nodish-title').textContent = 'All your pickup dates have passed';
+          document.getElementById('ex-nodish-sub').textContent = 'Your dishes show as past to neighbors. Add a new dish, or edit a date from your profile.';
+        }
+        document.getElementById('ex-nodish-panel').style.display = 'block';
+      }).catch(() => {});
       // Re-sync profile to Firestore server (in case it was only saved to local IndexedDB)
       try {
         await setDoc(doc(db, 'cooks', user.uid), { ...data, _syncedAt: serverTimestamp() }, { merge: true });
