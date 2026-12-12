@@ -32,7 +32,7 @@ function print(title, rows, keyFn) {
 }
 
 (async () => {
-  console.log(since ? 'Last ' + days + ' days (since ' + since.toISOString().slice(0, 10) + ')' : 'All time');
+  console.log(since ? 'Last ' + days + ' days (since ' + since.toLocaleString('en-SG', { timeZone: 'Asia/Singapore', dateStyle: 'medium', timeStyle: 'short' }) + ')' : 'All time');
 
   const [reserves, visits, refs, aff, dishes, cooks] = await Promise.all([
     load('reserve_clicks'), load('traffic_sources'), load('referrals'), load('affiliate_clicks'),
