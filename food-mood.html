@@ -16,6 +16,17 @@
   <link rel="alternate" hreflang="x-default" href="https://cooknextdoor.org/food-mood.html" />
   <meta property="og:locale:alternate" content="zh_CN" />
   <title>Food Mood – CookNextDoor</title>
+  <!-- Share preview (WhatsApp, Facebook, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CookNextDoor" />
+  <meta property="og:title" content="Food Mood – CookNextDoor" />
+  <meta property="og:description" content="Not sure what to eat? Try Food Mood — tell us your vibe and we'll suggest the perfect home-cooked dish from your neighbourhood." />
+  <meta property="og:url" content="https://cooknextdoor.org/food-mood.html" />
+  <meta property="og:image" content="https://cooknextdoor.org/brand_assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
@@ -1041,7 +1052,10 @@ const _origBuildResults = buildResults;
 window.buildResults = function(data) {
   // Find matching live dishes for this mood
   const moodKey = selectedMood ? selectedMood.key : 'happy';
+  // Skip dishes whose pickup date has passed (Singapore time) — this card says "fresh"
+  const todaySG = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });
   const matched = _liveListings
+    .filter(d => !(d.pickupDate && d.pickupDate < todaySG))
     .filter(d => matchesMood(d, moodKey))
     .map(firestoreDishToResult)
     .slice(0, 2); // blend at most 2 live dishes into top results

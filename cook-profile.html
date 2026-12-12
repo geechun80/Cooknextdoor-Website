@@ -14,6 +14,17 @@
   <meta http-equiv="Expires" content="0"/>
   <meta name="description" content="View this cook's profile, dishes, and reviews on CookNextDoor — Singapore and Malaysia's hyperlocal home-cooking community."/>
   <title>Cook Profile – CookNextDoor</title>
+  <!-- Share preview (WhatsApp, Facebook, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CookNextDoor" />
+  <meta property="og:title" content="Cook Profile – CookNextDoor" />
+  <meta property="og:description" content="View this cook's profile, dishes, and reviews on CookNextDoor — Singapore and Malaysia's hyperlocal home-cooking community." />
+  <meta property="og:url" content="https://cooknextdoor.org/cook-profile.html" />
+  <meta property="og:image" content="https://cooknextdoor.org/brand_assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
@@ -206,7 +217,7 @@
 
   <!-- Live dish listings -->
   <div class="info-card" id="prof-listings-card" style="display:none;">
-    <h3 data-i18n="profile.availableNowH3">🍽️ Available now</h3>
+    <h3 id="prof-dishes-h3" data-i18n="profile.availableNowH3">🍽️ Available now</h3>
     <div id="prof-listings-list"></div>
   </div>
 
@@ -737,7 +748,14 @@
 
         const dateStr    = fmtDate(dish.pickupDate);
         const timeStr    = fmtTime(dish.pickupTime);
-        const pickupLine = [dateStr, timeStr].filter(Boolean).join(' · ');
+        // Flag a pickup date that has passed (Singapore time); tell the owner how to fix it
+        const todaySG    = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });
+        const isPast     = !!(dish.pickupDate && dish.pickupDate < todaySG);
+        const _tp        = (k, fb) => (window.CND_i18n && window.CND_i18n.t && window.CND_i18n.t(k) !== k ? window.CND_i18n.t(k) : fb);
+        const pastNote   = !isPast ? '' : window._isOwner
+          ? _tp('profile.pastPickupOwner', 'pickup date passed — tap Edit to set a new one')
+          : _tp('profile.pastPickup', 'pickup date passed');
+        const pickupLine = [dateStr, timeStr, pastNote].filter(Boolean).join(' · ');
         const portions   = dish.portions || '';
         const dietary    = Array.isArray(dish.dietary) && dish.dietary.length
           ? dish.dietary.map(t => `<span style="background:rgba(227,239,38,0.10);border:1px solid rgba(227,239,38,0.20);color:#E3EF26;font-size:0.68rem;font-family:Poppins,sans-serif;font-weight:600;padding:2px 8px;border-radius:100px;">${escHtml(t)}</span>`).join(' ')
@@ -787,6 +805,15 @@
         list.appendChild(row);
       });
 
+      // If every pickup date has passed, "Available now" would be wrong
+      const _today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });
+      const allPast = activeDocs.every(d => d.data().pickupDate && d.data().pickupDate < _today);
+      const h3 = document.getElementById('prof-dishes-h3');
+      if (h3 && allPast) {
+        h3.setAttribute('data-i18n', 'profile.recentDishesH3');
+        const _th = (window.CND_i18n && window.CND_i18n.t) ? window.CND_i18n.t('profile.recentDishesH3') : '';
+        h3.textContent = (_th && _th !== 'profile.recentDishesH3') ? _th : '🍽️ Recent dishes';
+      }
       card.style.display = 'block';
     } catch(err) {
       console.warn('loadCookDishes error:', err.message);

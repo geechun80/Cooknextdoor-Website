@@ -21,6 +21,8 @@
   <meta property="og:title" content="CookNextDoor – Home-Cooked Food From Your Neighbours" />
   <meta property="og:description" content="Find home-cooked meals within 1 km in Singapore and Malaysia. Self-pickup, direct payment, zero commission. Join your neighbourhood." />
   <meta property="og:image" content="https://cooknextdoor.org/brand_assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:site_name" content="CookNextDoor" />
   <meta property="og:locale" content="en_SG" />
   <meta property="og:locale:alternate" content="zh_CN" />
@@ -691,6 +693,8 @@
     .food-card__dietary{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;}
     .food-card__tag{font-size:0.62rem;font-family:'Poppins',sans-serif;font-weight:600;padding:2px 8px;border-radius:100px;background:rgba(7,102,83,0.12);color:#3d9977;border:1px solid rgba(7,102,83,0.22);}
     .food-card__pickup{font-size:0.72rem;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:4px;}
+    .food-card--past .food-card__img img{filter:grayscale(0.6) brightness(0.85);}
+    .food-card__past{position:absolute;bottom:10px;left:10px;z-index:2;background:rgba(6,35,29,0.88);color:#E3EF26;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.66rem;padding:4px 10px;border-radius:100px;max-width:calc(100% - 24px);}
     .food-card__wa{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#25D366;text-decoration:none;font-size:1rem;transition:transform 0.2s;flex-shrink:0;}
     .food-card__wa:hover{transform:scale(1.12);}
 
@@ -2501,9 +2505,19 @@
   }
 
   // ── Build a single food card ──────────────────────────
+  // A dish whose pickup date is before today (Singapore time) is past.
+  // Dishes with no pickup date are never treated as past.
+  function isPastPickup(d) {
+    if (!d || !d.pickupDate || d.isDemo) return false;
+    const todaySG = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });
+    return d.pickupDate < todaySG;
+  }
+  window.cndIsPastPickup = isPastPickup;
+
   function buildCard(d) {
     const card = document.createElement('div');
-    card.className = 'food-card';
+    const past = isPastPickup(d);
+    card.className = 'food-card' + (past ? ' food-card--past' : '');
     const dest = d.cookUid
       ? 'cook-profile.html?uid=' + d.cookUid + (d.id && !d.isDemo ? '&dish=' + d.id : '')
       : 'user-auth.html';
@@ -2515,7 +2529,10 @@
       });
     }
     const imgSrc  = d.imageUrl || 'food_images/nasi-lemak.jpg';
-    const badge   = d.portions ? '<div class="food-card__badge">' + d.portions.replace(' portions','') + ' left</div>' : '';
+    const _ti     = (k, fb) => (window.CND_i18n && window.CND_i18n.t && window.CND_i18n.t(k) !== k ? window.CND_i18n.t(k) : fb);
+    const badge   = past
+      ? '<div class="food-card__past">' + _ti('index.pastPickup', 'Past pickup · ask for next batch') + '</div>'
+      : (d.portions ? '<div class="food-card__badge">' + d.portions.replace(' portions','') + ' left</div>' : '');
     const demoTag = d.isDemo   ? '<div style="position:absolute;top:8px;left:8px;background:rgba(0,0,0,0.55);color:#fff;font-size:0.6rem;font-family:Poppins,sans-serif;font-weight:700;padding:3px 7px;border-radius:100px;letter-spacing:0.05em;">DEMO</div>' : '';
     const dist    = distLabel(d);
     const rating  = d.avgRating ? ' <span style="color:#F59E0B;font-size:0.70rem;">★ ' + Number(d.avgRating).toFixed(1) + '</span>' : '';
@@ -2607,6 +2624,9 @@
         return da - db;
       });
     }
+
+    // Upcoming pickups first; past ones keep their order but move to the end
+    filtered = filtered.filter(d => !isPastPickup(d)).concat(filtered.filter(d => isPastPickup(d)));
 
     grid.innerHTML = '';
     const isEmpty = filtered.length === 0 && (window._searchTerm || window._activeCategory !== 'All');
