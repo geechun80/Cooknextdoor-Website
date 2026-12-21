@@ -30,3 +30,6 @@ screenshots/
 chatbot/
 Cooknextdoor-Website/
 reviews/
+
+# Next.js build/dev cache (never commit: it captured an API key in 2026)
+.next/
