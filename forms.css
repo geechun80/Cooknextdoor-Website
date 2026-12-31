@@ -58,3 +58,9 @@ body #cnd-chatbot-toggle{background:#076653;box-shadow:0 4px 16px rgba(6,35,29,.
 @media(min-width:761px){.auth-layout{min-height:calc(100vh - 72px)}}
 @media(max-width:560px){.topbar__back[href="index.html"]{display:none}.topbar__back{white-space:nowrap;font-size:.86rem}}
 @media(max-width:560px){.topbar:has(.topbar__back[href="cook-register.html"]) .topbar__logo{font-size:0;gap:0}}
+.action-links a:not(.btn-primary),.action-links button:not(.btn-primary),.action-link:not(.btn-primary){color:#076653!important;text-decoration:underline;text-underline-offset:3px;font-size:.95rem}
+.success-sub,.next-step__sub{color:#40584F!important;font-size:.92rem}
+.badge-paid{color:#06231D}
+.day-chip:hover:not(.selected){color:#076653;border-color:#076653}
+.auth-right a:not([class]){color:#076653!important;text-decoration:underline!important}
+.divider,.divider span{color:#40584F}
