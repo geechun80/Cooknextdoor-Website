@@ -375,11 +375,11 @@
         <input class="form-control" id="inp-pickup-date" type="date"/>
       </div>
       <div class="form-group">
-        <label>Ready for pickup by</label>
+        <label>Pickup time</label>
         <input class="form-control" id="inp-pickup-time" type="time" value="12:00"/>
       </div>
     </div>
-    <div class="helper" style="margin-top:-16px;margin-bottom:22px;">Buyers within 1 km will see this date and time on your listing.</div>
+    <div class="helper" style="margin-top:-16px;margin-bottom:22px;">Neighbours see this date and time. Once it passes, your dish closes for reservations.</div>
 
     <!-- Dietary -->
     <div class="form-group">
@@ -654,10 +654,35 @@ function validateStep(step) {
       document.getElementById('inp-portions')?.focus();
       return false;
     }
+    const date = document.getElementById('inp-pickup-date')?.value;
+    const time = document.getElementById('inp-pickup-time')?.value;
+    if (!date || !time) {
+      showStepError('Please choose a pickup date and time.');
+      document.getElementById(date ? 'inp-pickup-time' : 'inp-pickup-date')?.focus();
+      return false;
+    }
+    if (new Date(`${date}T${time}:00+08:00`) <= new Date()) {
+      showStepError('That pickup time has already passed. Please choose a later time or another day.');
+      document.getElementById('inp-pickup-time')?.focus();
+      return false;
+    }
     hideStepError();
     return true;
   }
   return true;
+}
+
+// Starting pickup slot, Singapore time: about 2 hours from now, or noon tomorrow if that is after 9 pm
+function setDefaultPickup() {
+  const sg = d => d.toLocaleString('sv-SE', { timeZone: 'Asia/Singapore' }); // 2026-12-31 14:39:00
+  const now = new Date();
+  let [day, time] = sg(new Date(now.getTime() + 2 * 3600e3)).split(' ');
+  const today = sg(now).slice(0, 10), hour = +time.slice(0, 2);
+  if (day !== today || hour > 21) { day = sg(new Date(now.getTime() + 24 * 3600e3)).slice(0, 10); time = '12:00'; }
+  else time = hour < 10 ? '12:00' : time.slice(0, 2) + ':00';
+  const el = document.getElementById('inp-pickup-date');
+  el.min = today; el.value = day;
+  document.getElementById('inp-pickup-time').value = time;
 }
 
 function showStepError(msg) {
@@ -790,8 +815,7 @@ function resetDishForm() {
   document.getElementById('dishNameInput').value = '';
   document.getElementById('inp-price').value = '';
   document.getElementById('inp-portions').value = '';
-  document.getElementById('inp-pickup-date').value = '';
-  document.getElementById('inp-pickup-time').value = '12:00';
+  setDefaultPickup();
   document.getElementById('inp-description').value = '';
   document.querySelectorAll('#step-1 .chip').forEach(c => c.classList.remove('selected'));
   const thumbs = document.getElementById('foodThumbs');
@@ -1157,16 +1181,7 @@ function updateProgress(step) {
 
 /* ── Init ── */
 buildLibGrid('All');
-// Default pickup date to today
-(function() {
-  const d = new Date();
-  const yyyy = d.getFullYear();
-  const mm = String(d.getMonth()+1).padStart(2,'0');
-  const dd = String(d.getDate()).padStart(2,'0');
-  const el = document.getElementById('inp-pickup-date');
-  if (el) el.value = yyyy+'-'+mm+'-'+dd;
-  el.min = yyyy+'-'+mm+'-'+dd; // can't pick past dates
-})();
+setDefaultPickup();
 </script>
 <!-- Firebase — save dish to Firestore -->
 <script type="module">

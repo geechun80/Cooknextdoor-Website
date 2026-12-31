@@ -482,7 +482,7 @@
   window.renderFood = function () {
     const t = window.homeT;
     const open = dishes.filter(isOpen).sort((a, b) => (at(a) || Infinity) - (at(b) || Infinity));
-    const past = dishes.filter(d => !isOpen(d)).sort((a, b) => at(b) - at(a)).slice(0, 3);
+    const past = dishes.filter(d => !isOpen(d)).sort((a, b) => at(b) - at(a)).slice(0, 6);
     $('foodH').textContent = t(open.length ? 'openH' : 'noneH');
     $('foodP').textContent = t(open.length ? 'openP' : 'noneP');
     $('heroBtn').textContent = t(open.length ? 'seeFood' : 'tellMe');

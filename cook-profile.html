@@ -389,6 +389,9 @@
 
 <!-- Firebase SDK -->
 <script type="module">
+  // True once a dish's pickup date and time (Singapore) has gone. No date means it stays open.
+  const pickupGone = (date, time) => !!date && new Date(`${date}T${/^\d\d:\d\d$/.test(time) ? time : '23:59'}:00+08:00`) < new Date();
+
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import { getFirestore, doc, getDoc, updateDoc, deleteField, collection, query, where, orderBy, getDocs, addDoc, serverTimestamp }
     from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -736,8 +739,7 @@
         .sort((a, b) => (b.data().createdAt?.seconds || 0) - (a.data().createdAt?.seconds || 0));
       // Owner nudge: no dish neighbors can see (none listed, or every pickup date passed)
       {
-        const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });
-        const upcoming = activeDocs.filter(d => !d.data().pickupDate || d.data().pickupDate >= today).length;
+        const upcoming = activeDocs.filter(d => !pickupGone(d.data().pickupDate, d.data().pickupTime)).length;
         const note = document.getElementById('owner-nodish-note');
         if (note && upcoming === 0) {
           const _tn = (k, fb) => (window.CND_i18n && window.CND_i18n.t && window.CND_i18n.t(k) !== k ? window.CND_i18n.t(k) : fb);
@@ -769,8 +771,7 @@
         const dateStr    = fmtDate(dish.pickupDate);
         const timeStr    = fmtTime(dish.pickupTime);
         // Flag a pickup date that has passed (Singapore time); tell the owner how to fix it
-        const todaySG    = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });
-        const isPast     = !!(dish.pickupDate && dish.pickupDate < todaySG);
+        const isPast     = pickupGone(dish.pickupDate, dish.pickupTime);
         const _tp        = (k, fb) => (window.CND_i18n && window.CND_i18n.t && window.CND_i18n.t(k) !== k ? window.CND_i18n.t(k) : fb);
         const pastNote   = !isPast ? '' : window._isOwner
           ? _tp('profile.pastPickupOwner', 'pickup date passed — tap Edit to set a new one')
@@ -826,8 +827,7 @@
       });
 
       // If every pickup date has passed, "Available now" would be wrong
-      const _today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Singapore' });
-      const allPast = activeDocs.every(d => d.data().pickupDate && d.data().pickupDate < _today);
+      const allPast = activeDocs.every(d => pickupGone(d.data().pickupDate, d.data().pickupTime));
       const h3 = document.getElementById('prof-dishes-h3');
       if (h3 && allPast) {
         h3.setAttribute('data-i18n', 'profile.recentDishesH3');
@@ -1123,6 +1123,12 @@
     const saveBtn  = document.getElementById('edit-save-btn');
     if (!dishId) return;
     const _t = (k, fb) => (window.CND_i18n && window.CND_i18n.t ? window.CND_i18n.t(k) : fb);
+    // A new pickup time must still be ahead; an old one can stay while other details change
+    const old = (window._dishMap || {})[dishId] || {};
+    if ((newDate !== (old.pickupDate || '') || newTime !== (old.pickupTime || '')) && pickupGone(newDate, newTime)) {
+      alert(_t('profile.pastTime', 'That pickup time has already passed. Please choose a later time or another day.'));
+      return;
+    }
     saveBtn.textContent = _t('profile.saving', 'Saving…'); saveBtn.disabled = true;
     try {
       const updates = { pickupDate: newDate, pickupTime: newTime, portions: newPort, price: newPrice };
