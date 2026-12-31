@@ -25,6 +25,7 @@ It is a community platform where home cooks list extra food portions (typically 
 - [How it Works](https://cooknextdoor.org/meetup-guide.html): Step-by-step guide for buyers and cooks
 - [News](https://cooknextdoor.org/news.html): Platform updates and community stories
 - [About](https://cooknextdoor.org/about.html): Mission, team, and story behind CookNextDoor
+- [Kitchen gear](https://cooknextdoor.org/gear.html): TOKIT cookware with a 10% code (affiliate links)
 - [Contact](https://cooknextdoor.org/contact.html): Get in touch with the team
 - [Press](https://cooknextdoor.org/press.html): Media resources, brand assets, press releases
 - [Sign In / Register](https://cooknextdoor.org/user-auth.html): Buyer authentication

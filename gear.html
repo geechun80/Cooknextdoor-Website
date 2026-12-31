@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
+  <link rel="icon" type="image/png" href="brand_assets/logo.png"/>
+  <link rel="apple-touch-icon" href="brand_assets/logo.png"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06231D"/>
+  <link rel="manifest" href="manifest.json"/>
+  <title>Kitchen gear from TOKIT, 10% off – CookNextDoor</title>
+  <meta name="description" content="Smart cookers and kitchen tools from TOKIT with 10% off through CookNextDoor. Affiliate links."/>
+  <link rel="canonical" href="https://cooknextdoor.org/gear.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CookNextDoor" />
+  <meta property="og:title" content="Kitchen gear from TOKIT, 10% off" />
+  <meta property="og:description" content="Smart cookers and kitchen tools, with 10% off through CookNextDoor." />
+  <meta property="og:url" content="https://cooknextdoor.org/gear.html" />
+  <meta property="og:image" content="https://cooknextdoor.org/brand_assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --forest:#06231D; --deep:#0C342C; --teal:#076653; --lime:#E3EF26; --cream:#F5F0E8;
+      --ink:#06231D; --ink-soft:#40584F; --line:rgba(6,35,29,.14);
+      --on-dark:#F5F0E8; --on-dark-soft:#B9C9C1;
+      --orange:var(--lime); /* name used by shared scripts */
+      --head:'Poppins',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+      --gap:clamp(72px,10vw,128px);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:80px}
+    body{font-family:var(--body);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    body.lang-zh{--head:'Noto Sans SC','Poppins',sans-serif;--body:'Noto Sans SC','Inter',sans-serif}
+    img{max-width:100%;height:auto;display:block}
+    [hidden]{display:none!important}
+    a{color:inherit}
+    :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+    .dark :focus-visible{outline-color:var(--lime)}
+    .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+    h1,h2,h3{font-family:var(--head);line-height:1.12;letter-spacing:-.022em;text-wrap:balance}
+    .lang-zh h1,.lang-zh h2,.lang-zh h3{letter-spacing:0;line-height:1.28}
+    h1{font-weight:800;font-size:clamp(2.1rem,4.9vw,3.9rem)}
+    h2{font-weight:800;font-size:clamp(1.75rem,3.4vw,2.75rem)}
+    h3{font-weight:700;font-size:1.125rem;letter-spacing:-.01em}
+    .lead{color:var(--ink-soft);max-width:56ch;margin-top:14px;text-wrap:pretty}
+    .dark{background:var(--forest);color:var(--on-dark)} .dark .lead{color:var(--on-dark-soft)}
+    section{padding-block:var(--gap)}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;border:0;cursor:pointer;font:700 1rem/1.2 var(--head);text-decoration:none;text-align:center;transition:transform .15s,background-color .15s}
+    .btn:active{transform:scale(.98)}
+    .btn-lime{background:var(--lime);color:var(--forest)} .btn-dark{background:var(--forest);color:var(--on-dark)}
+    .btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+    .btn-wa{background:#0F7A41;color:#fff;width:100%}
+    .link{font:600 1rem/1.4 var(--head);text-underline-offset:5px;text-decoration-thickness:1.5px;text-decoration-color:currentColor}
+    @media (hover:hover){.btn-lime:hover{background:#EEF85A}.btn-dark:hover{background:var(--deep)}.btn-wa:hover{background:#0B6334}}
+
+    /* Header */
+    nav.top{position:sticky;top:0;z-index:100;background:var(--forest);color:var(--on-dark)}
+    .nav-in{display:flex;align-items:center;gap:28px;height:72px}
+    .brand{display:flex;align-items:center;gap:8px;font:800 1.2rem/1 'Poppins',sans-serif;letter-spacing:-.02em;text-decoration:none;color:var(--cream)}
+    .pot{width:42px;height:42px;overflow:hidden;position:relative;flex:none} .pot img{position:absolute;max-width:none;width:112px;height:auto;left:-35px;top:1px}
+    .nav__links{display:flex;gap:28px;margin-left:auto}
+    .nav__links a{font:600 .95rem/1 var(--head);text-decoration:none;color:var(--on-dark-soft);padding:12px 0}
+    .nav__links a:hover{color:#fff}
+    .nav__cta{display:flex;align-items:center;gap:14px}
+    .nav__cta .btn{min-height:44px;padding:0 20px;font-size:.95rem}
+    .menu-btn{display:none;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer}
+    .sheet{display:none;flex-direction:column;padding:4px 20px 20px;background:var(--forest)}
+    .sheet a{padding:15px 0;font:600 1.1rem/1.2 var(--head);text-decoration:none;border-top:1px solid rgba(245,240,232,.12)}
+    .sheet.open{display:flex}
+
+    footer{background:var(--forest);color:var(--on-dark-soft);padding:56px 0 48px;font-size:.95rem}
+    .foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+    footer p{max-width:34ch} footer h3{color:var(--on-dark);font-size:.95rem;margin-bottom:10px}
+    footer li{list-style:none} footer li a{display:inline-block;padding:6px 0;text-decoration:none} footer li a:hover{color:#fff;text-decoration:underline}
+    footer .copy{max-width:none;margin-top:40px;padding-top:22px;border-top:1px solid rgba(245,240,232,.14)}
+
+    main{padding-block:clamp(48px,7vw,88px) var(--gap)}
+    main h1{font-size:clamp(2rem,4.4vw,3.25rem)}
+    .code{margin-top:18px;color:var(--ink-soft)} .code b{font:700 1.05rem var(--head);color:var(--ink);background:#fff;border:1.5px dashed rgba(6,35,29,.4);border-radius:8px;padding:5px 12px;margin-left:6px;user-select:all;display:inline-block}
+    .gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px;margin-top:44px;list-style:none}
+    .gear li{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+    .gear .ph{aspect-ratio:1/1;background:#fff;padding:14px} .gear .ph img{width:100%;height:100%;object-fit:contain}
+    .gear .tx{padding:6px 18px 18px;display:flex;flex-direction:column;flex:1} .gear p{font:800 1.2rem/1 var(--head);margin:12px 0 18px}
+    .gear .btn{margin-top:auto}
+    .notes{margin-top:72px;max-width:68ch} .notes h2{font-size:1.5rem} .notes ul{margin-top:16px;padding-left:20px;color:var(--ink-soft)} .notes li{margin-bottom:10px}
+    .notes .link{display:inline-block;margin-top:18px;color:var(--ink)}
+    body #cnd-chatbot-toggle{background:var(--teal);box-shadow:0 4px 16px rgba(6,35,29,.35)}
+    @media (max-width:900px){
+      .nav__links,.nav__cta .btn{display:none} .nav__cta{margin-left:auto} .menu-btn{display:block;margin-right:-10px}
+      .nav-in{height:60px;gap:6px} .brand{font-size:1.05rem}
+      .foot{grid-template-columns:1fr 1fr} .foot>:first-child{grid-column:1/-1} footer{padding-bottom:120px}
+      /* keep the chat button clear of the bottom tab bar */
+      body #cnd-chatbot-toggle{bottom:calc(74px + env(safe-area-inset-bottom))!important;top:auto!important;right:14px!important;transform:none!important}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+
+<nav class="top dark" id="mainNav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><span class="pot"><img src="brand_assets/logo-nav.png?v=20261213" alt="" width="345" height="188"/></span>CookNextDoor</a>
+    <div class="nav__links">
+      <a href="index.html#listings" data-t="navFood">Food</a><a href="index.html#how" data-t="navHow">How it works</a><a href="index.html#cook" data-t="navCook">Cook with us</a><a href="food-mood.html" data-t="navMood">Food Mood</a><a href="news.html" data-t="navNews">News</a>
+    </div>
+    <div class="nav__cta"><a class="btn btn-lime" href="cook-register.html" data-t="start">Start cooking</a></div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  </div>
+  <div class="sheet" id="sheet">
+    <a href="index.html#listings" data-t="navFood">Food</a><a href="index.html#how" data-t="navHow">How it works</a><a href="index.html#cook" data-t="navCook">Cook with us</a><a href="food-mood.html" data-t="navMood">Food Mood</a><a href="news.html" data-t="navNews">News</a><a href="cook-register.html" data-t="start">Start cooking</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <h1 data-t="gH">Kitchen gear from TOKIT</h1>
+  <p class="lead" data-t="gP">Smart cookers and tools from a Hong Kong brand. The buttons below open TOKIT's store with 10% off already added.</p>
+  <p class="code"><span data-t="gCode">Or type this code at checkout:</span> <b>LEONGGEECHUN</b></p>
+  <ul class="gear">
+    <li><div class="ph"><img src="https://cdn.shopify.com/s/files/1/0606/4128/0225/products/TOKITOmniCook_600x.jpg?v=1657765109" alt="" width="600" height="600" loading="lazy"/></div><div class="tx"><h3>Omni Cook Basic Bundle</h3><p>HK$7,999</p><a class="btn btn-dark" href="https://hk.tokit.com/discount/LEONGGEECHUN?ref=oxbuyddq" target="_blank" rel="noopener sponsored" data-product="TOKIT Omni Cook Basic Bundle" aria-label="Omni Cook Basic Bundle at TOKIT" data-t="gBuy">See it at TOKIT</a></div></li>
+    <li><div class="ph"><img src="https://cdn.shopify.com/s/files/1/0606/4128/0225/products/TOKITOmniCook_cbccf685-ef4a-4d08-9ea2-02a66d0b8dc8_600x.jpg?v=1660363745" alt="" width="600" height="600" loading="lazy"/></div><div class="tx"><h3>Omni Cook Premium Bundle</h3><p>HK$8,749</p><a class="btn btn-dark" href="https://hk.tokit.com/discount/LEONGGEECHUN?ref=oxbuyddq" target="_blank" rel="noopener sponsored" data-product="TOKIT Omni Cook Premium Bundle" aria-label="Omni Cook Premium Bundle at TOKIT" data-t="gBuy">See it at TOKIT</a></div></li>
+    <li><div class="ph"><img src="https://cdn.shopify.com/s/files/1/0606/4128/0225/files/ricecookergreen_600x.jpg?v=1691480687" alt="" width="600" height="600" loading="lazy"/></div><div class="tx"><h3>Rice Cooker 1.5 L</h3><p>HK$506</p><a class="btn btn-dark" href="https://hk.tokit.com/discount/LEONGGEECHUN?ref=oxbuyddq" target="_blank" rel="noopener sponsored" data-product="TOKIT Rice Cooker 1.5 L" aria-label="Rice Cooker 1.5 L at TOKIT" data-t="gBuy">See it at TOKIT</a></div></li>
+    <li><div class="ph"><img src="https://cdn.shopify.com/s/files/1/0606/4128/0225/products/3_600x.jpg?v=1673405536" alt="" width="600" height="600" loading="lazy"/></div><div class="tx"><h3>Induction Cooker</h3><p>HK$1,127</p><a class="btn btn-dark" href="https://hk.tokit.com/discount/LEONGGEECHUN?ref=oxbuyddq" target="_blank" rel="noopener sponsored" data-product="TOKIT Induction Cooker" aria-label="Induction Cooker at TOKIT" data-t="gBuy">See it at TOKIT</a></div></li>
+    <li><div class="ph"><img src="https://cdn.shopify.com/s/files/1/0606/4128/0225/products/2_84eee840-39bb-4543-a06c-2d96f5831419_600x.png?v=1635321390" alt="" width="600" height="600" loading="lazy"/></div><div class="tx"><h3>Steamer Set for Omni Cook</h3><p>HK$619</p><a class="btn btn-dark" href="https://hk.tokit.com/discount/LEONGGEECHUN?ref=oxbuyddq" target="_blank" rel="noopener sponsored" data-product="TOKIT Steamer Set" aria-label="Steamer Set for Omni Cook at TOKIT" data-t="gBuy">See it at TOKIT</a></div></li>
+    <li><div class="ph"><img src="https://cdn.shopify.com/s/files/1/0606/4128/0225/products/1_1d0ce4bc-2530-43a8-830c-986f8281311a_600x.png?v=1635321383" alt="" width="600" height="600" loading="lazy"/></div><div class="tx"><h3>Mixing Bowl Set for Omni Cook</h3><p>HK$1,329</p><a class="btn btn-dark" href="https://hk.tokit.com/discount/LEONGGEECHUN?ref=oxbuyddq" target="_blank" rel="noopener sponsored" data-product="TOKIT Mixing Bowl Set" aria-label="Mixing Bowl Set for Omni Cook at TOKIT" data-t="gBuy">See it at TOKIT</a></div></li>
+    <li><div class="ph"><img src="https://cdn.shopify.com/s/files/1/0606/4128/0225/products/2_48e88962-f1c6-4019-b39e-5a8a8d525cdd_600x.png?v=1635321378" alt="" width="600" height="600" loading="lazy"/></div><div class="tx"><h3>Blade Set for Omni Cook</h3><p>HK$469</p><a class="btn btn-dark" href="https://hk.tokit.com/discount/LEONGGEECHUN?ref=oxbuyddq" target="_blank" rel="noopener sponsored" data-product="Blade Set of TOKIT Omni Cook" aria-label="Blade Set for Omni Cook at TOKIT" data-t="gBuy">See it at TOKIT</a></div></li>
+    <li><div class="ph"><img src="https://cdn.shopify.com/s/files/1/0606/4128/0225/products/1_d77372e7-3ee4-4e91-bd34-20d04bfa5b72_600x.png?v=1635321379" alt="" width="600" height="600" loading="lazy"/></div><div class="tx"><h3>Measuring Cup for Omni Cook</h3><p>HK$119</p><a class="btn btn-dark" href="https://hk.tokit.com/discount/LEONGGEECHUN?ref=oxbuyddq" target="_blank" rel="noopener sponsored" data-product="Measuring Cup of TOKIT Omni Cook" aria-label="Measuring Cup for Omni Cook at TOKIT" data-t="gBuy">See it at TOKIT</a></div></li>
+    <li><div class="ph"><img src="https://cdn.shopify.com/s/files/1/0606/4128/0225/products/1_a3612665-3102-46ff-8fc6-7d4c80caa46b_600x.png?v=1635321385" alt="" width="600" height="600" loading="lazy"/></div><div class="tx"><h3>Scraper for Omni Cook</h3><p>HK$119</p><a class="btn btn-dark" href="https://hk.tokit.com/discount/LEONGGEECHUN?ref=oxbuyddq" target="_blank" rel="noopener sponsored" data-product="TOKIT Scraper" aria-label="Scraper for Omni Cook at TOKIT" data-t="gBuy">See it at TOKIT</a></div></li>
+  </ul>
+  <div class="notes">
+    <h2 data-t="gNote">Before you buy</h2>
+    <ul><li data-t="gN3">These are affiliate links. If you buy, CookNextDoor may earn a commission, and you pay nothing extra. Food from home cooks stays commission-free.</li><li data-t="gN1">Prices are in Hong Kong dollars, before the 10% off, checked on 31 Dec 2026. TOKIT's own site has the latest price.</li><li data-t="gN2">Check on TOKIT's site that they deliver to you, and what it costs.</li></ul>
+    <a class="link" href="index.html#listings" data-t="gBack">Back to food</a>
+  </div>
+</main>
+
+<footer class="dark">
+  <div class="wrap">
+    <div class="foot">
+      <p data-t="foot">Home cooks sharing extra portions with neighbours within 1 km.</p>
+      <div><h3 data-t="fUse">Using CookNextDoor</h3><ul><li><a href="meetup-guide.html" data-t="fGuide">Pickup guide</a></li><li><a href="food-mood.html" data-t="navMood">Food Mood</a></li><li><a href="gear.html" data-t="fGear">Kitchen gear</a></li></ul></div>
+      <div><h3 data-t="fAbout">About</h3><ul><li><a href="about.html" data-t="fUs">About us</a></li><li><a href="contact.html" data-t="fContact">Contact</a></li><li><a href="https://www.instagram.com/cooknextdoor_org/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61570689063836" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+      <div><h3 data-t="fLegal">Legal</h3><ul><li><a href="terms.html" data-t="fTerms">Terms</a></li><li><a href="privacy.html" data-t="fPrivacy">Privacy</a></li><li><a href="cookies.html">Cookies</a></li></ul></div>
+    </div>
+    <p class="copy">© 2026 CookNextDoor</p>
+  </div>
+</footer>
+
+<script>
+  // Words for this page. EN and ZH keep the same keys.
+  window.GEAR = {
+    "en": {
+        "navFood": "Food",
+        "navHow": "How it works",
+        "navCook": "Cook with us",
+        "navMood": "Food Mood",
+        "navNews": "News",
+        "start": "Start cooking",
+        "foot": "Home cooks sharing extra portions with neighbours within 1 km.",
+        "fUse": "Using CookNextDoor",
+        "fGuide": "Pickup guide",
+        "fGear": "Kitchen gear",
+        "fAbout": "About",
+        "fUs": "About us",
+        "fContact": "Contact",
+        "fLegal": "Legal",
+        "fTerms": "Terms",
+        "fPrivacy": "Privacy",
+        "gH": "Kitchen gear from TOKIT",
+        "gP": "Smart cookers and tools from a Hong Kong brand. The buttons below open TOKIT's store with 10% off already added.",
+        "gCode": "Or type this code at checkout:",
+        "gBuy": "See it at TOKIT",
+        "gNote": "Before you buy",
+        "gN1": "Prices are in Hong Kong dollars, before the 10% off, checked on 31 Dec 2026. TOKIT's own site has the latest price.",
+        "gN2": "Check on TOKIT's site that they deliver to you, and what it costs.",
+        "gN3": "These are affiliate links. If you buy, CookNextDoor may earn a commission, and you pay nothing extra. Food from home cooks stays commission-free.",
+        "gBack": "Back to food"
+    },
+    "zh": {
+        "navFood": "美食",
+        "navHow": "如何使用",
+        "navCook": "成为家厨",
+        "navMood": "食物心情",
+        "navNews": "新闻",
+        "start": "开始上架",
+        "foot": "家厨把多煮的几份，分享给一公里内的邻居。",
+        "fUse": "使用指南",
+        "fGuide": "取餐指南",
+        "fGear": "厨房用品",
+        "fAbout": "关于",
+        "fUs": "关于我们",
+        "fContact": "联系我们",
+        "fLegal": "条款",
+        "fTerms": "使用条款",
+        "fPrivacy": "隐私政策",
+        "gH": "TOKIT 厨房用品",
+        "gP": "香港品牌的智能厨具和配件。点击下方按钮进入 TOKIT 商店，已自动减 10%。",
+        "gCode": "也可以在结账时输入优惠码：",
+        "gBuy": "到 TOKIT 查看",
+        "gNote": "购买前请留意",
+        "gN1": "价格为港币，未扣除 10% 优惠，于 2026 年 12 月 31 日查核。最新价格以 TOKIT 网站为准。",
+        "gN2": "请先在 TOKIT 网站确认是否送货到您的地区，以及运费。",
+        "gN3": "这些是联盟链接。如果您购买，CookNextDoor 可能获得佣金，您不需多付。向家厨买食物仍然零佣金。",
+        "gBack": "返回美食"
+    }
+  };
+  (function () {
+    function words() {
+      var L = /^zh/.test(document.documentElement.lang) ? 'zh' : 'en';
+      document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = GEAR[L][el.getAttribute('data-t')]; });
+    }
+    var ask = new URLSearchParams(location.search).get('lang');
+    if (ask === 'zh' || ask === 'en') localStorage.setItem('cnd_lang', ask);
+    document.documentElement.lang = localStorage.getItem('cnd_lang') === 'zh' ? 'zh-CN' : 'en';
+    words();
+    new MutationObserver(words).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+
+    var btn = document.getElementById('menuBtn'), sheet = document.getElementById('sheet');
+    function menu(open) { sheet.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+    btn.addEventListener('click', function () { menu(!sheet.classList.contains('open')); });
+    sheet.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
+
+    // Counts which product was clicked (Firestore affiliate_clicks). Never blocks the link.
+    document.querySelector('.gear').addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-product]');
+      if (!a) return;
+      Promise.all([
+        import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js')
+      ]).then(function (m) {
+        var app = m[0].getApps()[0] || m[0].initializeApp({
+          apiKey: "AIzaSyC3ynPUHYnPQ9msdLJNB5l-gM--CogrXAQ", authDomain: "cooknextdoor-eedbe.firebaseapp.com",
+          projectId: "cooknextdoor-eedbe", appId: "1:924339275437:web:a97a0a2ba0089dd58e824"
+        });
+        return m[1].addDoc(m[1].collection(m[1].getFirestore(app), 'affiliate_clicks'),
+          { product: a.dataset.product, partner: 'tokit', page: location.pathname, ts: m[1].serverTimestamp() });
+      }).catch(function () {});
+    });
+  })();
+</script>
+<div id="cnd-chatbot"></div>
+<script src="widget/chatbot.js"></script>
+<script src="i18n.js"></script>
+<script src="app-shell.js" defer></script>
+<script src="invite.js" defer></script>
+</body>
+</html>
