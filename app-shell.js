@@ -134,74 +134,9 @@
     document.body.appendChild(nav);
   }
 
-  // ── PWA install prompt ──────────────────────────────────────
-  var deferredPrompt = null;
-
-  function dismissed() {
-    return standalone || localStorage.getItem('cnd_installed') === '1' || localStorage.getItem('cnd_install_dismissed') === '1';
-  }
-  function isIOS() {
-    return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
-  }
-
-  function buildBanner() {
-    if (document.getElementById('cndInstall')) return document.getElementById('cndInstall');
-    var el = document.createElement('div');
-    el.className = 'cnd-install';
-    el.id = 'cndInstall';
-    el.innerHTML =
-      '<div class="cnd-install__icon">📲</div>' +
-      '<div class="cnd-install__txt"><div class="cnd-install__t">Install CookNextDoor</div>' +
-      '<div class="cnd-install__s" id="cndInstallSub">Add to your home screen for one-tap access.</div></div>' +
-      '<button class="cnd-install__btn" id="cndInstallBtn">Install</button>' +
-      '<button class="cnd-install__x" id="cndInstallX" aria-label="Dismiss">✕</button>';
-    document.body.appendChild(el);
-    document.getElementById('cndInstallX').addEventListener('click', function () {
-      localStorage.setItem('cnd_install_dismissed', '1'); el.classList.remove('show');
-    });
-    return el;
-  }
-
-  function showAndroidBanner() {
-    var el = buildBanner();
-    var btn = document.getElementById('cndInstallBtn');
-    btn.style.display = '';
-    btn.onclick = async function () {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      try {
-        var choice = await deferredPrompt.userChoice;
-        if (choice && choice.outcome !== 'accepted') localStorage.setItem('cnd_install_dismissed', '1');
-      } catch (e) {}
-      deferredPrompt = null;
-      el.classList.remove('show');
-    };
-    el.classList.add('show');
-  }
-
-  function showIosHint() {
-    var el = buildBanner();
-    document.getElementById('cndInstallBtn').style.display = 'none';
-    document.getElementById('cndInstallSub').textContent = 'Tap the Share button, then “Add to Home Screen”.';
-    el.classList.add('show');
-  }
-
+  // No install pop-up: people can still install from the browser's own menu.
   function setupInstall() {
-    if (dismissed()) return;
-
-    window.addEventListener('beforeinstallprompt', function (e) {
-      e.preventDefault();
-      deferredPrompt = e;
-      if (!dismissed()) setTimeout(showAndroidBanner, 1800);
-    });
-    window.addEventListener('appinstalled', function () {
-      localStorage.setItem('cnd_installed', '1');
-      var el = document.getElementById('cndInstall');
-      if (el) el.classList.remove('show');
-    });
-
-    // iOS Safari never fires beforeinstallprompt — show a hint instead.
-    if (isIOS() && !standalone) setTimeout(showIosHint, 2600);
+    window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); });
   }
 
 })();

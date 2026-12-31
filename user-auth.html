@@ -164,12 +164,13 @@
       .auth-right{padding:32px 24px;}
     }
   </style>
+  <link rel="stylesheet" href="forms.css"/>
 </head>
 <body>
 
 <!-- Top bar -->
 <div class="topbar">
-  <a class="topbar__logo" href="index.html"><img src="brand_assets/logo-nav.png?v=20261213" alt="CookNextDoor" style="width:115px;height:72px;object-fit:contain;display:block;"/></a>
+  <a class="topbar__logo" href="index.html"><span class="pot"><img src="brand_assets/logo-nav.png?v=20261213" alt="" width="345" height="188"/></span>CookNextDoor</a>
   <a class="topbar__back" href="index.html" data-i18n="guide.backHome">← Back to home</a>
 </div>
 
@@ -198,8 +199,8 @@
       <div class="benefit">
         <div class="benefit__icon">✅</div>
         <div class="benefit__text">
-          <strong>Verified community</strong>
-          <span>Every member is phone & email verified</span>
+          <strong>One free account</strong>
+          <span>Needed only for reviews and selling</span>
         </div>
       </div>
       <div class="benefit">
@@ -226,7 +227,7 @@
           <span class="step-label">Step 1 of 4</span>
         </div>
 
-        <h2 data-i18n="auth.welcomeH2">Welcome back 👋</h2>
+        <h2 data-i18n="auth.welcomeH2">Welcome back</h2>
         <p class="subtitle" data-i18n="auth.welcomeSub">Sign in to find home-cooked food near you, or create a new account.</p>
 
         <div class="auth-tabs">
@@ -299,7 +300,7 @@
           <div class="step-dot" id="dot-4b"></div>
           <span class="step-label">Step 2 of 4</span>
         </div>
-        <h2>Check your <span>email</span> 📧</h2>
+        <h2>Check your <span>email</span></h2>
         <p class="subtitle">We've sent a verification link to your inbox. Click it, then return here and tap the button below.</p>
         <div class="verify-info">Sent to: <strong id="email-verify-display">your email</strong></div>
         <div class="resend-row" style="margin-top:8px;">Didn't receive it? <a href="#" onclick="resendVerification(event)">Resend email</a> · check spam too</div>
@@ -317,7 +318,7 @@
           <div class="step-dot"></div>
           <span class="step-label">Step 3 of 4</span>
         </div>
-        <h2>Contact &amp; <span>location</span> 📍</h2>
+        <h2>Contact &amp; <span>location</span></h2>
         <p class="subtitle">So cooks nearby can find and reach you. Your exact address is never shown publicly — only your neighbourhood.</p>
 
         <!-- Phone -->
@@ -394,7 +395,7 @@
           <div class="step-dot active"></div>
           <span class="step-label">Step 4 of 4</span>
         </div>
-        <h2>Add your <span>photo</span> 🤳</h2>
+        <h2>Add your <span>photo</span></h2>
         <p class="subtitle">Neighbors trust neighbors they can see. A profile photo helps cooks feel comfortable accepting your reservation.</p>
         <img id="photoPreview" class="photo-preview" alt="Preview" style="display:none;width:100px;height:100px;border-radius:50%;object-fit:cover;margin:0 auto 16px;display:none;"/>
         <div id="photo-upload-status" style="font-size:0.78rem;color:#276749;text-align:center;margin-bottom:10px;min-height:18px;"></div>

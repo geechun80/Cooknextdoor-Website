@@ -1,10 +1,11 @@
-const CACHE = 'cnd-v25';
+const CACHE = 'cnd-v26';
 const PRECACHE = [
   '/',
   '/index.html',
   '/food-mood.html',
   '/meetup-guide.html',
   '/about.html',
+  '/forms.css',
   '/brand_assets/logo-nav.png',
   '/manifest.json',
 ];

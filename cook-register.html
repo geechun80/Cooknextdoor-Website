@@ -221,12 +221,13 @@
     .info-box{background:#F0FAF3;border:1px solid #C3E6CB;border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:0.83rem;color:#076653;display:flex;gap:10px;align-items:flex-start;}
     .info-box .icon{font-size:1.1rem;flex-shrink:0;margin-top:1px;}
   </style>
+  <link rel="stylesheet" href="forms.css"/>
 </head>
 <body>
 
 <!-- Top bar -->
 <div class="topbar">
-  <a class="topbar__logo" href="index.html"><img src="brand_assets/logo-nav.png?v=20261213" alt="CookNextDoor" style="width:115px;height:72px;object-fit:contain;display:block;"/></a>
+  <a class="topbar__logo" href="index.html"><span class="pot"><img src="brand_assets/logo-nav.png?v=20261213" alt="" width="345" height="188"/></span>CookNextDoor</a>
   <a class="topbar__back" href="index.html" data-i18n="guide.backHome">← Back to home</a>
 </div>
 
@@ -234,7 +235,7 @@
 
   <!-- Header & progress -->
   <div class="progress-header">
-    <h1 data-i18n-html="reg.h1">🍳 Become a <span style="color:var(--orange)">Neighborhood Cook</span></h1>
+    <h1 data-i18n-html="reg.h1">Become a <span style="color:var(--orange)">Neighborhood Cook</span></h1>
     <p data-i18n="reg.sub">Share your home-cooked food with neighbors. It takes about 5 minutes to set up your profile.</p>
     <div class="progress-bar" id="progressBar">
       <div class="prog-step active" data-step="1"><div class="prog-dot">1</div><div class="prog-label">Account</div></div>
@@ -247,62 +248,6 @@
       <div class="prog-step" data-step="8"><div class="prog-dot">✓</div><div class="prog-label">Done</div></div>
     </div>
   </div>
-
-  <!-- Income calculator (Phase 2, Ch 12) -->
-  <div class="card" id="earn-calc">
-    <h2 data-i18n="calc.title">💰 How much could you earn?</h2>
-    <p class="subtitle" data-i18n="calc.sub">You keep 100% of every sale — zero commission. Drag the sliders to see your potential.</p>
-    <div style="margin-bottom:18px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <label for="calcS1" style="font-size:0.85rem;font-weight:600;" data-i18n="calc.days">Cooking days per week</label>
-        <span id="calcV1" style="background:#E3EF26;color:#06231D;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.8rem;padding:2px 10px;border-radius:100px;">3</span>
-      </div>
-      <input type="range" min="1" max="7" value="3" id="calcS1" style="width:100%;accent-color:#076653;" oninput="cndCalc()"/>
-    </div>
-    <div style="margin-bottom:18px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <label for="calcS2" style="font-size:0.85rem;font-weight:600;" data-i18n="calc.portions">Portions per cooking day</label>
-        <span id="calcV2" style="background:#E3EF26;color:#06231D;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.8rem;padding:2px 10px;border-radius:100px;">4</span>
-      </div>
-      <input type="range" min="1" max="10" value="4" id="calcS2" style="width:100%;accent-color:#076653;" oninput="cndCalc()"/>
-    </div>
-    <div style="margin-bottom:22px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <label for="calcS3" style="font-size:0.85rem;font-weight:600;" data-i18n="calc.price">Price per portion</label>
-        <span id="calcV3" style="background:#E3EF26;color:#06231D;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.8rem;padding:2px 10px;border-radius:100px;">$5</span>
-      </div>
-      <input type="range" min="3" max="15" value="5" id="calcS3" style="width:100%;accent-color:#076653;" oninput="cndCalc()"/>
-    </div>
-    <div style="background:#F0FAF3;border:1px solid #C3E6CB;border-radius:14px;padding:18px;text-align:center;">
-      <div style="font-size:0.8rem;color:#076653;margin-bottom:4px;" data-i18n="calc.resultLabel">You could earn up to</div>
-      <div style="font-family:'Poppins',sans-serif;font-weight:900;font-size:2.1rem;color:#076653;line-height:1;"><span id="calcOut">$260</span><span style="font-size:0.95rem;font-weight:600;opacity:0.7;" data-i18n="calc.perMonth">/month</span></div>
-      <div style="font-size:0.74rem;color:#666;margin-top:8px;" data-i18n="calc.note">Estimate only — and every cent is yours. 0% commission, always.</div>
-    </div>
-  </div>
-  <script>
-    var _calcCur = 0;
-    function cndCalc() {
-      var d  = +document.getElementById('calcS1').value;
-      var p  = +document.getElementById('calcS2').value;
-      var pr = +document.getElementById('calcS3').value;
-      document.getElementById('calcV1').textContent = d;
-      document.getElementById('calcV2').textContent = p;
-      document.getElementById('calcV3').textContent = '$' + pr;
-      var target = Math.round(d * p * pr * 4.33 / 10) * 10;
-      var out = document.getElementById('calcOut');
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        _calcCur = target; out.textContent = '$' + target.toLocaleString(); return;
-      }
-      var from = _calcCur, t0 = performance.now();
-      (function step(now) {
-        var k = Math.min(1, ((now || performance.now()) - t0) / 500);
-        var v = Math.round(from + (target - from) * (1 - Math.pow(1 - k, 3)));
-        out.textContent = '$' + v.toLocaleString();
-        if (k < 1) requestAnimationFrame(step); else _calcCur = target;
-      })(t0);
-    }
-    cndCalc();
-  </script>
 
   <!-- STEP 1 — Account Setup -->
   <div class="card" id="step-1">
@@ -343,7 +288,7 @@
     </div>
     <div class="form-group">
       <label>Cook/Chef name <span class="opt">(what customers will see)</span></label>
-      <input id="inp-cookname" class="form-control" type="text" placeholder="e.g. Auntie Siti's Kitchen"/>
+      <input id="inp-cookname" class="form-control" type="text" placeholder="e.g. Your name's Kitchen"/>
     </div>
 
     <div class="btn-actions">
@@ -353,23 +298,18 @@
 
     <!-- Cook guide video — optional, below the fold -->
     <div class="video-guide" style="margin-top:28px;">
-      <h3>🎬 Optional: Watch the cook registration guide</h3>
-      <p>A quick 5-minute walkthrough — from signing up to getting your first reservation.</p>
+      <h3>Optional: Watch the cook registration guide</h3>
+      <p>How selling your extra portions works, in under five minutes.</p>
       <div class="video-player" onclick="playVideo(this)" id="intro-video-player">
-        <div class="video-bg">🍳</div>
+        
         <div class="play-btn">▶</div>
-      </div>
-      <div class="video-steps">
-        <div class="vstep"><div class="vstep__num">0:30</div><div class="vstep__label">Creating your account</div></div>
-        <div class="vstep"><div class="vstep__num">2:00</div><div class="vstep__label">Setting up your menu</div></div>
-        <div class="vstep"><div class="vstep__num">4:00</div><div class="vstep__label">Going live</div></div>
       </div>
     </div>
   </div>
 
   <!-- STEP 2 — Email Verification -->
   <div class="card hidden" id="step-2">
-    <h2>Step 2: <span>Verify your email</span> 📧</h2>
+    <h2>Step 2: <span>Verify your email</span></h2>
     <p class="subtitle">We've sent a verification link to your inbox. Click it, then come back here and tap the button below.</p>
     <div class="verify-info">Sent to: <strong id="verify-email-display">your email</strong></div>
     <div class="resend-row" style="margin-top:8px;">Didn't receive it? <a href="#" onclick="resendCookVerification(event)">Resend email</a> · check spam too</div>
@@ -381,8 +321,8 @@
 
   <!-- STEP 3 — Phone Number -->
   <div class="card hidden" id="step-3">
-    <h2>Step 3: <span>Your phone number</span> 📱</h2>
-    <p class="subtitle">Used for reservation notifications and pickup coordination. Not shown publicly to buyers.</p>
+    <h2>Step 3: <span>Your phone number</span></h2>
+    <p class="subtitle">Neighbours reserve by messaging you on WhatsApp, so use your WhatsApp number. Anyone who taps Reserve can see it.</p>
     <div class="form-group">
       <label>Mobile number</label>
       <div class="phone-row">
@@ -393,7 +333,6 @@
         </select>
         <input id="inp-phone-number" type="tel" class="form-control" placeholder="9123 4567"/>
       </div>
-      <div class="helper">Standard SMS rates may apply for future notifications</div>
     </div>
     <div class="btn-actions">
       <button class="btn-primary" onclick="savePhoneStep()">Save &amp; Continue →</button>
@@ -403,9 +342,9 @@
 
   <!-- STEP 4 — Location -->
   <div class="card hidden" id="step-4">
-    <h2>Step 4: <span>Your location</span> 📍</h2>
-    <p class="subtitle">Buyers within 1 km will discover your food. We only show your neighborhood name — not your full address — publicly.</p>
-    <div class="info-box"><span class="icon">🔒</span><span>Your full address is kept private. Buyers will only see your neighborhood for the public listing. You share the exact pickup spot only after a reservation is made.</span></div>
+    <h2>Step 4: <span>Your location</span></h2>
+    <p class="subtitle">Your listing shows your neighborhood, never your address.</p>
+    <div class="info-box"><span class="icon">🔒</span><span>Only you and the site admin can see your full address. You tell each buyer the pickup spot yourself, on WhatsApp.</span></div>
     <div class="form-group">
       <label>Block / Unit number</label>
       <input id="inp-block" class="form-control" type="text" placeholder="e.g. Blk 123 #05-45"/>
@@ -443,14 +382,14 @@
       </div>
     </div>
     <div class="form-group">
-      <label>Pickup instructions <span class="opt">shown to reserved buyers only</span></label>
+      <label>Pickup instructions <span class="opt">optional, saved privately for you</span></label>
       <textarea id="inp-pickup" class="form-control" placeholder="e.g. Come to the void deck, Block 123. I'll be at the bench near the lift. Look for my red tote bag!"></textarea>
     </div>
     <div class="form-group">
-      <label>GPS coordinates <span class="opt">helps buyers find you by distance</span></label>
+      <label>GPS coordinates <span class="opt">optional, shown only as a rough area</span></label>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-        <button type="button" id="gps-btn" onclick="captureGPS()" style="display:inline-flex;align-items:center;gap:7px;background:rgba(227,239,38,0.10);border:1.5px solid rgba(227,239,38,0.30);color:#E3EF26;font-family:Poppins,sans-serif;font-weight:600;font-size:0.82rem;padding:10px 16px;border-radius:100px;cursor:pointer;transition:background 0.2s;">📍 Use my GPS location</button>
-        <span id="gps-status" style="font-size:0.78rem;color:rgba(255,255,255,0.45);"></span>
+        <button type="button" id="gps-btn" onclick="captureGPS()" style="display:inline-flex;align-items:center;gap:7px;background:rgba(227,239,38,0.10);border:1.5px solid rgba(227,239,38,0.30);color:#076653;font-family:Poppins,sans-serif;font-weight:600;font-size:0.92rem;padding:10px 16px;border-radius:100px;cursor:pointer;transition:background 0.2s;">📍 Use my GPS location</button>
+        <span id="gps-status" style="font-size:0.86rem;color:#40584F;"></span>
       </div>
     </div>
     <div class="btn-actions">
@@ -461,7 +400,7 @@
 
   <!-- STEP 5 — Menu Setup -->
   <div class="card hidden" id="step-5">
-    <h2>Step 5: <span>What you cook</span> 🍽️</h2>
+    <h2>Step 5: <span>What you cook</span></h2>
     <p class="subtitle">Tell buyers what kind of food you cook. You can add specific dishes later from your dashboard.</p>
 
     <div class="form-group">
@@ -505,7 +444,7 @@
     </div>
 
     <div class="form-group">
-      <label>Dietary notes <span class="opt">helps buyers filter</span></label>
+      <label>Dietary notes <span class="opt">as described by you</span></label>
       <div class="chip-grid">
         <div class="chip" onclick="toggleChip(this)">✅ Halal</div>
         <div class="chip" onclick="toggleChip(this)">🐷 Contains pork</div>
@@ -527,7 +466,7 @@
 
   <!-- STEP 6 — Availability & Pricing -->
   <div class="card hidden" id="step-6">
-    <h2>Step 6: <span>Availability &amp; pricing</span> 📅</h2>
+    <h2>Step 6: <span>Availability &amp; pricing</span></h2>
     <p class="subtitle">Set your price, when you cook, and which days you'll have food available.</p>
 
     <div class="form-group">
@@ -594,21 +533,16 @@
 
   <!-- STEP 6 — Photos -->
   <div class="card hidden" id="step-7">
-    <h2>Step 7: <span>Your photos</span> 📸</h2>
-    <p class="subtitle">Listings with photos get 3× more reservations. Add a photo of yourself and your food.</p>
+    <h2>Step 7: <span>Your photos</span></h2>
+    <p class="subtitle">A clear photo helps neighbours see what they're getting. You can also skip this and add one later.</p>
 
     <!-- Video guidance -->
     <div class="video-guide">
-      <h3>🎬 Watch: How to set up your cook profile</h3>
-      <p>This short video walks you through taking great food photos, setting up your listing, and what happens when your first reservation comes in.</p>
+      <h3>Watch: How to set up your cook profile</h3>
+      <p>How selling your extra portions works, in under five minutes.</p>
       <div class="video-player" onclick="playVideo(this)">
-        <div class="video-bg">🍳</div>
+        
         <div class="play-btn">▶</div>
-      </div>
-      <div class="video-steps">
-        <div class="vstep"><div class="vstep__num">1:00</div><div class="vstep__label">Taking food photos</div></div>
-        <div class="vstep"><div class="vstep__num">2:30</div><div class="vstep__label">Setting your price</div></div>
-        <div class="vstep"><div class="vstep__num">4:00</div><div class="vstep__label">First reservation</div></div>
       </div>
     </div>
 
@@ -655,7 +589,7 @@
 
   <!-- STEP 8 — Review -->
   <div class="card hidden" id="step-8">
-    <h2>Almost there! <span>Review your profile</span> ✅</h2>
+    <h2>Almost there! <span>Review your profile</span></h2>
     <p class="subtitle">Check everything looks right before submitting.</p>
     <div>
       <div class="review-item"><span class="review-label">Chef name</span><span class="review-value" id="rv-name">—</span></div>
@@ -672,14 +606,14 @@
       <button class="btn-primary" onclick="submitProfile()">Submit &amp; Go Live! 🚀</button>
       <button class="btn-secondary" onclick="prevStep(8)">← Edit details</button>
     </div>
-    <p class="terms">By submitting you confirm your food is prepared safely and you comply with our <a href="meetup-guide.html">Cook Guidelines</a> and <a href="meetup-guide.html">Community Standards</a>.</p>
+    <p class="terms">By submitting you confirm your food is prepared safely and you follow the <a href="sell-home-cooked-food.html">rules for selling home-cooked food</a> and our <a href="terms.html">Terms</a>.</p>
   </div>
 
   <!-- ALREADY REGISTERED — shown when returning cook has existing profile -->
   <div class="card hidden" id="cook-existing-card" style="text-align:center;">
     <div style="font-size:2.8rem;margin-bottom:12px;">👨‍🍳</div>
     <h2 style="font-size:1.3rem;margin-bottom:6px;">You're already a <span>CookNextDoor Cook!</span></h2>
-    <p class="subtitle" style="margin-bottom:20px;">Your cook profile is live. Neighbors within 1 km can find your food.</p>
+    <p class="subtitle" style="margin-bottom:20px;">Your cook profile is live. Neighbors can see your food on the homepage.</p>
     <div style="background:#F5FAF7;border:1px solid #C3E6CB;border-radius:14px;padding:16px;margin-bottom:20px;text-align:left;">
       <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;color:var(--dark);margin-bottom:2px;" id="ex-cook-name">–</div>
       <div style="font-size:0.8rem;color:var(--muted);" id="ex-cook-email">–</div>
@@ -696,8 +630,8 @@
       <a href="cook-list-dish.html" class="btn-primary" style="display:block;text-align:center;text-decoration:none;">🍽️ List a dish →</a>
     </div>
     <a id="ex-profile-link" href="cook-profile.html" class="btn-primary" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px;">👀 View your live profile →</a>
-    <a href="cook-list-dish.html" style="display:block;text-align:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.88rem;color:var(--orange);text-decoration:none;margin-bottom:10px;">🍽️ List a new dish</a>
-    <a href="meetup-guide.html" style="display:block;text-align:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.88rem;color:var(--orange);text-decoration:none;margin-bottom:16px;">📋 Pickup guide</a>
+    <a href="cook-list-dish.html" style="display:block;text-align:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.88rem;color:#076653;margin-bottom:10px;">🍽️ List a new dish</a>
+    <a href="meetup-guide.html" style="display:block;text-align:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.88rem;color:#076653;margin-bottom:16px;">📋 Pickup guide</a>
     <div style="border-top:1px solid #EBEBEB;padding-top:14px;">
       <button onclick="cookSignOut()" style="background:none;border:none;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.82rem;color:var(--muted);cursor:pointer;">Sign out</button>
     </div>
@@ -708,7 +642,7 @@
     <div class="success-card">
       <div class="success-icon">🎉</div>
       <div class="success-title">You're now a CookNextDoor cook!</div>
-      <div class="success-sub">Your profile is set up. Now add your first dish — that's what neighbors within 1 km see and reserve. It takes about a minute.</div>
+      <div class="success-sub">Your profile is set up. Now add your first dish — that's what neighbors see and reserve. It takes about a minute.</div>
       <div class="next-steps">
         <div class="next-step">
           <div class="next-step__icon">📱</div>
@@ -735,14 +669,14 @@
           <div class="next-step__icon">⭐</div>
           <div>
             <div class="next-step__title">Build your rating</div>
-            <div class="next-step__sub">Buyers leave a rating after pickup. Good ratings = more reservations</div>
+            <div class="next-step__sub">Buyers can leave a review on your page</div>
           </div>
         </div>
       </div>
       <a href="cook-list-dish.html" class="btn-primary" style="display:block;text-align:center;text-decoration:none;margin-bottom:12px;">🍽️ List your first dish →</a>
-      <a id="cook-profile-link" href="cook-profile.html" style="display:block;text-align:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.88rem;color:var(--orange);text-decoration:none;margin-bottom:10px;">👀 View your profile</a>
-      <a href="meetup-guide.html" style="display:block;text-align:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.88rem;color:var(--orange);text-decoration:none;margin-bottom:10px;">📋 Read the pickup guide</a>
-      <a href="index.html" style="display:block;text-align:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.88rem;color:rgba(255,255,255,0.45);text-decoration:none;">← Back to home</a>
+      <a id="cook-profile-link" href="cook-profile.html" style="display:block;text-align:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.88rem;color:#076653;margin-bottom:10px;">👀 View your profile</a>
+      <a href="meetup-guide.html" style="display:block;text-align:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.88rem;color:#076653;margin-bottom:10px;">📋 Read the pickup guide</a>
+      <a href="index.html" style="display:block;text-align:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.88rem;color:#40584F;">← Back to home</a>
     </div>
   </div>
 
@@ -1306,7 +1240,7 @@
 
     const prefix = document.getElementById('inp-phone-prefix')?.value.replace(/[^+\d]/g,'') || '+65';
     const phoneNum = val('inp-phone-number');
-    const phone = phoneNum ? prefix + ' ' + phoneNum + ' ✅ Verified' : '—';
+    const phone = phoneNum ? prefix + ' ' + phoneNum : '—';
 
     const cats = [...document.querySelectorAll('#categoryChips .chip.selected')].map(c => c.textContent.trim());
     let price = document.querySelector('.price-opt.selected .price-opt__range')?.textContent.trim() || '—';

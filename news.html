@@ -49,7 +49,7 @@
    "@type": "VideoObject",
    "name": "What CookNextDoor is",
    "description": "The idea, the 1 km radius and why we take 0%.",
-   "thumbnailUrl": "https://cooknextdoor.org/videos/what-is-cooknextdoor.webp",
+   "thumbnailUrl": "https://cooknextdoor.org/videos/cover-what-is-cooknextdoor.webp",
    "contentUrl": "https://cooknextdoor.org/videos/what-is-cooknextdoor.mp4",
    "uploadDate": "2026-12-31T18:00:00+08:00",
    "duration": "PT4M44S",
@@ -65,7 +65,7 @@
    "@type": "VideoObject",
    "name": "How to buy from a home cook",
    "description": "Find a dish, reserve it, walk over and collect.",
-   "thumbnailUrl": "https://cooknextdoor.org/videos/how-to-buy.webp",
+   "thumbnailUrl": "https://cooknextdoor.org/videos/cover-how-to-buy.webp",
    "contentUrl": "https://cooknextdoor.org/videos/how-to-buy.mp4",
    "uploadDate": "2026-12-31T18:00:00+08:00",
    "duration": "PT1M22S",
@@ -81,7 +81,7 @@
    "@type": "VideoObject",
    "name": "How to sell your extra portions",
    "description": "Take a photo, set your price and pickup time.",
-   "thumbnailUrl": "https://cooknextdoor.org/videos/how-to-sell.webp",
+   "thumbnailUrl": "https://cooknextdoor.org/videos/cover-how-to-sell.webp",
    "contentUrl": "https://cooknextdoor.org/videos/how-to-sell.mp4",
    "uploadDate": "2026-12-31T18:00:00+08:00",
    "duration": "PT4M31S",
@@ -181,7 +181,8 @@
     .posts time{display:block;margin-top:10px;font-size:.88rem;color:var(--ink-soft)} .posts b{display:block;font-weight:600;line-height:1.4;overflow-wrap:anywhere} .posts a:hover b{text-decoration:underline;text-underline-offset:3px}
     .fine{margin-top:18px;font-size:.92rem;color:var(--ink-soft);max-width:62ch} .follow{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
     .food{border-radius:22px;padding:clamp(26px,5vw,48px);margin-top:clamp(56px,7vw,96px)} .food h2{margin:0} .food p{margin:10px 0 22px;max-width:46ch}
-    @media(min-width:760px){.vids,.posts{grid-template-columns:repeat(3,1fr)} .posts{gap:34px 22px}}
+    @media(max-width:759px){.posts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 8px;scroll-padding-left:20px} .posts li{flex:0 0 72%;scroll-snap-align:start}}
+    @media(min-width:760px){.vids{grid-template-columns:2fr 1fr;column-gap:32px} .vids li:first-child{grid-row:1/3} .vids li:first-child h3{font-size:1.4rem} .posts{grid-template-columns:repeat(3,1fr);gap:34px 22px}}
     body #cnd-chatbot-toggle{background:var(--teal);box-shadow:0 4px 16px rgba(6,35,29,.35)}
     @media (max-width:900px){
       .nav__links,.nav__cta .btn{display:none} .nav__cta{margin-left:auto} .menu-btn{display:block;margin-right:-10px}
@@ -214,14 +215,14 @@
   <p class="lead" data-t="lead">Three short guides, and our latest posts from Instagram and Facebook.</p>
   <h2 data-t="vH">How CookNextDoor works</h2>
   <ul class="vids">
-      <li><video controls preload="none" playsinline poster="videos/what-is-cooknextdoor.webp" width="1280" height="720" aria-label="What CookNextDoor is"><source src="videos/what-is-cooknextdoor.mp4" type="video/mp4"/></video>
+      <li><video controls preload="none" playsinline poster="videos/cover-what-is-cooknextdoor.webp" width="1280" height="720" aria-label="What CookNextDoor is"><source src="videos/what-is-cooknextdoor.mp4" type="video/mp4"/></video>
         <h3><span data-t="v1">What CookNextDoor is</span> <small>4:44</small></h3><p data-t="v1d">The idea, the 1 km radius and why we take 0%.</p></li>
-      <li><video controls preload="none" playsinline poster="videos/how-to-buy.webp" width="1280" height="720" aria-label="How to buy from a home cook"><source src="videos/how-to-buy.mp4" type="video/mp4"/></video>
+      <li><video controls preload="none" playsinline poster="videos/cover-how-to-buy.webp" width="1280" height="720" aria-label="How to buy from a home cook"><source src="videos/how-to-buy.mp4" type="video/mp4"/></video>
         <h3><span data-t="v2">How to buy from a home cook</span> <small>1:22</small></h3><p data-t="v2d">Find a dish, reserve it, walk over and collect.</p></li>
-      <li><video controls preload="none" playsinline poster="videos/how-to-sell.webp" width="1280" height="720" aria-label="How to sell your extra portions"><source src="videos/how-to-sell.mp4" type="video/mp4"/></video>
+      <li><video controls preload="none" playsinline poster="videos/cover-how-to-sell.webp" width="1280" height="720" aria-label="How to sell your extra portions"><source src="videos/how-to-sell.mp4" type="video/mp4"/></video>
         <h3><span data-t="v3">How to sell your extra portions</span> <small>4:31</small></h3><p data-t="v3d">Take a photo, set your price and pickup time.</p></li>
   </ul>
-  <p class="fine" data-t="enOnly">Videos are in English.</p>
+  <p class="fine" data-t="enOnly">Videos are in English. Cover pictures are illustrations.</p>
   <h2 id="posts" data-t="pH">Latest posts</h2>
   <ul class="posts" id="postList">
       <li data-lang="en" lang="en"><a href="https://www.instagram.com/p/DhgvZpNHzKu/" target="_blank" rel="noopener"><img src="social/DhgvZpNHzKu.webp" alt="" width="640" height="800" loading="lazy"/><time datetime="2026-12-29">29 Dec 2026</time><b>Extra mee goreng doesn't have to become tomorrow's fridge leftover.</b></a></li>
@@ -231,7 +232,7 @@
       <li data-lang="en" lang="en"><a href="https://www.instagram.com/p/DfQi5U4ASKW/" target="_blank" rel="noopener"><img src="social/DfQi5U4ASKW.webp" alt="" width="640" height="800" loading="lazy"/><time datetime="2026-11-03">3 Nov 2026</time><b>Myth: cooking mee goreng for 5 means leftovers for days.</b></a></li>
       <li data-lang="zh" lang="zh-Hans"><a href="https://www.instagram.com/p/De5Xvu8gcbc/" target="_blank" rel="noopener"><img src="social/De5Xvu8gcbc.webp" alt="" width="640" height="800" loading="lazy"/><time datetime="2026-10-25">25 Oct 2026</time><b>做家厨，不一定要开档口？</b></a></li>
   </ul>
-  <p class="fine" data-t="ai">Food pictures in these posts may be illustrations. Dishes you can order are on the homepage, with the cook's own photo.</p>
+  <p class="fine" data-t="ai">Food pictures in these posts may be illustrations. Dishes you can order are on the homepage.</p>
   <div class="follow"><a class="btn btn-dark" href="https://www.instagram.com/cooknextdoor_org/" target="_blank" rel="noopener" data-t="fIgBtn">Follow on Instagram</a><a class="btn btn-line" href="https://www.facebook.com/1046363948563935" target="_blank" rel="noopener" data-t="fFbBtn">Follow on Facebook</a></div>
   <div class="food dark"><h2 data-t="tellH">Rather hear about real food?</h2><p data-t="tellP">We'll email you when a home cook opens a dish for pickup. No newsletters.</p><a class="btn btn-lime" href="index.html#tell" data-t="tellB">Tell me when there's food</a></div>
 </main>
@@ -279,9 +280,9 @@
   "v2d": "Find a dish, reserve it, walk over and collect.",
   "v3": "How to sell your extra portions",
   "v3d": "Take a photo, set your price and pickup time.",
-  "enOnly": "Videos are in English.",
+  "enOnly": "Videos are in English. Cover pictures are illustrations.",
   "pH": "Latest posts",
-  "ai": "Food pictures in these posts may be illustrations. Dishes you can order are on the homepage, with the cook's own photo.",
+  "ai": "Food pictures in these posts may be illustrations. Dishes you can order are on the homepage.",
   "video": "Video",
   "fIgBtn": "Follow on Instagram",
   "fFbBtn": "Follow on Facebook",
@@ -317,9 +318,9 @@
   "v2d": "找一道菜，预留，走过去取。",
   "v3": "怎么卖多煮的份数",
   "v3d": "拍张照片，定好价钱和取餐时间。",
-  "enOnly": "视频为英语。",
+  "enOnly": "视频为英语。封面图片是示意图。",
   "pH": "最新帖子",
-  "ai": "帖子里的食物图片可能是示意图。可以预订的菜在首页，用的是家厨自己拍的照片。",
+  "ai": "帖子里的食物图片可能是示意图。可以预订的菜都在首页。",
   "video": "视频",
   "fIgBtn": "关注 Instagram",
   "fFbBtn": "关注 Facebook",

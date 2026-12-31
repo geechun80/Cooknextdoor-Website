@@ -1,0 +1,29 @@
+/* Cook page: same type, header and buttons as the rest of the site. Loaded after the page's own styles. */
+nav{background:#06231D!important;backdrop-filter:none!important;padding:0 clamp(16px,4vw,40px)!important;height:72px}
+.nav__logo{display:flex;align-items:center;gap:8px;font:800 1.2rem/1 'Poppins',sans-serif;letter-spacing:-.02em;color:#F5F0E8;text-decoration:none}
+.nav__logo .pot{width:42px;height:42px;overflow:hidden;position:relative;flex:none}
+.nav__logo .pot img{position:absolute;max-width:none;width:112px;height:auto;left:-35px;top:1px}
+.nav__back{color:#B9C9C1;font-size:.92rem;padding:12px 0}
+.page{padding-top:112px}
+.cook-hero{background:none;border-radius:0;padding:0 0 28px;margin-bottom:8px}.cook-hero::before{display:none}
+.cook-name{font-weight:800;font-size:clamp(1.7rem,4.5vw,2.4rem);letter-spacing:-.02em;color:#F5F0E8;margin-bottom:4px;text-wrap:balance}
+.cook-location{font-size:.98rem;color:#B9C9C1}.cook-location span{color:inherit}
+.cat-chip{border-radius:10px;font-size:.86rem;color:#F5F0E8}
+.cook-active{color:#B9C9C1!important;font-size:.86rem}
+.cook-avatar{border:0;width:96px;height:96px}
+.info-card{border-radius:22px;padding:clamp(20px,4vw,28px);background:#0C342C;border:0}
+.info-card h3{color:#F5F0E8;text-transform:none;letter-spacing:-.01em;font-size:1.2rem;margin-bottom:8px}
+.info-card [id^="pickup-"],.info-card [id^="portions-"],.review-item__date,.avg-rating-count,#prof-reviews-list>div[style*="italic"]{color:#B9C9C1!important;font-size:.88rem!important}
+.avg-rating-wrap{background:none;border:0;padding:4px 0}.avg-rating-num{font-weight:800}
+.review-item__stars,.avg-rating-stars{color:#E3EF26}
+.review-item__text{font-size:.95rem;color:#DCE5E0}
+.dish-wa{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 18px;border-radius:12px;background:#E3EF26;color:#06231D;font:700 .9rem 'Poppins',sans-serif;text-decoration:none}
+.dish-wa.past{background:none;border:1.5px solid rgba(245,240,232,.35);color:#F5F0E8}
+.cta-card{background:none;border:0;box-shadow:none;padding:0;backdrop-filter:none}
+.btn-reserve{min-height:52px;box-shadow:none}.btn-reserve:hover{transform:none;box-shadow:none;background:#EEF85A}
+.share-btn{border-radius:12px;min-height:44px;font-size:.88rem}
+body #cnd-chatbot-toggle{background:#076653;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+:focus-visible{outline:3px solid #E3EF26;outline-offset:2px}
+@media(max-width:560px){nav{height:60px}.page{padding-top:88px}.cook-hero-inner{flex-direction:row;align-items:center;text-align:left}.cook-avatar{width:76px;height:76px}.cook-badges,.cook-location{justify-content:flex-start}}
+@media(max-width:560px){.nav__back{display:none}}
+@media(max-width:768px){.cta-section{bottom:calc(var(--cnd-tabbar-h,60px) + env(safe-area-inset-bottom))}.page{padding-bottom:180px}}

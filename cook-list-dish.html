@@ -253,12 +253,13 @@
     .action-links a.btn-primary{display:block;text-align:center;text-decoration:none;}
     .action-links a.link-plain{text-align:center;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.86rem;color:var(--orange);text-decoration:none;display:block;padding:12px;}
   </style>
+  <link rel="stylesheet" href="forms.css"/>
 </head>
 <body>
 
 <!-- Top bar -->
 <div class="topbar">
-  <a class="topbar__logo" href="index.html"><img src="brand_assets/logo-nav.png?v=20261213" alt="CookNextDoor" style="width:115px;height:72px;object-fit:contain;display:block;"/></a>
+  <a class="topbar__logo" href="index.html"><span class="pot"><img src="brand_assets/logo-nav.png?v=20261213" alt="" width="345" height="188"/></span>CookNextDoor</a>
   <a class="topbar__back" href="cook-register.html">← Cook profile</a>
 </div>
 
@@ -266,7 +267,7 @@
 
   <!-- Header & progress -->
   <div class="progress-header">
-    <h1>🍽️ List a <span style="color:var(--orange)">Dish</span></h1>
+    <h1>List a <span style="color:var(--orange)">Dish</span></h1>
     <p>Add a food listing to sell. Recipe &amp; video sharing is completely optional.</p>
     <div class="progress-bar" id="progressBar">
       <div class="prog-step active" data-step="1"><div class="prog-dot">1</div><div class="prog-label">Food listing</div></div>
@@ -300,8 +301,8 @@
     <div class="form-group">
       <label>Dish photo</label>
       <div class="photo-tabs">
-        <button class="photo-tab active" id="tabLibrary" onclick="switchTab('library')">📚 Use platform photo</button>
-        <button class="photo-tab" id="tabUpload" onclick="switchTab('upload')">📷 Upload my own</button>
+        <button class="photo-tab active" id="tabLibrary" onclick="switchTab('library')">Use a sample photo</button>
+        <button class="photo-tab" id="tabUpload" onclick="switchTab('upload')">Upload my own</button>
       </div>
 
       <!-- Library picker -->
@@ -549,7 +550,7 @@ Tips:
 
   <!-- ─────────────── STEP 3 — Review ─────────────── -->
   <div class="card hidden" id="step-3">
-    <h2>Step 3: <span>Review &amp; Publish</span> ✅</h2>
+    <h2>Step 3: <span>Review &amp; Publish</span></h2>
     <p class="subtitle" id="reviewSubtitle">Check everything looks right before publishing to your neighborhood.</p>
 
     <!-- Single dish review (shown when batch has 1 dish) -->

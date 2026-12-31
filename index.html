@@ -131,7 +131,7 @@
       --on-dark:#F5F0E8; --on-dark-soft:#B9C9C1;
       --orange:var(--lime); /* name used by shared scripts */
       --head:'Poppins',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
-      --gap:clamp(72px,10vw,128px);
+      --gap:clamp(56px,7.5vw,100px);
     }
     *{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -210,8 +210,7 @@
     .none.has-open .past{margin-top:64px} .none.has-open .tellbox{display:none}
 
     /* How */
-    .how{padding-top:0}
-    .how .wrap{border-top:1px solid var(--line);padding-top:var(--gap)}
+    .how{background:#fff}
     .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px);margin-top:44px;counter-reset:s}
     .steps li{list-style:none;counter-increment:s}
     .steps li::before{content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--forest);color:var(--lime);font:800 1.1rem var(--head);margin-bottom:18px}
@@ -220,8 +219,9 @@
     /* Cook */
     .cook .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,96px);align-items:center}
     .cook .btn{margin-top:32px}
-    .cook dl{border-top:1px solid rgba(245,240,232,.18)}
-    .cook dl div{display:grid;grid-template-columns:9.5rem 1fr;gap:20px;padding:20px 0;border-bottom:1px solid rgba(245,240,232,.18)}
+    .cook figure img{aspect-ratio:4/3.9}
+    .cook dl{border-top:1px solid rgba(245,240,232,.18);margin-top:28px}
+    .cook dl div{display:grid;grid-template-columns:9.5rem 1fr;gap:20px;padding:16px 0;border-bottom:1px solid rgba(245,240,232,.18)}
     .cook dt{font:700 1.05rem/1.4 var(--head);color:var(--lime)} .cook dd{color:var(--on-dark-soft)}
 
     /* FAQ */
@@ -234,7 +234,7 @@
     details p{color:var(--ink-soft);padding-bottom:22px;max-width:62ch}
 
     /* End */
-    .end{background:var(--lime);color:var(--forest);padding-block:clamp(56px,7vw,88px)}
+    .end{background:var(--lime);color:var(--forest);padding-block:clamp(40px,4.5vw,60px)}
     .end .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px 48px;flex-wrap:wrap}
     .end h2{max-width:16ch} .end-act{display:flex;gap:14px;flex-wrap:wrap} .end .btn-line{box-shadow:inset 0 0 0 1.5px rgba(6,35,29,.5)}
     footer{background:var(--forest);color:var(--on-dark-soft);padding:56px 0 48px;font-size:.95rem}
@@ -303,8 +303,8 @@
 <section id="listings">
   <div class="wrap none" id="food">
     <div>
-      <h2 id="foodH" data-t="noneH">Nothing open for pickup right now</h2>
-      <p class="lead" id="foodP" data-t="noneP">Our cooks make small batches, so some days are quiet. Leave your email and we'll write when a cook lists something new.</p>
+      <h2 id="foodH" data-t="noneH">No food open today</h2>
+      <p class="lead" id="foodP" data-t="noneP">Our cooks are home cooks, not a shop, so some days are quiet. Leave your email and we'll write when someone lists a dish.</p>
       <div class="dishes" id="open" hidden></div>
       <div class="tellbox" id="tell">
         <form class="tell" id="tellForm">
@@ -335,17 +335,21 @@
 
 <section class="cook dark" id="cook">
   <div class="wrap">
+    <figure>
+      <img src="brand_assets/pic-cook-1200.webp" srcset="brand_assets/pic-cook-800.webp 800w, brand_assets/pic-cook-1200.webp 1200w" sizes="(max-width:900px) 100vw, 560px" width="1200" height="900" loading="lazy" alt="Hands ladling food from a pot into takeaway tubs in an HDB kitchen"/>
+      <figcaption data-t="illus">Illustration</figcaption>
+    </figure>
     <div>
       <h2 data-t="cookH">Already cooking? Make a few more.</h2>
       <p class="lead" data-t="cookP">List the extra portions from a meal you were making anyway. It's free, and you stop whenever you like.</p>
+      <dl>
+        <div><dt data-t="c1">0% commission</dt><dd data-t="c1p">Sell a portion for $5 and you receive $5.</dd></div>
+        <div><dt data-t="c2">Your rules</dt><dd data-t="c2p">You choose the dish, price, number of portions and pickup time.</dd></div>
+        <div><dt data-t="c3">Address private</dt><dd data-t="c3p">Your listing shows only your area. You share the pickup spot yourself.</dd></div>
+      </dl>
       <a class="btn btn-lime" href="cook-register.html" data-t="start">Start cooking</a>
       <p style="margin-top:18px"><a class="link" href="sell-home-cooked-food.html" data-t="cookGuide">Read the rules first</a></p>
     </div>
-    <dl>
-      <div><dt data-t="c1">0% commission</dt><dd data-t="c1p">Sell a portion for $5 and you receive $5.</dd></div>
-      <div><dt data-t="c2">Your rules</dt><dd data-t="c2p">You choose the dish, price, number of portions and pickup time.</dd></div>
-      <div><dt data-t="c3">Address private</dt><dd data-t="c3p">Your listing shows only your area. You share the pickup spot yourself.</dd></div>
-    </dl>
   </div>
 </section>
 
@@ -365,7 +369,7 @@
 <section class="end">
   <div class="wrap">
     <h2 data-t="endH">What's your best dish?</h2>
-    <div class="end-act"><a class="btn btn-dark" href="cook-register.html" data-t="start">Start cooking</a><a class="btn btn-line" href="#listings" data-t="navFood">Food</a></div>
+    <div class="end-act"><a class="btn btn-dark" href="cook-register.html" data-t="start">Start cooking</a></div>
   </div>
 </section>
 </main>
@@ -390,7 +394,7 @@
       h1:"Home-cooked food from a neighbour's kitchen", sub:"Reserve on WhatsApp, collect within 1 km, pay the cook directly.",
       seeFood:"See what's open", tellMe:"Tell me when there's food", sellLink:"Cooking extra? Sell 3 to 5 portions", facts:"Self pickup. PayNow, PayLah or cash. 0% commission.", illus:"Illustration",
       openH:"Open for pickup", openP:"Message the cook to reserve, then collect it yourself.",
-      noneH:"Nothing open for pickup right now", noneP:"Our cooks make small batches, so some days are quiet. Leave your email and we'll write when a cook lists something new.",
+      noneH:"No food open today", noneP:"Our cooks are home cooks, not a shop, so some days are quiet. Leave your email and we'll write when someone lists a dish.",
       email:"Your email", tellBtn:"Tell me when there's food", tellNote:"Only for new food. No newsletters.", tellOk:"Done. We'll write when there's new food.", tellBad:"That didn't save. Please check your connection and try again.",
       pastH:"Cooked before", ask:"Ask for next batch", last:"Last pickup", reserve:"Reserve on WhatsApp", per:"per portion", pickup:"Pickup",
       howH:"How it works", s1:"Find a dish nearby", s1p:"Every dish shows the cook, the price and the pickup time.", s2:"Reserve on WhatsApp", s2p:"Message the cook directly. Ask about ingredients or allergies first.", s3:"Collect and pay", s3p:"Meet at the agreed spot. Pay by PayNow, PayLah or cash.",
@@ -408,7 +412,7 @@
       h1:"邻居家厨房的家常菜", sub:"用 WhatsApp 预留，一公里内自取，直接付款给家厨。",
       seeFood:"看看现在有什么", tellMe:"有新菜时通知我", sellLink:"煮多了？卖出三到五份", facts:"自取。PayNow、PayLah 或现金。零佣金。", illus:"示意图",
       openH:"现在可以预留", openP:"先联系家厨预留，再按时自取。",
-      noneH:"现在没有可取的菜品", noneP:"家厨每次只做几份，有些日子会比较安静。留下电邮，有新菜上架时我们会写信告诉您。",
+      noneH:"今天没有可以预留的菜", noneP:"家厨是在家做饭的邻居，不是店家，所以有些日子比较安静。留下电邮，有新菜上架时我们会写信告诉您。",
       email:"您的电邮", tellBtn:"有新菜时通知我", tellNote:"只在有新菜时联系，不发广告。", tellOk:"好了。有新菜时我们会写信给您。", tellBad:"没有保存成功，请检查网络后再试一次。",
       pastH:"之前做过的菜", ask:"询问下一批", last:"上次取餐", reserve:"用 WhatsApp 预留", per:"每份", pickup:"取餐",
       howH:"如何使用", s1:"找附近的菜", s1p:"每道菜都写明家厨、价格和取餐时间。", s2:"用 WhatsApp 预留", s2p:"直接联系家厨，先问清楚食材和过敏原。", s3:"自取并付款", s3p:"在约好的地点见面，用 PayNow、PayLah 或现金付款。",
@@ -459,6 +463,7 @@
   }));
 
   const $ = id => document.getElementById(id);
+  const cap = n => String(n || '').replace(/(^|\s)[a-z]/g, x => x.toUpperCase()); // tidy names typed in lower case
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
   const money = p => /^\d+(\.\d{1,2})?$/.test(String(p ?? '').trim()) ? '$' + String(p).trim() : String(p ?? '');
   const photo = d => /^(data:image\/|https:\/\/|food_images\/)/.test(d.imageUrl || '') ? `<img src="${esc(d.imageUrl)}" alt="" loading="lazy">` : '';
@@ -490,11 +495,11 @@
     $('food').classList.toggle('has-open', open.length > 0);
     $('open').hidden = !open.length;
     $('open').innerHTML = open.map(d => `<article class="dish"><a href="${profile(d)}"><div class="ph">${photo(d)}</div><div class="tx"><h3>${esc(d.dishName)}</h3>
-      <p class="meta">${esc(d.cookName)}, ${esc(d.neighborhood)}</p>${(d.dietary || []).length ? `<p class="meta">${esc(d.dietary.map(x => x.replace(/^[^\p{L}]+/u, '')).join(', '))}</p>` : ''}
+      <p class="meta">${esc(cap(d.cookName))}, ${esc(d.neighborhood)}</p>${(d.dietary || []).length ? `<p class="meta">${esc(d.dietary.map(x => x.replace(/^[^\p{L}]+/u, '')).join(', '))}</p>` : ''}
       ${at(d) ? `<p class="when">${t('pickup')} ${esc(when(d, true))}</p>` : ''}<p class="price">${esc(money(d.price))} <small>${t('per')}</small></p></div></a>
       <div class="act">${wa(d, 'btn-wa', t('reserve'), 'home-card')}</div></article>`).join('');
     $('past').hidden = !past.length;
-    $('pastList').innerHTML = past.map(d => `<li><div class="ph">${photo(d)}</div><div><b>${esc(d.dishName)}</b><span>${esc(d.cookName)}, ${esc(d.neighborhood)}</span><span>${t('last')} ${esc(when(d))}</span></div>${wa(d, 'btn-line', t('ask'), 'home-past')}</li>`).join('');
+    $('pastList').innerHTML = past.map(d => `<li><div class="ph">${photo(d)}</div><div><b>${esc(d.dishName)}</b><span>${esc(cap(d.cookName))}, ${esc(d.neighborhood)}</span><span>${t('last')} ${esc(when(d))}</span></div>${wa(d, 'btn-line', t('ask'), 'home-past')}</li>`).join('');
   };
   onSnapshot(query(collection(db, 'dishes'), where('isActive', '==', true), orderBy('createdAt', 'desc'), limit(30)),
     s => { dishes = s.docs.map(d => ({ ...d.data(), id: d.id })); renderFood(); },
