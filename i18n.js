@@ -389,7 +389,7 @@
       /* ── news.html ────────────────────────────── */
       'news.heroTag':     '📰 Community News',
       'news.heroH1':      'Home Cook &amp; Food<br/><span>Stories Near You</span>',
-      'news.heroP':       'Latest news on home-based food businesses, food charity, and community cooking across Singapore &amp; Malaysia.',
+      'news.heroP':       'Latest news on home-based food businesses, food charity, and community cooking across Singapore.',
       'news.filterAll':     '🗂 All',
       'news.filterBiz':     '🏠 Home Biz',
       'news.filterCharity': '🤝 Charity',
@@ -930,7 +930,7 @@
       /* ── news.html ──────────────────────────────── */
       'news.heroTag':     '📰 社区新闻',
       'news.heroH1':      '家厨美食<br/><span>你身边的故事</span>',
-      'news.heroP':       '来自新加坡和马来西亚的家庭厨房资讯、慈善美食与社区烹饪最新动态。',
+      'news.heroP':       '来自新加坡的家庭厨房资讯、慈善美食与社区烹饪最新动态。',
       'news.filterAll':     '🗂 全部',
       'news.filterBiz':     '🏠 家庭厨房',
       'news.filterCharity': '🤝 公益',
