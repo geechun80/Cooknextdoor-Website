@@ -1,4 +1,4 @@
-const CACHE = 'cnd-v22';
+const CACHE = 'cnd-v23';
 const PRECACHE = [
   '/',
   '/index.html',

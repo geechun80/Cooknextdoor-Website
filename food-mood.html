@@ -9,12 +9,12 @@
   <meta name="theme-color" content="#06231D"/>
   <link rel="manifest" href="manifest.json"/>
   <title data-t="title">What to Eat Today? Pick a Mood | CookNextDoor Singapore</title>
-  <meta name="description" content="Can&#x27;t decide what to eat? Tap your mood for one dish idea, then tell us if you&#x27;d like a neighbour to cook it. Free, in Singapore."/>
+  <meta name="description" content="Can&#x27;t decide what to eat? Tap your mood for today&#x27;s dish idea, then tell us if you&#x27;d like a neighbour to cook it. Free, in Singapore."/>
   <link rel="canonical" href="https://cooknextdoor.org/food-mood.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CookNextDoor" />
   <meta property="og:title" content="What should you eat today?" />
-  <meta property="og:description" content="Can&#x27;t decide what to eat? Tap your mood for one dish idea, then tell us if you&#x27;d like a neighbour to cook it. Free, in Singapore." />
+  <meta property="og:description" content="Can&#x27;t decide what to eat? Tap your mood for today&#x27;s dish idea, then tell us if you&#x27;d like a neighbour to cook it. Free, in Singapore." />
   <meta property="og:url" content="https://cooknextdoor.org/food-mood.html" />
   <meta property="og:image" content="https://cooknextdoor.org/brand_assets/share-cover.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -33,7 +33,7 @@
    "@id": "https://cooknextdoor.org/food-mood.html",
    "url": "https://cooknextdoor.org/food-mood.html",
    "name": "What should you eat today?",
-   "description": "Can't decide what to eat? Tap your mood for one dish idea, then tell us if you'd like a neighbour to cook it. Free, in Singapore.",
+   "description": "Can't decide what to eat? Tap your mood for today's dish idea, then tell us if you'd like a neighbour to cook it. Free, in Singapore.",
    "inLanguage": [
     "en",
     "zh-Hans"
@@ -135,7 +135,7 @@
     .line{font-size:clamp(1.15rem,1.9vw,1.45rem);line-height:1.45;margin-top:14px;max-width:26ch;text-wrap:pretty} .lang-zh .line{max-width:20em}
     .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px} .acts .btn[disabled]{background:#DDE5D0;color:var(--forest);cursor:default}
     .fine{font-size:.875rem;line-height:1.5;color:var(--ink-soft);margin-top:16px} .fine+.fine{margin-top:2px}
-    .js .idea{display:none;margin-top:16px;scroll-margin-top:1200px} .js .idea.on{display:grid} .js.picked .intro{display:none}
+    .mood{padding:0} .js .mood{scroll-margin-top:1200px} .js .idea{display:none;margin-top:16px} .js .idea.on{display:grid} .acts .next{flex-basis:100%;text-align:left;background:none;border:0;padding:8px 0;color:var(--ink);cursor:pointer;text-decoration-line:underline} .js.picked .intro{display:none}
     #again{display:none;padding:10px 0} .js.picked #again{display:inline-block}
     .now{margin-top:20px;background:#fff;border-radius:20px;padding:22px 22px 8px} .now h2{font-size:1.25rem} .now ul{list-style:none;margin-top:12px}
     .now li a{display:flex;align-items:center;gap:14px;padding:12px 0;text-decoration:none;border-top:1px solid var(--line)} .now img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
@@ -147,7 +147,7 @@
     .about{padding-block:var(--gap)} .about h2{font-size:clamp(1.5rem,2.6vw,2.1rem)} .about p{max-width:66ch;margin-top:16px;color:var(--ink-soft)} .about .go{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:24px}
     @media (max-width:760px){
       .moods{grid-template-columns:1fr 1fr;gap:10px} .moods a{padding:14px 16px;border-radius:16px}
-      .idea{grid-template-columns:1fr;gap:18px} .idea img{aspect-ratio:4/3} .acts .btn{flex:1;padding:0 14px} .mail{grid-template-columns:1fr}
+      .idea{grid-template-columns:1fr;gap:18px} .idea img{aspect-ratio:4/3} .acts .btn{flex:1 1 40%;padding:0 14px} .mail{grid-template-columns:1fr}
     }
     body #cnd-chatbot-toggle{background:var(--teal);box-shadow:0 4px 16px rgba(6,35,29,.35)}
     @media (max-width:900px){
@@ -180,7 +180,7 @@
   <div class="wrap">
     <div class="intro">
       <h1 data-t="h1">What should you eat today?</h1>
-      <p class="lead" data-t="lead">Tap the mood that fits. You get one dish idea.</p>
+      <p class="lead" data-t="lead">Tap the mood that fits. There's a new dish every day.</p>
       <ul class="moods">
         <li><a href="#tired"><b data-t="tiredM">Tired</b><span data-t="tiredF">Battery at 3%.</span></a></li>
         <li><a href="#comfort"><b data-t="comfortM">Comfort</b><span data-t="comfortF">I need a hug, or rice.</span></a></li>
@@ -192,68 +192,208 @@
     </div>
     <a class="link" id="again" href="food-mood.html" data-t="again">Pick another mood</a>
     <div class="now" id="now" hidden><h2 data-t="openH">Open for pickup now</h2><ul id="nowList"></ul></div>
-    <article class="idea" id="tired" data-dish="chicken-soup">
-      <img src="food_images/mood-chicken-soup.webp" alt="" width="800" height="800" loading="lazy"/>
-      <div>
-        <p class="kick" data-t="tiredM">Tired</p>
-        <h2 tabindex="-1" data-t="tiredD">Chicken soup</h2>
-        <p class="line" data-t="tiredL">You're chicken soup. Warm, quiet, no more decisions today.</p>
-        <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button></div>
-        <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
-      </div>
-    </article>
-    <article class="idea" id="comfort" data-dish="nasi-lemak">
-      <img src="food_images/mood-nasi-lemak.webp" alt="" width="800" height="800" loading="lazy"/>
-      <div>
-        <p class="kick" data-t="comfortM">Comfort</p>
-        <h2 tabindex="-1" data-t="comfortD">Nasi lemak</h2>
-        <p class="line" data-t="comfortL">You're nasi lemak. One plate and everything feels a bit more okay.</p>
-        <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button></div>
-        <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
-      </div>
-    </article>
-    <article class="idea" id="celebrating" data-dish="biryani">
-      <img src="food_images/mood-biryani.webp" alt="" width="800" height="800" loading="lazy"/>
-      <div>
-        <p class="kick" data-t="celebratingM">Celebrating</p>
-        <h2 tabindex="-1" data-t="celebratingD">Biryani</h2>
-        <p class="line" data-t="celebratingL">You're biryani. You turned up, so now it's a party.</p>
-        <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button></div>
-        <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
-      </div>
-    </article>
-    <article class="idea" id="light" data-dish="thosai">
-      <img src="food_images/mood-thosai.webp" alt="" width="800" height="800" loading="lazy"/>
-      <div>
-        <p class="kick" data-t="lightM">Something light</p>
-        <h2 tabindex="-1" data-t="lightD">Thosai</h2>
-        <p class="line" data-t="lightL">You're thosai. Light and crisp, but you still fill the plate.</p>
-        <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button></div>
-        <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
-        <p class="fine"><span data-t="credit">Photo</span>: <a href="https://commons.wikimedia.org/wiki/File:Dosa_at_Sri_Ganesha_Restauran,_Bangkok_(44570742744).jpg" target="_blank" rel="noopener">Vee Satayamas</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener license">CC BY 2.0</a></p>
-      </div>
-    </article>
-    <article class="idea" id="spicy" data-dish="laksa">
-      <img src="food_images/mood-laksa.webp" alt="" width="800" height="800" loading="lazy"/>
-      <div>
-        <p class="kick" data-t="spicyM">Spicy</p>
-        <h2 tabindex="-1" data-t="spicyD">Laksa</h2>
-        <p class="line" data-t="spicyL">You're laksa. Small bowl, big opinions.</p>
-        <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button></div>
-        <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
-      </div>
-    </article>
-    <article class="idea" id="sweet" data-dish="ondeh-ondeh">
-      <img src="food_images/mood-ondeh-ondeh.webp" alt="" width="800" height="800" loading="lazy"/>
-      <div>
-        <p class="kick" data-t="sweetM">Sweet</p>
-        <h2 tabindex="-1" data-t="sweetD">Ondeh-ondeh</h2>
-        <p class="line" data-t="sweetL">You're ondeh-ondeh. Soft outside, gula melaka waiting to burst.</p>
-        <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button></div>
-        <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
-        <p class="fine"><span data-t="credit">Photo</span>: <a href="https://commons.wikimedia.org/wiki/File:Ondeh_ondeh_kueh.jpg" target="_blank" rel="noopener">ProjectManhattan</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener license">CC BY-SA 3.0</a></p>
-      </div>
-    </article>
+    <section class="mood" id="tired">
+      <article class="idea" data-dish="chicken-soup">
+        <img src="food_images/mood-chicken-soup.webp" alt="" width="800" height="800" loading="lazy"/>
+        <div>
+          <p class="kick"><span data-t="tiredM">Tired</span><span class="pick" hidden>: <span data-t="today">today's dish</span></span></p>
+          <h2 tabindex="-1" data-t="chicken-soupD">Chicken soup</h2>
+          <p class="line" data-t="chicken-soupL">You're chicken soup. Warm, quiet, no more decisions today.</p>
+          <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button><button class="link next" type="button" data-t="next">Show me another</button></div>
+          <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+        </div>
+      </article>
+      <article class="idea" data-dish="chicken-rice">
+        <img src="food_images/mood-chicken-rice.webp" alt="" width="800" height="800" loading="lazy"/>
+        <div>
+          <p class="kick"><span data-t="tiredM">Tired</span><span class="pick" hidden>: <span data-t="today">today's dish</span></span></p>
+          <h2 tabindex="-1" data-t="chicken-riceD">Chicken rice</h2>
+          <p class="line" data-t="chicken-riceL">You're chicken rice. Low effort, dependable, always the right answer.</p>
+          <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button><button class="link next" type="button" data-t="next">Show me another</button></div>
+          <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+        </div>
+      </article>
+      <article class="idea" data-dish="kaya-toast">
+        <img src="food_images/mood-kaya-toast.webp" alt="" width="800" height="800" loading="lazy"/>
+        <div>
+          <p class="kick"><span data-t="tiredM">Tired</span><span class="pick" hidden>: <span data-t="today">today's dish</span></span></p>
+          <h2 tabindex="-1" data-t="kaya-toastD">Kaya toast</h2>
+          <p class="line" data-t="kaya-toastL">You're kaya toast. A bit burnt out, still sweet.</p>
+          <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button><button class="link next" type="button" data-t="next">Show me another</button></div>
+          <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+          <p class="fine"><span data-t="credit">Photo (cropped)</span>: <a href="https://commons.wikimedia.org/wiki/File:Kaya_toast_on_a_plate.jpg" target="_blank" rel="noopener">Pinklily08</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a></p>
+        </div>
+      </article>
+    </section>
+    <section class="mood" id="comfort">
+      <article class="idea" data-dish="nasi-lemak">
+        <img src="food_images/mood-nasi-lemak.webp" alt="" width="800" height="800" loading="lazy"/>
+        <div>
+          <p class="kick"><span data-t="comfortM">Comfort</span><span class="pick" hidden>: <span data-t="today">today's dish</span></span></p>
+          <h2 tabindex="-1" data-t="nasi-lemakD">Nasi lemak</h2>
+          <p class="line" data-t="nasi-lemakL">You're nasi lemak. One plate and everything feels a bit more okay.</p>
+          <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button><button class="link next" type="button" data-t="next">Show me another</button></div>
+          <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+        </div>
+      </article>
+      <article class="idea" data-dish="rendang">
+        <img src="food_images/mood-rendang.webp" alt="" width="800" height="800" loading="lazy"/>
+        <div>
+          <p class="kick"><span data-t="comfortM">Comfort</span><span class="pick" hidden>: <span data-t="today">today's dish</span></span></p>
+          <h2 tabindex="-1" data-t="rendangD">Rendang</h2>
+          <p class="line" data-t="rendangL">You're rendang. Slow and warm, and even better tomorrow.</p>
+          <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button><button class="link next" type="button" data-t="next">Show me another</button></div>
+          <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+        </div>
+      </article>
+      <article class="idea" data-dish="murtabak">
+        <img src="food_images/mood-murtabak.webp" alt="" width="800" height="800" loading="lazy"/>
+        <div>
+          <p class="kick"><span data-t="comfortM">Comfort</span><span class="pick" hidden>: <span data-t="today">today's dish</span></span></p>
+          <h2 tabindex="-1" data-t="murtabakD">Murtabak</h2>
+          <p class="line" data-t="murtabakL">You're murtabak. Folded up tight, with all the good stuff inside.</p>
+          <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button><button class="link next" type="button" data-t="next">Show me another</button></div>
+          <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+          <p class="fine"><span data-t="credit">Photo (cropped)</span>: <a href="https://commons.wikimedia.org/wiki/File:Murtabak.jpg" target="_blank" rel="noopener">Mojackjutaily</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a></p>
+        </div>
+      </article>
+    </section>
+    <section class="mood" id="celebrating">
+      <article class="idea" data-dish="biryani">
+        <img src="food_images/mood-biryani.webp" alt="" width="800" height="800" loading="lazy"/>
+        <div>
+          <p class="kick"><span data-t="celebratingM">Celebrating</span><span class="pick" hidden>: <span data-t="today">today's dish</span></span></p>
+          <h2 tabindex="-1" data-t="biryaniD">Biryani</h2>
+          <p class="line" data-t="biryaniL">You're biryani. You turned up, so now it's a party.</p>
+          <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button><button class="link next" type="button" data-t="next">Show me another</button></div>
+          <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+        </div>
+      </article>
+      <article class="idea" data-dish="satay">
+        <img src="food_images/mood-satay.webp" alt="" width="800" height="800" loading="lazy"/>
+        <div>
+          <p class="kick"><span data-t="celebratingM">Celebrating</span><span class="pick" hidden>: <span data-t="today">today's dish</span></span></p>
+          <h2 tabindex="-1" data-t="satayD">Satay</h2>
+          <p class="line" data-t="satayL">You're satay. Nobody stops at one stick.</p>
+          <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button><button class="link next" type="button" data-t="next">Show me another</button></div>
+          <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+        </div>
+      </article>
+      <article class="idea" data-dish="fish-head-curry">
+        <img src="food_images/mood-fish-head-curry.webp" alt="" width="800" height="800" loading="lazy"/>
+        <div>
+          <p class="kick"><span data-t="celebratingM">Celebrating</span><span class="pick" hidden>: <span data-t="today">today's dish</span></span></p>
+          <h2 tabindex="-1" data-t="fish-head-curryD">Fish head curry</h2>
+          <p class="line" data-t="fish-head-curryL">You're fish head curry. A bit dramatic, and the whole table loves it.</p>
+          <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button><button class="link next" type="button" data-t="next">Show me another</button></div>
+          <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+          <p class="fine"><span data-t="credit">Photo (cropped)</span>: <a href="https://commons.wikimedia.org/wiki/File:Fisheadcurry.JPG" target="_blank" rel="noopener">Chensiyuan</a></p>
+        </div>
+      </article>
+    </section>
+    <section class="mood" id="light">
+      <article class="idea" data-dish="thosai">
+        <img src="food_images/mood-thosai.webp" alt="" width="800" height="800" loading="lazy"/>
+        <div>
+          <p class="kick"><span data-t="lightM">Something light</span><span class="pick" hidden>: <span data-t="today">today's dish</span></span></p>
+          <h2 tabindex="-1" data-t="thosaiD">Thosai</h2>
+          <p class="line" data-t="thosaiL">You're thosai. Light and crisp, but you still fill the plate.</p>
+          <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button><button class="link next" type="button" data-t="next">Show me another</button></div>
+          <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+          <p class="fine"><span data-t="credit">Photo (cropped)</span>: <a href="https://commons.wikimedia.org/wiki/File:Dosa_at_Sri_Ganesha_Restauran,_Bangkok_(44570742744).jpg" target="_blank" rel="noopener">Vee Satayamas</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener license">CC BY 2.0</a></p>
+        </div>
+      </article>
+      <article class="idea" data-dish="popiah">
+        <img src="food_images/mood-popiah.webp" alt="" width="800" height="800" loading="lazy"/>
+        <div>
+          <p class="kick"><span data-t="lightM">Something light</span><span class="pick" hidden>: <span data-t="today">today's dish</span></span></p>
+          <h2 tabindex="-1" data-t="popiahD">Popiah</h2>
+          <p class="line" data-t="popiahL">You're popiah. Fresh, neat, holding it all together.</p>
+          <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button><button class="link next" type="button" data-t="next">Show me another</button></div>
+          <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+          <p class="fine"><span data-t="credit">Photo (cropped)</span>: <a href="https://commons.wikimedia.org/wiki/File:LunBhia.jpg" target="_blank" rel="noopener">Sjschen</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener license">CC BY-SA 3.0</a></p>
+        </div>
+      </article>
+      <article class="idea" data-dish="otak-otak">
+        <img src="food_images/mood-otak-otak.webp" alt="" width="800" height="800" loading="lazy"/>
+        <div>
+          <p class="kick"><span data-t="lightM">Something light</span><span class="pick" hidden>: <span data-t="today">today's dish</span></span></p>
+          <h2 tabindex="-1" data-t="otak-otakD">Otak-otak</h2>
+          <p class="line" data-t="otak-otakL">You're otak-otak. Small, smoky, happy in your own leaf.</p>
+          <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button><button class="link next" type="button" data-t="next">Show me another</button></div>
+          <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+          <p class="fine"><span data-t="credit">Photo (cropped)</span>: <a href="https://commons.wikimedia.org/wiki/File:Otak-otak_Jakarta.JPG" target="_blank" rel="noopener">Midori</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener license">CC BY 3.0</a></p>
+        </div>
+      </article>
+    </section>
+    <section class="mood" id="spicy">
+      <article class="idea" data-dish="laksa">
+        <img src="food_images/mood-laksa.webp" alt="" width="800" height="800" loading="lazy"/>
+        <div>
+          <p class="kick"><span data-t="spicyM">Spicy</span><span class="pick" hidden>: <span data-t="today">today's dish</span></span></p>
+          <h2 tabindex="-1" data-t="laksaD">Laksa</h2>
+          <p class="line" data-t="laksaL">You're laksa. Small bowl, big opinions.</p>
+          <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button><button class="link next" type="button" data-t="next">Show me another</button></div>
+          <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+        </div>
+      </article>
+      <article class="idea" data-dish="tom-yum">
+        <img src="food_images/mood-tom-yum.webp" alt="" width="800" height="800" loading="lazy"/>
+        <div>
+          <p class="kick"><span data-t="spicyM">Spicy</span><span class="pick" hidden>: <span data-t="today">today's dish</span></span></p>
+          <h2 tabindex="-1" data-t="tom-yumD">Tom yum</h2>
+          <p class="line" data-t="tom-yumL">You're tom yum. Hot, sour, and everyone still wants more.</p>
+          <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button><button class="link next" type="button" data-t="next">Show me another</button></div>
+          <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+          <p class="fine"><span data-t="credit">Photo (cropped)</span>: <a href="https://commons.wikimedia.org/wiki/File:Tom_yam_kung_maenam.jpg" target="_blank" rel="noopener">Takeaway</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener license">CC BY-SA 3.0</a></p>
+        </div>
+      </article>
+      <article class="idea" data-dish="asam-laksa">
+        <img src="food_images/mood-asam-laksa.webp" alt="" width="800" height="800" loading="lazy"/>
+        <div>
+          <p class="kick"><span data-t="spicyM">Spicy</span><span class="pick" hidden>: <span data-t="today">today's dish</span></span></p>
+          <h2 tabindex="-1" data-t="asam-laksaD">Asam laksa</h2>
+          <p class="line" data-t="asam-laksaL">You're asam laksa. A little sour today, but never boring.</p>
+          <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button><button class="link next" type="button" data-t="next">Show me another</button></div>
+          <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+        </div>
+      </article>
+    </section>
+    <section class="mood" id="sweet">
+      <article class="idea" data-dish="ondeh-ondeh">
+        <img src="food_images/mood-ondeh-ondeh.webp" alt="" width="800" height="800" loading="lazy"/>
+        <div>
+          <p class="kick"><span data-t="sweetM">Sweet</span><span class="pick" hidden>: <span data-t="today">today's dish</span></span></p>
+          <h2 tabindex="-1" data-t="ondeh-ondehD">Ondeh-ondeh</h2>
+          <p class="line" data-t="ondeh-ondehL">You're ondeh-ondeh. Soft outside, gula melaka waiting to burst.</p>
+          <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button><button class="link next" type="button" data-t="next">Show me another</button></div>
+          <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+          <p class="fine"><span data-t="credit">Photo (cropped)</span>: <a href="https://commons.wikimedia.org/wiki/File:Ondeh_ondeh_kueh.jpg" target="_blank" rel="noopener">ProjectManhattan</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener license">CC BY-SA 3.0</a></p>
+        </div>
+      </article>
+      <article class="idea" data-dish="pandan-cake">
+        <img src="food_images/mood-pandan-cake.webp" alt="" width="800" height="800" loading="lazy"/>
+        <div>
+          <p class="kick"><span data-t="sweetM">Sweet</span><span class="pick" hidden>: <span data-t="today">today's dish</span></span></p>
+          <h2 tabindex="-1" data-t="pandan-cakeD">Pandan cake</h2>
+          <p class="line" data-t="pandan-cakeL">You're pandan cake. Soft, cheerful, gone in ten minutes.</p>
+          <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button><button class="link next" type="button" data-t="next">Show me another</button></div>
+          <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+          <p class="fine"><span data-t="credit">Photo (cropped)</span>: <a href="https://commons.wikimedia.org/wiki/File:Sifon_pandan.JPG" target="_blank" rel="noopener">Midori</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener license">CC BY 3.0</a></p>
+        </div>
+      </article>
+      <article class="idea" data-dish="kueh-lapis">
+        <img src="food_images/mood-kueh-lapis.webp" alt="" width="800" height="800" loading="lazy"/>
+        <div>
+          <p class="kick"><span data-t="sweetM">Sweet</span><span class="pick" hidden>: <span data-t="today">today's dish</span></span></p>
+          <h2 tabindex="-1" data-t="kueh-lapisD">Kueh lapis</h2>
+          <p class="line" data-t="kueh-lapisL">You're kueh lapis. Many layers, best enjoyed one at a time.</p>
+          <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button><button class="link next" type="button" data-t="next">Show me another</button></div>
+          <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+          <p class="fine"><span data-t="credit">Photo (cropped)</span>: <a href="https://commons.wikimedia.org/wiki/File:Kue_Lapis.jpg" target="_blank" rel="noopener">Shitadevi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener license">CC BY-SA 4.0</a></p>
+        </div>
+      </article>
+    </section>
     <div class="mail" id="mail" hidden>
       <div><h2 data-t="mailH">Want to know when a neighbour cooks?</h2><p class="lead"><span id="none" data-t="none" hidden>No neighbour has food open for pickup right now.</span> <span data-t="mailP">We'll email you when someone lists food.</span></p></div>
       <form id="mailForm">
@@ -266,7 +406,7 @@
   </div>
   <section class="about"><div class="wrap">
     <h2 data-t="aH">Ideas first, neighbours next</h2>
-    <p data-t="a1">These are dish ideas, not listings. Seeing a dish here doesn't mean someone is cooking it today. When you tap "I'd eat this", we add one to that dish's count, with no name attached. We use the counts to show home cooks what people would like to eat.</p>
+    <p data-t="a1">These are dish ideas, not listings. The dish for each mood changes at midnight, and seeing one here doesn't mean someone is cooking it. When you tap "I'd eat this", we add one to that dish's count, with no name attached. We use the counts to show home cooks what people would like to eat.</p>
     <p data-t="a2">CookNextDoor is a free platform where home cooks in Singapore offer extra portions to neighbours, usually within 1 km. You reserve on WhatsApp, collect the food yourself and pay the cook directly by PayNow, PayLah or cash. There is no delivery and no commission.</p>
     <div class="go"><a class="link" href="index.html#listings" data-t="aFood">See today's food</a><a class="link" href="sell-home-cooked-food.html" data-t="aCook">Cooking extra? How to sell it</a></div>
   </div></section>
@@ -307,15 +447,18 @@
   "fPrivacy": "Privacy",
   "title": "What to Eat Today? Pick a Mood | CookNextDoor Singapore",
   "h1": "What should you eat today?",
-  "lead": "Tap the mood that fits. You get one dish idea.",
+  "lead": "Tap the mood that fits. There's a new dish every day.",
   "want": "I'd eat this",
   "wanted": "Counted. Thank you.",
   "wantBad": "Didn't save. Try again",
   "share": "Share mine",
   "copied": "Copied",
   "again": "Pick another mood",
+  "next": "Show me another",
+  "today": "today's dish",
+  "more": "another idea",
   "idea": "A dish idea, not a listing. Picture for illustration.",
-  "credit": "Photo",
+  "credit": "Photo (cropped)",
   "none": "No neighbour has food open for pickup right now.",
   "openH": "Open for pickup now",
   "mailH": "Want to know when a neighbour cooks?",
@@ -328,35 +471,59 @@
   "mailOk": "Done. We'll write when there's new food.",
   "mailBad": "That didn't save. Please check your connection and try again.",
   "aH": "Ideas first, neighbours next",
-  "a1": "These are dish ideas, not listings. Seeing a dish here doesn't mean someone is cooking it today. When you tap \"I'd eat this\", we add one to that dish's count, with no name attached. We use the counts to show home cooks what people would like to eat.",
+  "a1": "These are dish ideas, not listings. The dish for each mood changes at midnight, and seeing one here doesn't mean someone is cooking it. When you tap \"I'd eat this\", we add one to that dish's count, with no name attached. We use the counts to show home cooks what people would like to eat.",
   "a2": "CookNextDoor is a free platform where home cooks in Singapore offer extra portions to neighbours, usually within 1 km. You reserve on WhatsApp, collect the food yourself and pay the cook directly by PayNow, PayLah or cash. There is no delivery and no commission.",
   "aFood": "See today's food",
   "aCook": "Cooking extra? How to sell it",
   "shareTail": "What are you today?",
   "tiredM": "Tired",
   "tiredF": "Battery at 3%.",
-  "tiredD": "Chicken soup",
-  "tiredL": "You're chicken soup. Warm, quiet, no more decisions today.",
   "comfortM": "Comfort",
   "comfortF": "I need a hug, or rice.",
-  "comfortD": "Nasi lemak",
-  "comfortL": "You're nasi lemak. One plate and everything feels a bit more okay.",
   "celebratingM": "Celebrating",
   "celebratingF": "Something went right.",
-  "celebratingD": "Biryani",
-  "celebratingL": "You're biryani. You turned up, so now it's a party.",
   "lightM": "Something light",
   "lightF": "Food, but no food coma.",
-  "lightD": "Thosai",
-  "lightL": "You're thosai. Light and crisp, but you still fill the plate.",
   "spicyM": "Spicy",
   "spicyF": "Wake me up.",
-  "spicyD": "Laksa",
-  "spicyL": "You're laksa. Small bowl, big opinions.",
   "sweetM": "Sweet",
   "sweetF": "Just one bite. Okay, six.",
-  "sweetD": "Ondeh-ondeh",
-  "sweetL": "You're ondeh-ondeh. Soft outside, gula melaka waiting to burst."
+  "chicken-soupD": "Chicken soup",
+  "chicken-soupL": "You're chicken soup. Warm, quiet, no more decisions today.",
+  "chicken-riceD": "Chicken rice",
+  "chicken-riceL": "You're chicken rice. Low effort, dependable, always the right answer.",
+  "kaya-toastD": "Kaya toast",
+  "kaya-toastL": "You're kaya toast. A bit burnt out, still sweet.",
+  "nasi-lemakD": "Nasi lemak",
+  "nasi-lemakL": "You're nasi lemak. One plate and everything feels a bit more okay.",
+  "rendangD": "Rendang",
+  "rendangL": "You're rendang. Slow and warm, and even better tomorrow.",
+  "murtabakD": "Murtabak",
+  "murtabakL": "You're murtabak. Folded up tight, with all the good stuff inside.",
+  "biryaniD": "Biryani",
+  "biryaniL": "You're biryani. You turned up, so now it's a party.",
+  "satayD": "Satay",
+  "satayL": "You're satay. Nobody stops at one stick.",
+  "fish-head-curryD": "Fish head curry",
+  "fish-head-curryL": "You're fish head curry. A bit dramatic, and the whole table loves it.",
+  "thosaiD": "Thosai",
+  "thosaiL": "You're thosai. Light and crisp, but you still fill the plate.",
+  "popiahD": "Popiah",
+  "popiahL": "You're popiah. Fresh, neat, holding it all together.",
+  "otak-otakD": "Otak-otak",
+  "otak-otakL": "You're otak-otak. Small, smoky, happy in your own leaf.",
+  "laksaD": "Laksa",
+  "laksaL": "You're laksa. Small bowl, big opinions.",
+  "tom-yumD": "Tom yum",
+  "tom-yumL": "You're tom yum. Hot, sour, and everyone still wants more.",
+  "asam-laksaD": "Asam laksa",
+  "asam-laksaL": "You're asam laksa. A little sour today, but never boring.",
+  "ondeh-ondehD": "Ondeh-ondeh",
+  "ondeh-ondehL": "You're ondeh-ondeh. Soft outside, gula melaka waiting to burst.",
+  "pandan-cakeD": "Pandan cake",
+  "pandan-cakeL": "You're pandan cake. Soft, cheerful, gone in ten minutes.",
+  "kueh-lapisD": "Kueh lapis",
+  "kueh-lapisL": "You're kueh lapis. Many layers, best enjoyed one at a time."
  },
  "zh": {
   "navFood": "美食",
@@ -378,15 +545,18 @@
   "fPrivacy": "隐私政策",
   "title": "今天吃什么？选个心情 | CookNextDoor 新加坡",
   "h1": "今天该吃什么？",
-  "lead": "点一个最像你的心情，给你一道菜的灵感。",
+  "lead": "点一个最像你的心情，每天都有新的一道菜。",
   "want": "这个我想吃",
   "wanted": "已记下，谢谢您。",
   "wantBad": "没存好，再试一次",
   "share": "分享我的",
   "copied": "已复制",
   "again": "换个心情",
+  "next": "换一道",
+  "today": "今天这道",
+  "more": "再来一道",
   "idea": "这是菜式灵感，不是在售菜品。图片仅供示意。",
-  "credit": "照片",
+  "credit": "照片（已裁剪）",
   "none": "目前没有邻居开放取餐。",
   "openH": "现在可以取餐",
   "mailH": "想知道邻居什么时候开煮？",
@@ -399,35 +569,59 @@
   "mailOk": "好了。有新菜时我们会写信给您。",
   "mailBad": "没有保存成功，请检查网络后再试一次。",
   "aH": "先有灵感，再有邻居",
-  "a1": "这里是菜式灵感，不是在售菜品。看到一道菜，不代表今天有人在煮。您点“这个我想吃”时，我们只为那道菜加一，不记录姓名。我们用这些数字告诉家厨，大家想吃什么。",
+  "a1": "这里是菜式灵感，不是在售菜品。每个心情的菜每天午夜更换；看到一道菜，不代表有人在煮。您点“这个我想吃”时，我们只为那道菜加一，不记录姓名。我们用这些数字告诉家厨，大家想吃什么。",
   "a2": "CookNextDoor 是免费平台，让新加坡的家厨把多煮的几份分享给邻居，距离通常在一公里内。用 WhatsApp 预留，自己取餐，用 PayNow、PayLah 或现金直接付给家厨。没有外送，也不收佣金。",
   "aFood": "看看今天的菜",
   "aCook": "多煮了几份？看看怎么卖",
   "shareTail": "你今天是什么？",
   "tiredM": "累了",
   "tiredF": "电量剩 3%。",
-  "tiredD": "鸡汤",
-  "tiredL": "你是鸡汤：暖暖的，安安静静，今天不再做决定。",
   "comfortM": "求安慰",
   "comfortF": "需要抱抱，或者一碗饭。",
-  "comfortD": "椰浆饭",
-  "comfortL": "你是椰浆饭：一盘下肚，什么都好一点。",
   "celebratingM": "想庆祝",
   "celebratingF": "今天有好事。",
-  "celebratingD": "印度香饭",
-  "celebratingL": "你是印度香饭：你一到，气氛就来了。",
   "lightM": "想吃清淡",
   "lightF": "想吃，但不想吃撑。",
-  "lightD": "印度薄饼 Thosai",
-  "lightL": "你是 Thosai：又薄又脆，却占满整个盘子。",
   "spicyM": "想吃辣",
   "spicyF": "让我醒一醒。",
-  "spicyD": "叻沙",
-  "spicyL": "你是叻沙：碗不大，意见很多。",
   "sweetM": "想吃甜",
   "sweetF": "就吃一口。好吧，六口。",
-  "sweetD": "椰糖糯米球 Ondeh-ondeh",
-  "sweetL": "你是 Ondeh-ondeh：外表软软的，心里的椰糖一咬就爆。"
+  "chicken-soupD": "鸡汤",
+  "chicken-soupL": "你是鸡汤：暖暖的，安安静静，今天不再做决定。",
+  "chicken-riceD": "鸡饭",
+  "chicken-riceL": "你是鸡饭：不费力，又可靠，选你准没错。",
+  "kaya-toastD": "咖椰吐司",
+  "kaya-toastL": "你是咖椰吐司：有点焦了，还是很甜。",
+  "nasi-lemakD": "椰浆饭",
+  "nasi-lemakL": "你是椰浆饭：一盘下肚，什么都好一点。",
+  "rendangD": "仁当",
+  "rendangL": "你是仁当：慢慢来，暖暖的，明天会更好。",
+  "murtabakD": "夹馅煎饼 Murtabak",
+  "murtabakL": "你是 Murtabak：把自己裹得紧紧的，好料都在里面。",
+  "biryaniD": "印度香饭",
+  "biryaniL": "你是印度香饭：你一到，气氛就来了。",
+  "satayD": "沙爹",
+  "satayL": "你是沙爹：吃了一串，没人停得下来。",
+  "fish-head-curryD": "咖喱鱼头",
+  "fish-head-curryL": "你是咖喱鱼头：有点夸张，但全桌都爱。",
+  "thosaiD": "印度薄饼 Thosai",
+  "thosaiL": "你是 Thosai：又薄又脆，却占满整个盘子。",
+  "popiahD": "薄饼 Popiah",
+  "popiahL": "你是薄饼：清爽利落，什么都包得住。",
+  "otak-otakD": "乌达 Otak-otak",
+  "otak-otakL": "你是乌达：小小一份，带点烟熏味，安心待在自己的叶子里。",
+  "laksaD": "叻沙",
+  "laksaL": "你是叻沙：碗不大，意见很多。",
+  "tom-yumD": "冬炎汤",
+  "tom-yumL": "你是冬炎汤：又酸又辣，大家还是想再来一碗。",
+  "asam-laksaD": "亚参叻沙",
+  "asam-laksaL": "你是亚参叻沙：今天有点酸，但绝不无聊。",
+  "ondeh-ondehD": "椰糖糯米球 Ondeh-ondeh",
+  "ondeh-ondehL": "你是 Ondeh-ondeh：外表软软的，心里的椰糖一咬就爆。",
+  "pandan-cakeD": "班兰蛋糕",
+  "pandan-cakeL": "你是班兰蛋糕：松软开朗，十分钟就被吃光。",
+  "kueh-lapisD": "九层糕",
+  "kueh-lapisL": "你是九层糕：层次很多，要一层一层慢慢来。"
  }
 };
   var zh = function () { return /^zh/.test(document.documentElement.lang); };
@@ -445,32 +639,40 @@
 </script>
 <script type="module">
   const $ = id => document.getElementById(id), root = document.documentElement;
-  const ideas = [...document.querySelectorAll('.idea')];
+  const moods = [...document.querySelectorAll('.mood')], ideas = [...document.querySelectorAll('.idea')];
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
   const saved = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const label = (el, key) => { el.dataset.t = key; el.textContent = T(key); };
   const lang = () => zh() ? 'zh' : 'en';
 
-  // The address (#tired) decides what shows, so Back and shared links work.
+  // Everyone gets the same dish on the same day; it changes at midnight in Singapore.
+  const today = () => Math.floor((Date.now() + 8 * 3600e3) / 864e5);
+  let extra = 0; // how many times "Show me another" was tapped
+
+  // The address (#tired) decides which mood shows, so Back and shared links work.
   function show(focus) {
-    const pick = ideas.find(a => '#' + a.id === location.hash);
+    const mood = moods.find(m => '#' + m.id === location.hash);
+    const three = mood ? [...mood.querySelectorAll('.idea')] : [];
+    const pick = three[(today() + extra) % three.length];
     ideas.forEach(a => a.classList.toggle('on', a === pick));
-    root.classList.toggle('picked', !!pick);
+    root.classList.toggle('picked', !!mood);
     let done = false;
     if (pick) {
       const b = pick.querySelector('.want');
       done = !!saved('cnd_wish_' + pick.dataset.dish);
       b.disabled = done; label(b, done ? 'wanted' : 'want');
+      label(pick.querySelector('.pick span'), extra % three.length ? 'more' : 'today');
     }
     $('mail').hidden = !done;
     scrollTo({ top: 0, behavior: 'instant' });
     if (focus) (pick ? pick.querySelector('h2') : document.querySelector('.moods a')).focus({ preventScroll: true });
   }
   root.classList.add('js');
-  document.querySelectorAll('.acts').forEach(a => { a.hidden = false; });
+  document.querySelectorAll('.acts, .pick').forEach(a => { a.hidden = false; });
   if (location.hash) show(false);
-  addEventListener('hashchange', () => show(true));
-  addEventListener('popstate', () => { if (!location.hash) show(false); });
+  addEventListener('hashchange', () => { extra = 0; show(true); });
+  document.querySelectorAll('.next').forEach(b => b.addEventListener('click', () => { extra++; show(true); }));
+  addEventListener('popstate', () => { if (!location.hash) { extra = 0; show(false); } });
   $('again').addEventListener('click', e => { e.preventDefault(); history.pushState(null, '', location.pathname + location.search); show(true); });
 
   const fb = Promise.all([import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js'), import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js')]).then(([a, f]) => {
@@ -487,7 +689,7 @@
   document.querySelectorAll('.want').forEach(b => b.addEventListener('click', async () => {
     const a = b.closest('.idea'); b.disabled = true;
     try {
-      await save('dish_wishes', { dish: a.dataset.dish, mood: a.id, lang: lang() }, 'ts');
+      await save('dish_wishes', { dish: a.dataset.dish, mood: a.closest('.mood').id, lang: lang() }, 'ts');
       try { localStorage.setItem('cnd_wish_' + a.dataset.dish, '1'); } catch (e) {}
       label(b, 'wanted');
     } catch (e) { b.disabled = false; label(b, 'wantBad'); }
@@ -495,7 +697,7 @@
   }));
 
   document.querySelectorAll('.share').forEach(b => b.addEventListener('click', async () => {
-    const id = b.closest('.idea').id;
+    const id = b.closest('.idea').dataset.dish;
     const url = 'https://cooknextdoor.org/food-mood.html?utm_source=share&utm_medium=food-mood&utm_campaign=food-mood&utm_content=' + id;
     const text = T(id + 'L').replace(/^You're/, "I'm").replace(/^你是/, '我是') + ' ' + T('shareTail');
     try {
