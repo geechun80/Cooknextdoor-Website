@@ -1,4 +1,4 @@
-const CACHE = 'cnd-v24';
+const CACHE = 'cnd-v25';
 const PRECACHE = [
   '/',
   '/index.html',
@@ -27,8 +27,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
 
-  // Skip non-GET and cross-origin (Firebase, Google Fonts, etc.)
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  // Skip non-GET, cross-origin (Firebase, Google Fonts, etc.) and videos (played in pieces)
+  if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.startsWith('/videos/')) return;
 
   // HTML pages: network-first, fall back to cache
   if (e.request.headers.get('accept')?.includes('text/html')) {

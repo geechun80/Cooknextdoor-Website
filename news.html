@@ -1,523 +1,380 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
+  <meta charset="UTF-8" />
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
-  <link rel="icon" type="image/png" sizes="32x32" href="brand_assets/logo.png"/>
-  <link rel="icon" type="image/png" sizes="192x192" href="brand_assets/logo.png"/>
+  <link rel="icon" type="image/png" href="brand_assets/logo.png"/>
   <link rel="apple-touch-icon" href="brand_assets/logo.png"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="theme-color" content="#0C342C"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06231D"/>
   <link rel="manifest" href="manifest.json"/>
-  <meta name="description" content="CookNextDoor news, community milestones, and stories from home cooks and their hungry neighbours across Singapore and Malaysia."/>
-  <meta name="description" lang="zh" content="来自新加坡和马来西亚的家庭厨房资讯、慈善美食与社区烹饪最新动态。"/>
-  <meta property="og:locale:alternate" content="zh_CN" />
-  <title>News – CookNextDoor</title>
+  <title data-t="title">News and Videos | CookNextDoor Singapore</title>
+  <meta name="description" content="Watch how CookNextDoor works: how to buy home-cooked food from a neighbour in Singapore, and how to sell your extra portions. Plus our latest posts."/>
   <link rel="canonical" href="https://cooknextdoor.org/news.html" />
-  <!-- Share preview (WhatsApp, Facebook, X) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CookNextDoor" />
-  <meta property="og:title" content="News – CookNextDoor" />
-  <meta property="og:description" content="CookNextDoor news, community milestones, and stories from home cooks and their hungry neighbours across Singapore and Malaysia." />
+  <meta property="og:title" content="News and videos" />
+  <meta property="og:description" content="Watch how CookNextDoor works: how to buy home-cooked food from a neighbour in Singapore, and how to sell your extra portions. Plus our latest posts." />
   <meta property="og:url" content="https://cooknextdoor.org/news.html" />
   <meta property="og:image" content="https://cooknextdoor.org/brand_assets/share-cover.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Two neighbours passing a box of home-cooked food across a doorway" />
   <meta name="twitter:card" content="summary_large_image" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "Organization", "@id": "https://cooknextdoor.org/#org", "name": "CookNextDoor", "url": "https://cooknextdoor.org", "logo": "https://cooknextdoor.org/brand_assets/logo.png", "foundingDate": "2026", "foundingLocation": "Singapore", "areaServed": "Singapore", "address": {"@type": "PostalAddress", "addressCountry": "SG"}, "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": "https://cooknextdoor.org/contact.html"}, "sameAs": ["https://www.facebook.com/profile.php?id=61570689063836", "https://www.instagram.com/cooknextdoor_org/", "https://www.tiktok.com/@cooknextdoor"], "description": "CookNextDoor is a free platform where home cooks in Singapore offer extra portions to neighbours, usually within 1 km. Buyers reserve on WhatsApp, collect the food themselves and pay the cook directly. There is no delivery and no commission."}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CollectionPage",
+   "@id": "https://cooknextdoor.org/news.html",
+   "url": "https://cooknextdoor.org/news.html",
+   "name": "News and videos",
+   "description": "Watch how CookNextDoor works: how to buy home-cooked food from a neighbour in Singapore, and how to sell your extra portions. Plus our latest posts.",
+   "inLanguage": [
+    "en",
+    "zh-Hans"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://cooknextdoor.org/#org",
+    "name": "CookNextDoor",
+    "url": "https://cooknextdoor.org/"
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "name": "What CookNextDoor is",
+   "description": "The idea, the 1 km radius and why we take 0%.",
+   "thumbnailUrl": "https://cooknextdoor.org/videos/what-is-cooknextdoor.webp",
+   "contentUrl": "https://cooknextdoor.org/videos/what-is-cooknextdoor.mp4",
+   "uploadDate": "2026-12-31T18:00:00+08:00",
+   "duration": "PT4M44S",
+   "inLanguage": "en",
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://cooknextdoor.org/#org",
+    "name": "CookNextDoor",
+    "url": "https://cooknextdoor.org/"
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "name": "How to buy from a home cook",
+   "description": "Find a dish, reserve it, walk over and collect.",
+   "thumbnailUrl": "https://cooknextdoor.org/videos/how-to-buy.webp",
+   "contentUrl": "https://cooknextdoor.org/videos/how-to-buy.mp4",
+   "uploadDate": "2026-12-31T18:00:00+08:00",
+   "duration": "PT1M22S",
+   "inLanguage": "en",
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://cooknextdoor.org/#org",
+    "name": "CookNextDoor",
+    "url": "https://cooknextdoor.org/"
+   }
+  },
+  {
+   "@type": "VideoObject",
+   "name": "How to sell your extra portions",
+   "description": "Take a photo, set your price and pickup time.",
+   "thumbnailUrl": "https://cooknextdoor.org/videos/how-to-sell.webp",
+   "contentUrl": "https://cooknextdoor.org/videos/how-to-sell.mp4",
+   "uploadDate": "2026-12-31T18:00:00+08:00",
+   "duration": "PT4M31S",
+   "inLanguage": "en",
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://cooknextdoor.org/#org",
+    "name": "CookNextDoor",
+    "url": "https://cooknextdoor.org/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://cooknextdoor.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "News and videos",
+     "item": "https://cooknextdoor.org/news.html"
+    }
+   ]
+  }
+ ]
+}
   </script>
   <style>
-    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-    html{scroll-behavior:smooth;}
-    @keyframes pageGradient{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-    body{font-family:'Inter',sans-serif;background:#06231D;color:#fff;min-height:100vh;overflow-x:hidden;}
-    :root{--orange:#E3EF26;--on-lime:#06231D;--green:#076653;--mint:#E2FBCE;--bg:#06231D;--mid:#0C342C;--light:#076653;}
+    :root{
+      --forest:#06231D; --deep:#0C342C; --teal:#076653; --lime:#E3EF26; --cream:#F5F0E8;
+      --ink:#06231D; --ink-soft:#40584F; --line:rgba(6,35,29,.14);
+      --on-dark:#F5F0E8; --on-dark-soft:#B9C9C1;
+      --orange:var(--lime); /* name used by shared scripts */
+      --head:'Poppins',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+      --gap:clamp(72px,10vw,128px);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:80px}
+    body{font-family:var(--body);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    body.lang-zh{--head:'Noto Sans SC','Poppins',sans-serif;--body:'Noto Sans SC','Inter',sans-serif}
+    img{max-width:100%;height:auto;display:block}
+    [hidden]{display:none!important}
+    a{color:inherit}
+    :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+    .dark :focus-visible{outline-color:var(--lime)}
+    .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+    h1,h2,h3{font-family:var(--head);line-height:1.12;letter-spacing:-.022em;text-wrap:balance}
+    .lang-zh h1,.lang-zh h2,.lang-zh h3{letter-spacing:0;line-height:1.28}
+    h1{font-weight:800;font-size:clamp(2.1rem,4.9vw,3.9rem)}
+    h2{font-weight:800;font-size:clamp(1.75rem,3.4vw,2.75rem)}
+    h3{font-weight:700;font-size:1.125rem;letter-spacing:-.01em}
+    .lead{color:var(--ink-soft);max-width:56ch;margin-top:14px;text-wrap:pretty}
+    .dark{background:var(--forest);color:var(--on-dark)} .dark .lead{color:var(--on-dark-soft)}
+    section{padding-block:var(--gap)}
 
-    /* ── Nav ── */
-    nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(12,52,44,0.92);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,0.07);padding:10px 24px;display:flex;align-items:center;justify-content:space-between;}
-    .nav__logo img{width:115px;height:72px;object-fit:contain;display:block;}
-    .nav__links{display:flex;align-items:center;gap:20px;}
-    .nav__links a{font-family:'Poppins',sans-serif;font-weight:600;font-size:0.85rem;color:rgba(255,255,255,0.70);text-decoration:none;transition:color 0.2s;}
-    .nav__links a:hover{color:var(--orange);}
-    .nav__links .active-link{color:#fff;}
-    .btn-nav{background:var(--orange);color:var(--on-lime);padding:9px 20px;border-radius:100px;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.82rem;text-decoration:none;transition:transform 0.2s,box-shadow 0.2s;box-shadow:0 4px 14px rgba(227,239,38,0.30);}
-    .btn-nav:hover{transform:translateY(-2px);}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;border:0;cursor:pointer;font:700 1rem/1.2 var(--head);text-decoration:none;text-align:center;transition:transform .15s,background-color .15s}
+    .btn:active{transform:scale(.98)}
+    .btn-lime{background:var(--lime);color:var(--forest)} .btn-dark{background:var(--forest);color:var(--on-dark)}
+    .btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+    .btn-wa{background:#0F7A41;color:#fff;width:100%}
+    .link{font:600 1rem/1.4 var(--head);text-underline-offset:5px;text-decoration-thickness:1.5px;text-decoration-color:currentColor}
+    @media (hover:hover){.btn-lime:hover{background:#EEF85A}.btn-dark:hover{background:var(--deep)}.btn-wa:hover{background:#0B6334}}
 
-    /* ── Hero ── */
-    .hero{padding:110px 24px 56px;text-align:center;background:rgba(0,0,0,0.2);position:relative;overflow:hidden;}
-    .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(227,239,38,0.08) 0%,transparent 60%);pointer-events:none;}
-    .hero-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(227,239,38,0.15);border:1px solid rgba(227,239,38,0.35);color:var(--orange);font-family:'Poppins',sans-serif;font-weight:700;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;padding:7px 16px;border-radius:100px;margin-bottom:20px;}
-    .hero h1{font-family:'Poppins',sans-serif;font-weight:900;font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;letter-spacing:-0.02em;margin-bottom:14px;}
-    .hero h1 span{color:var(--orange);}
-    .hero p{color:rgba(255,255,255,0.60);font-size:clamp(0.95rem,2vw,1.05rem);max-width:520px;margin:0 auto 32px;line-height:1.7;}
-    .last-updated{font-size:0.78rem;color:rgba(255,255,255,0.35);font-family:'Poppins',sans-serif;}
-    .last-updated span{color:var(--green);}
+    /* Header */
+    nav.top{position:sticky;top:0;z-index:100;background:var(--forest);color:var(--on-dark)}
+    .nav-in{display:flex;align-items:center;gap:28px;height:72px}
+    .brand{display:flex;align-items:center;gap:8px;font:800 1.2rem/1 'Poppins',sans-serif;letter-spacing:-.02em;text-decoration:none;color:var(--cream)}
+    .pot{width:42px;height:42px;overflow:hidden;position:relative;flex:none} .pot img{position:absolute;max-width:none;width:112px;height:auto;left:-35px;top:1px}
+    .nav__links{display:flex;gap:28px;margin-left:auto}
+    .nav__links a{font:600 .95rem/1 var(--head);text-decoration:none;color:var(--on-dark-soft);padding:12px 0}
+    .nav__links a:hover{color:#fff}
+    .nav__cta{display:flex;align-items:center;gap:14px}
+    .nav__cta .btn{min-height:44px;padding:0 20px;font-size:.95rem}
+    .menu-btn{display:none;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer}
+    .sheet{display:none;flex-direction:column;padding:4px 20px 20px;background:var(--forest)}
+    .sheet a{padding:15px 0;font:600 1.1rem/1.2 var(--head);text-decoration:none;border-top:1px solid rgba(245,240,232,.12)}
+    .sheet.open{display:flex}
 
-    /* ── Filter bar ── */
-    .filter-wrap{max-width:980px;margin:0 auto;padding:0 24px 36px;}
-    .filter-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:32px;}
-    .f-btn{padding:9px 18px;border-radius:100px;border:2px solid rgba(255,255,255,0.12);font-family:'Poppins',sans-serif;font-weight:600;font-size:0.80rem;cursor:pointer;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.05);transition:all 0.2s;}
-    .f-btn:hover{border-color:var(--orange);color:#fff;background:rgba(227,239,38,0.10);}
-    .f-btn.active{background:var(--orange);border-color:var(--orange);color:var(--on-lime);}
+    footer{background:var(--forest);color:var(--on-dark-soft);padding:56px 0 48px;font-size:.95rem}
+    .foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+    footer p{max-width:34ch} footer h3{color:var(--on-dark);font-size:.95rem;margin-bottom:10px}
+    footer li{list-style:none} footer li a{display:inline-block;padding:6px 0;text-decoration:none} footer li a:hover{color:#fff;text-decoration:underline}
+    footer .copy{max-width:none;margin-top:40px;padding-top:22px;border-top:1px solid rgba(245,240,232,.14)}
 
-    /* ── News grid ── */
-    .news-wrap{max-width:980px;margin:0 auto;padding:0 24px 80px;}
-    .news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-    @media(max-width:768px){.news-grid{grid-template-columns:repeat(2,1fr);}}
-    @media(max-width:500px){.news-grid{grid-template-columns:1fr;}}
-
-    /* ── News card ── */
-    .news-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform 0.25s,box-shadow 0.25s;cursor:pointer;}
-    .news-card:hover{transform:translateY(-5px);box-shadow:0 18px 48px rgba(0,0,0,0.35);border-color:rgba(255,255,255,0.18);}
-    .news-card--featured{grid-column:1/-1;flex-direction:row;}
-    @media(max-width:600px){.news-card--featured{flex-direction:column;}}
-    .card-img{height:180px;background:var(--mid);overflow:hidden;position:relative;flex-shrink:0;}
-    .news-card--featured .card-img{width:340px;height:auto;min-height:200px;}
-    @media(max-width:600px){.news-card--featured .card-img{width:100%;height:200px;}}
-    .card-img-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,rgba(7,102,83,0.15),rgba(227,239,38,0.10));}
-    .card-img img{width:100%;height:100%;object-fit:cover;display:block;}
-    .card-cat{position:absolute;top:10px;left:10px;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:100px;backdrop-filter:blur(8px);}
-    .cat-business{background:rgba(227,239,38,0.80);color:var(--on-lime);}
-    .cat-charity {background:rgba(7,102,83,0.80);color:#fff;}
-    .cat-culture  {background:rgba(80,130,200,0.80);color:#fff;}
-    .region-badge{position:absolute;top:10px;right:10px;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.62rem;padding:3px 8px;border-radius:100px;background:rgba(0,0,0,0.55);color:rgba(255,255,255,0.85);backdrop-filter:blur(6px);}
-    .card-body{padding:18px;display:flex;flex-direction:column;flex:1;}
-    .card-source{font-size:0.72rem;color:rgba(255,255,255,0.40);font-family:'Poppins',sans-serif;font-weight:600;margin-bottom:7px;display:flex;align-items:center;gap:6px;}
-    .card-source .dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,0.25);}
-    .card-title{font-family:'Poppins',sans-serif;font-weight:700;font-size:0.95rem;line-height:1.35;color:#fff;margin-bottom:9px;flex:1;}
-    .news-card--featured .card-title{font-size:1.2rem;}
-    .card-summary{font-size:0.78rem;color:rgba(255,255,255,0.50);line-height:1.6;margin-bottom:14px;}
-    .card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;}
-    .card-date{font-size:0.72rem;color:rgba(255,255,255,0.30);}
-    .card-link{font-family:'Poppins',sans-serif;font-weight:700;font-size:0.75rem;color:var(--orange);text-decoration:none;display:flex;align-items:center;gap:4px;transition:gap 0.2s;}
-    .card-link:hover{gap:7px;}
-
-    /* ── Empty / loading states ── */
-    .state-msg{grid-column:1/-1;text-align:center;padding:60px 20px;color:rgba(255,255,255,0.35);}
-    .state-msg p{font-family:'Poppins',sans-serif;font-weight:600;font-size:1rem;margin-bottom:8px;}
-    .state-msg small{font-size:0.82rem;}
-
-    /* ── Newsletter CTA ── */
-    .cta-section{background:rgba(255,255,255,0.04);border-top:1px solid rgba(255,255,255,0.07);padding:56px 24px;}
-    .cta-inner{max-width:600px;margin:0 auto;text-align:center;}
-    .cta-inner h2{font-family:'Poppins',sans-serif;font-weight:800;font-size:clamp(1.4rem,3vw,2rem);margin-bottom:10px;}
-    .cta-inner p{color:rgba(255,255,255,0.55);font-size:0.92rem;margin-bottom:28px;line-height:1.6;}
-    .cta-form{display:flex;gap:10px;max-width:420px;margin:0 auto;}
-    .cta-form input{flex:1;padding:13px 18px;background:rgba(255,255,255,0.07);border:2px solid rgba(255,255,255,0.12);border-radius:100px;font-family:'Inter',sans-serif;font-size:0.9rem;color:#fff;outline:none;transition:border 0.2s;}
-    .cta-form input::placeholder{color:rgba(255,255,255,0.30);}
-    .cta-form input:focus{border-color:var(--orange);}
-    .cta-form button{background:var(--orange);color:var(--on-lime);border:none;border-radius:100px;padding:13px 22px;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.85rem;cursor:pointer;white-space:nowrap;transition:transform 0.2s;}
-    .cta-form button:hover{transform:scale(1.04);}
-    @media(max-width:400px){.cta-form{flex-direction:column;}.cta-form input,.cta-form button{width:100%;}}
-
-    /* ── Footer ── */
-    footer{background:#06231D;padding:32px 24px;text-align:center;border-top:1px solid rgba(255,255,255,0.06);}
-    footer p{font-size:0.8rem;color:rgba(255,255,255,0.25);}
-    footer a{color:rgba(255,255,255,0.40);text-decoration:none;transition:color 0.2s;}
-    footer a:hover{color:var(--orange);}
-
-    /* ── Pagination ── */
-    .pagination{display:flex;justify-content:center;gap:8px;margin-top:36px;}
-    .pg-btn{padding:9px 18px;border-radius:100px;border:2px solid rgba(255,255,255,0.12);font-family:'Poppins',sans-serif;font-weight:600;font-size:0.82rem;cursor:pointer;color:rgba(255,255,255,0.65);background:rgba(255,255,255,0.05);transition:all 0.2s;}
-    .pg-btn.active{background:var(--orange);border-color:var(--orange);color:var(--on-lime);}
-    .pg-btn:hover:not(.active){border-color:var(--orange);color:#fff;}
-    .pg-btn:disabled{opacity:0.3;pointer-events:none;}
-
-    .section-header{max-width:980px;margin:0 auto 32px;padding:0 24px;}
-    .section-header h2{font-family:'Poppins',sans-serif;font-weight:900;font-size:clamp(1.4rem,3vw,2rem);line-height:1.15;margin-bottom:12px;}
-    .section-header h2 span{color:var(--orange);}
-    .section-header p{color:rgba(255,255,255,0.50);font-size:0.88rem;max-width:560px;line-height:1.6;margin-bottom:8px;}
-    .section-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(7,102,83,0.15);border:1px solid rgba(7,102,83,0.30);color:var(--green);font-family:'Poppins',sans-serif;font-weight:700;font-size:0.68rem;letter-spacing:0.10em;text-transform:uppercase;padding:5px 12px;border-radius:100px;margin-bottom:10px;}
-
-    @keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
-
-    /* ── Divider ── */
-    .section-divider{max-width:980px;margin:0 auto;padding:0 24px;}
-    .section-divider hr{border:none;border-top:1px solid rgba(255,255,255,0.07);margin:0;}
-
-    /* ── Background Gradient Animation ── */
-    .cnd-bg-anim{position:fixed;inset:0;z-index:-1;background:linear-gradient(40deg,#06231D,#0C342C);overflow:hidden;}
-    .cnd-bg-blobs{width:100%;height:100%;filter:url(#cndGoo) blur(40px);}
-    .cnd-blob{position:absolute;border-radius:50%;mix-blend-mode:hard-light;width:50%;height:50%;top:25%;left:25%;transform-origin:center center;}
-    .cnd-blob-1{background:radial-gradient(circle at center,rgba(7,102,83,1) 0%,rgba(7,102,83,0) 50%) no-repeat center center;animation:cndBlob1 18s ease infinite;}
-    .cnd-blob-2{background:radial-gradient(circle at center,rgba(227,239,38,0.8) 0%,rgba(227,239,38,0) 50%) no-repeat center center;animation:cndBlob2 20s ease infinite;}
-    .cnd-blob-3{background:radial-gradient(circle at center,rgba(12,52,44,1) 0%,rgba(12,52,44,0) 50%) no-repeat center center;animation:cndBlob3 22s ease infinite;}
-    .cnd-blob-4{background:radial-gradient(circle at center,rgba(7,102,83,0.7) 0%,rgba(7,102,83,0) 50%) no-repeat center center;animation:cndBlob4 25s ease infinite;}
-    .cnd-blob-interactive{background:radial-gradient(circle at center,rgba(227,239,38,0.5) 0%,rgba(227,239,38,0) 50%) no-repeat center center;width:40%;height:40%;opacity:0.7;transition:top 0.3s ease,left 0.3s ease;}
-    @keyframes cndBlob1{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(-120px,60px) scale(1.15);}66%{transform:translate(80px,-80px) scale(0.9);}}
-    @keyframes cndBlob2{0%,100%{transform:translate(0,0) rotate(0deg) scale(1);}25%{transform:translate(100px,-60px) rotate(90deg) scale(1.1);}50%{transform:translate(-60px,100px) rotate(180deg) scale(0.95);}75%{transform:translate(120px,40px) rotate(270deg) scale(1.05);}}
-    @keyframes cndBlob3{0%,100%{transform:translate(0,0) scale(1);}40%{transform:translate(-80px,-120px) scale(1.2);}70%{transform:translate(100px,60px) scale(0.85);}}
-    @keyframes cndBlob4{0%,100%{transform:translate(0,0) rotate(0deg);}50%{transform:translate(-100px,80px) rotate(180deg) scale(1.1);}}
+    main{padding-block:clamp(40px,6vw,80px) var(--gap)}
+    h1{font-size:clamp(2.1rem,4.8vw,3.4rem)} .lead{margin-top:14px;font-size:1.15rem;max-width:46ch;color:var(--ink-soft)}
+    main h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-top:clamp(48px,6vw,80px)}
+    .vids,.posts{list-style:none;display:grid;gap:28px 22px;margin-top:24px}
+    .vids video{width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:var(--forest);display:block}
+    .vids h3{font-size:1.1rem;margin-top:14px} .vids small{font:500 .9rem var(--body);color:var(--ink-soft);font-variant-numeric:tabular-nums} .vids p{margin-top:4px;color:var(--ink-soft)}
+    .posts{grid-template-columns:1fr 1fr;gap:26px 16px} .posts a{display:block;color:var(--ink);text-decoration:none} .posts li[hidden]{display:none}
+    .posts img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:var(--line)}
+    .posts time{display:block;margin-top:10px;font-size:.88rem;color:var(--ink-soft)} .posts b{display:block;font-weight:600;line-height:1.4;overflow-wrap:anywhere} .posts a:hover b{text-decoration:underline;text-underline-offset:3px}
+    .fine{margin-top:18px;font-size:.92rem;color:var(--ink-soft);max-width:62ch} .follow{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+    .food{border-radius:22px;padding:clamp(26px,5vw,48px);margin-top:clamp(56px,7vw,96px)} .food h2{margin:0} .food p{margin:10px 0 22px;max-width:46ch}
+    @media(min-width:760px){.vids,.posts{grid-template-columns:repeat(3,1fr)} .posts{gap:34px 22px}}
+    body #cnd-chatbot-toggle{background:var(--teal);box-shadow:0 4px 16px rgba(6,35,29,.35)}
+    @media (max-width:900px){
+      .nav__links,.nav__cta .btn{display:none} .nav__cta{margin-left:auto} .menu-btn{display:block;margin-right:-10px}
+      .nav-in{height:60px;gap:6px} .brand{font-size:1.05rem}
+      .foot{grid-template-columns:1fr 1fr} .foot>:first-child{grid-column:1/-1} footer{padding-bottom:120px}
+      /* keep the chat button clear of the bottom tab bar */
+      body #cnd-chatbot-toggle{bottom:calc(74px + env(safe-area-inset-bottom))!important;top:auto!important;right:14px!important;transform:none!important}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition:none!important}}
   </style>
 </head>
 <body>
 
-<!-- Background Gradient Animation -->
-<div class="cnd-bg-anim" aria-hidden="true">
-  <svg style="position:absolute;width:0;height:0"><filter id="cndGoo"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8" result="goo"/><feBlend in="SourceGraphic" in2="goo"/></filter></svg>
-  <div class="cnd-bg-blobs">
-    <div class="cnd-blob cnd-blob-1"></div>
-    <div class="cnd-blob cnd-blob-2"></div>
-    <div class="cnd-blob cnd-blob-3"></div>
-    <div class="cnd-blob cnd-blob-4"></div>
-    <div class="cnd-blob cnd-blob-interactive" id="cndBlobMouse"></div>
+<nav class="top dark" id="mainNav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><span class="pot"><img src="brand_assets/logo-nav.png?v=20261213" alt="" width="345" height="188"/></span>CookNextDoor</a>
+    <div class="nav__links">
+      <a href="index.html#listings" data-t="navFood">Food</a><a href="index.html#how" data-t="navHow">How it works</a><a href="index.html#cook" data-t="navCook">Cook with us</a><a href="food-mood.html" data-t="navMood">Food Mood</a><a href="news.html" data-t="navNews">News</a>
+    </div>
+    <div class="nav__cta"><a class="btn btn-lime" href="cook-register.html" data-t="start">Start cooking</a></div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
   </div>
-</div>
-
-<!-- Nav -->
-<nav>
-  <a href="index.html"><img src="brand_assets/logo-nav.png?v=20261213" alt="CookNextDoor" style="width:115px;height:72px;object-fit:contain;display:block;"/></a>
-  <div class="nav__links">
-    <a href="index.html" data-i18n="nav.home">Home</a>
-    <a href="food-mood.html" data-i18n="nav.foodMood">🎭 Food Mood</a>
-    <a href="news.html" class="active-link" data-i18n="nav.news">📰 News</a>
-    <a href="meetup-guide.html" data-i18n="nav.howItWorks">How it works</a>
-    <a href="about.html" data-i18n="nav.about">About</a>
-    <a href="user-auth.html" class="btn-nav" data-i18n="nav.findFood">Find food →</a>
+  <div class="sheet" id="sheet">
+    <a href="index.html#listings" data-t="navFood">Food</a><a href="index.html#how" data-t="navHow">How it works</a><a href="index.html#cook" data-t="navCook">Cook with us</a><a href="food-mood.html" data-t="navMood">Food Mood</a><a href="news.html" data-t="navNews">News</a><a href="cook-register.html" data-t="start">Start cooking</a>
   </div>
 </nav>
 
-<!-- Hero -->
-<div class="hero">
-  <div class="hero-tag" data-i18n="news.heroTag">📰 Community News</div>
-  <h1 data-i18n-html="news.heroH1">Home Cook &amp; Food<br/><span>Stories Near You</span></h1>
-  <p data-i18n="news.heroP">Latest news on home-based food businesses, food charity, and community cooking across Singapore.</p>
-  <div class="last-updated">Last updated: <span id="lastUpdatedEl">loading...</span></div>
-</div>
+<main class="wrap">
+  <h1 data-t="h1">News and videos</h1>
+  <p class="lead" data-t="lead">Three short guides, and our latest posts from Instagram and Facebook.</p>
+  <h2 data-t="vH">How CookNextDoor works</h2>
+  <ul class="vids">
+      <li><video controls preload="none" playsinline poster="videos/what-is-cooknextdoor.webp" width="1280" height="720" aria-label="What CookNextDoor is"><source src="videos/what-is-cooknextdoor.mp4" type="video/mp4"/></video>
+        <h3><span data-t="v1">What CookNextDoor is</span> <small>4:44</small></h3><p data-t="v1d">The idea, the 1 km radius and why we take 0%.</p></li>
+      <li><video controls preload="none" playsinline poster="videos/how-to-buy.webp" width="1280" height="720" aria-label="How to buy from a home cook"><source src="videos/how-to-buy.mp4" type="video/mp4"/></video>
+        <h3><span data-t="v2">How to buy from a home cook</span> <small>1:22</small></h3><p data-t="v2d">Find a dish, reserve it, walk over and collect.</p></li>
+      <li><video controls preload="none" playsinline poster="videos/how-to-sell.webp" width="1280" height="720" aria-label="How to sell your extra portions"><source src="videos/how-to-sell.mp4" type="video/mp4"/></video>
+        <h3><span data-t="v3">How to sell your extra portions</span> <small>4:31</small></h3><p data-t="v3d">Take a photo, set your price and pickup time.</p></li>
+  </ul>
+  <p class="fine" data-t="enOnly">Videos are in English.</p>
+  <h2 id="posts" data-t="pH">Latest posts</h2>
+  <ul class="posts" id="postList">
+      <li data-lang="en" lang="en"><a href="https://www.instagram.com/p/DhgvZpNHzKu/" target="_blank" rel="noopener"><img src="social/DhgvZpNHzKu.webp" alt="" width="640" height="800" loading="lazy"/><time datetime="2026-12-29">29 Dec 2026</time><b>Extra mee goreng doesn't have to become tomorrow's fridge leftover.</b></a></li>
+      <li data-lang="zh" lang="zh-Hans"><a href="https://www.instagram.com/p/Dg8sR30AZff/" target="_blank" rel="noopener"><img src="social/Dg8sR30AZff.webp" alt="" width="640" height="800" loading="lazy"/><time datetime="2026-12-15">15 Dec 2026</time><b>烤好的 kueh lapis，你会多切 3 份吗？</b></a></li>
+      <li data-lang="zh" lang="zh-Hans"><a href="https://www.instagram.com/p/DgTfjoooJi6/" target="_blank" rel="noopener"><img src="social/DgTfjoooJi6.webp" alt="" width="640" height="800" loading="lazy"/><time datetime="2026-11-29">29 Nov 2026</time><b>你以为卖多煮的lor mee一定要被平台抽成？</b></a></li>
+      <li data-lang="en" lang="en"><a href="https://www.instagram.com/p/DgEC0SxIK0l/" target="_blank" rel="noopener"><img src="social/DgEC0SxIK0l.webp" alt="" width="640" height="800" loading="lazy"/><time datetime="2026-11-23">23 Nov 2026</time><b>Boiled too much bak kut teh again?</b></a></li>
+      <li data-lang="en" lang="en"><a href="https://www.instagram.com/p/DfQi5U4ASKW/" target="_blank" rel="noopener"><img src="social/DfQi5U4ASKW.webp" alt="" width="640" height="800" loading="lazy"/><time datetime="2026-11-03">3 Nov 2026</time><b>Myth: cooking mee goreng for 5 means leftovers for days.</b></a></li>
+      <li data-lang="zh" lang="zh-Hans"><a href="https://www.instagram.com/p/De5Xvu8gcbc/" target="_blank" rel="noopener"><img src="social/De5Xvu8gcbc.webp" alt="" width="640" height="800" loading="lazy"/><time datetime="2026-10-25">25 Oct 2026</time><b>做家厨，不一定要开档口？</b></a></li>
+  </ul>
+  <p class="fine" data-t="ai">Food pictures in these posts may be illustrations. Dishes you can order are on the homepage, with the cook's own photo.</p>
+  <div class="follow"><a class="btn btn-dark" href="https://www.instagram.com/cooknextdoor_org/" target="_blank" rel="noopener" data-t="fIgBtn">Follow on Instagram</a><a class="btn btn-line" href="https://www.facebook.com/1046363948563935" target="_blank" rel="noopener" data-t="fFbBtn">Follow on Facebook</a></div>
+  <div class="food dark"><h2 data-t="tellH">Rather hear about real food?</h2><p data-t="tellP">We'll email you when a home cook opens a dish for pickup. No newsletters.</p><a class="btn btn-lime" href="index.html#tell" data-t="tellB">Tell me when there's food</a></div>
+</main>
 
-<!-- Filter bar -->
-<div class="filter-wrap">
-  <div style="text-align:center;margin-bottom:12px;">
-    <div class="section-tag" style="background:rgba(227,239,38,0.12);border-color:rgba(227,239,38,0.28);color:var(--orange);display:inline-flex;">📰 Latest News</div>
-    <h2 style="font-family:'Poppins',sans-serif;font-weight:900;font-size:clamp(1.3rem,2.5vw,1.8rem);margin-top:8px;">Home Cook &amp; Food News</h2>
-  </div>
-  <div class="filter-bar">
-    <button class="f-btn active" onclick="setFilter('all',this)" data-i18n="news.filterAll">🗂 All</button>
-    <button class="f-btn" onclick="setFilter('business',this)" data-i18n="news.filterBiz">🏠 Home Biz</button>
-    <button class="f-btn" onclick="setFilter('charity',this)" data-i18n="news.filterCharity">🤝 Charity</button>
-    <button class="f-btn" onclick="setFilter('culture',this)" data-i18n="news.filterCulture">🍜 Culture</button>
-    <button class="f-btn" onclick="setFilter('SG',this)" data-i18n="news.filterSG">🇸🇬 Singapore</button>
-    <button class="f-btn" onclick="setFilter('MY',this)" data-i18n="news.filterMY">🇲🇾 Malaysia</button>
-  </div>
-</div>
-
-<!-- News grid -->
-<div class="news-wrap">
-  <div class="news-grid" id="newsGrid">
-    <div class="state-msg"><p>Loading news...</p><small>Fetching latest stories</small></div>
-  </div>
-  <div class="pagination" id="pagination"></div>
-</div>
-
-<!-- CTA -->
-<div class="cta-section">
-  <div class="cta-inner">
-    <h2>Stay in the loop 🍳</h2>
-    <p>Get the latest home cook news and new listings near you delivered every few days.</p>
-    <form class="cta-form" onsubmit="subscribeNewsletter(event)">
-      <input type="email" placeholder="your@email.com" required/>
-      <button type="submit">Notify me</button>
-    </form>
-  </div>
-</div>
-
-
-<!-- ── Support Strip ──────────────────────────────────────────── -->
-<section style="background:rgba(227,239,38,0.05);border-top:1px solid rgba(227,239,38,0.12);padding:32px 0;">
-  <div class="container" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
-    <div>
-      <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;color:#fff;margin-bottom:3px;">☕ Keep CookNextDoor free</div>
-      <div style="font-size:0.83rem;color:rgba(255,255,255,0.45);max-width:380px;">No ads. No commissions. 100% community-supported. Every contribution helps keep the platform running.</div>
+<footer class="dark">
+  <div class="wrap">
+    <div class="foot">
+      <p data-t="foot">Home cooks sharing extra portions with neighbours within 1 km.</p>
+      <div><h3 data-t="fUse">Using CookNextDoor</h3><ul><li><a href="meetup-guide.html" data-t="fGuide">Pickup guide</a></li><li><a href="food-mood.html" data-t="navMood">Food Mood</a></li><li><a href="sell-home-cooked-food.html" data-t="fSell">Sell from home</a></li><li><a href="gear.html" data-t="fGear">Kitchen gear</a></li></ul></div>
+      <div><h3 data-t="fAbout">About</h3><ul><li><a href="about.html" data-t="fUs">About us</a></li><li><a href="contact.html" data-t="fContact">Contact</a></li><li><a href="https://www.instagram.com/cooknextdoor_org/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61570689063836" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+      <div><h3 data-t="fLegal">Legal</h3><ul><li><a href="terms.html" data-t="fTerms">Terms</a></li><li><a href="privacy.html" data-t="fPrivacy">Privacy</a></li><li><a href="cookies.html">Cookies</a></li></ul></div>
     </div>
-    <button onclick="openDonationModal()" style="background:#E3EF26;color:#06231D;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.88rem;padding:13px 26px;border:none;border-radius:100px;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:transform 0.18s,box-shadow 0.18s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(227,239,38,0.35)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-      🙏 Support us
-    </button>
+    <p class="copy">© 2026 CookNextDoor</p>
   </div>
-</section>
-
-<!-- Donation Modal -->
-<div id="donation-modal" onclick="if(event.target===this)closeDonationModal()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.78);backdrop-filter:blur(10px);z-index:3000;align-items:center;justify-content:center;padding:20px;">
-  <div style="background:#0C342C;border:1px solid rgba(227,239,38,0.22);border-radius:24px;max-width:340px;width:100%;padding:32px 24px;position:relative;text-align:center;box-shadow:0 24px 64px rgba(0,0,0,0.50);">
-    <button onclick="closeDonationModal()" style="position:absolute;top:14px;right:14px;background:rgba(255,255,255,0.08);border:none;color:rgba(255,255,255,0.55);cursor:pointer;width:32px;height:32px;border-radius:50%;font-size:1rem;line-height:1;">✕</button>
-    <div style="font-size:2rem;margin-bottom:10px;">☕</div>
-    <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:1.1rem;color:#E3EF26;margin-bottom:6px;">Support CookNextDoor</div>
-    <div style="font-size:0.80rem;color:rgba(255,255,255,0.48);margin-bottom:22px;line-height:1.6;">Scan with PayNow or PayLah!<br/>Any amount is deeply appreciated 🙏</div>
-    <div style="background:#fff;border-radius:16px;padding:14px;display:inline-block;margin-bottom:14px;">
-      <img id="donation-qr-img" src="brand_assets/donation-qr.png" alt="PayNow QR Code" style="width:190px;height:190px;display:block;border-radius:4px;"/>
-    </div>
-    <div style="margin-bottom:16px;">
-      <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:0.92rem;color:#fff;margin-bottom:6px;">geechun</div>
-      <div style="font-size:0.68rem;color:rgba(255,255,255,0.25);letter-spacing:0.06em;">PAYNOW · PAYLAH! · DBS PAYLINK</div>
-    </div>
-    <a id="donation-paylink" href="#" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);color:rgba(255,255,255,0.80);font-family:'Poppins',sans-serif;font-weight:600;font-size:0.85rem;padding:12px 20px;border-radius:12px;text-decoration:none;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.12)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">📱 Tap to pay on mobile →</a>
-  </div>
-</div>
-
-<!-- qr rendered via JS below -->
-<script>
-(function(){
-  var _a=['https://www.dbs.com.sg/personal/mobile/','paylink/index.html?tranRef=wWyhs57Di8'];
-  var _done=false;
-  window.openDonationModal=function(){
-    var m=document.getElementById('donation-modal');
-    m.style.display='flex';
-    document.getElementById('donation-paylink').href=_a.join('');
-    if(!_done){
-      // QR image is static — no dynamic generation needed
-      _done=true;
-    }
-  };
-  window.closeDonationModal=function(){
-    document.getElementById('donation-modal').style.display='none';
-  };
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDonationModal();});
-})();
-</script>
-<!-- ── End Support Strip ───────────────────────────────────────── -->
-
-<footer>
-  <p>
-    <a href="index.html">CookNextDoor</a> · Community News ·
-    Curated by the CookNextDoor team · Updated regularly ·
-    <a href="index.html">Back to home</a>
-  </p>
 </footer>
 
 <script>
-/* ── Config ── */
-const PER_PAGE = 9;
-let allArticles  = [];
-let filtered     = [];
-let currentPage  = 1;
-let activeFilter = 'all';
-
-/* ── Category emoji & icons ── */
-const CAT_EMOJI = { business:'🏠', charity:'🤝', culture:'🍜' };
-const CAT_LABEL = { business:'Home Biz', charity:'Charity', culture:'Food Culture' };
-const REGION_FLAG = { SG:'🇸🇬', MY:'🇲🇾' };
-
-/* ── Category icon placeholders (no unrelated food photos) ── */
-const CAT_ICON = { business:'🏠', charity:'🤝', culture:'🍜' };
-const CAT_BG   = {
-  business: 'linear-gradient(135deg,rgba(227,239,38,0.15),rgba(7,102,83,0.20))',
-  charity:  'linear-gradient(135deg,rgba(7,102,83,0.20),rgba(52,211,153,0.15))',
-  culture:  'linear-gradient(135deg,rgba(80,130,200,0.18),rgba(227,239,38,0.10))',
+  // Words for this page. EN and ZH keep the same keys; the EN text is also in the HTML above.
+  var WORDS = {
+ "en": {
+  "navFood": "Food",
+  "navHow": "How it works",
+  "navCook": "Cook with us",
+  "navMood": "Food Mood",
+  "navNews": "News",
+  "start": "Start cooking",
+  "foot": "Home cooks sharing extra portions with neighbours within 1 km.",
+  "fUse": "Using CookNextDoor",
+  "fGuide": "Pickup guide",
+  "fGear": "Kitchen gear",
+  "fSell": "Sell from home",
+  "fAbout": "About",
+  "fUs": "About us",
+  "fContact": "Contact",
+  "fLegal": "Legal",
+  "fTerms": "Terms",
+  "fPrivacy": "Privacy",
+  "title": "News and Videos | CookNextDoor Singapore",
+  "h1": "News and videos",
+  "lead": "Three short guides, and our latest posts from Instagram and Facebook.",
+  "vH": "How CookNextDoor works",
+  "v1": "What CookNextDoor is",
+  "v1d": "The idea, the 1 km radius and why we take 0%.",
+  "v2": "How to buy from a home cook",
+  "v2d": "Find a dish, reserve it, walk over and collect.",
+  "v3": "How to sell your extra portions",
+  "v3d": "Take a photo, set your price and pickup time.",
+  "enOnly": "Videos are in English.",
+  "pH": "Latest posts",
+  "ai": "Food pictures in these posts may be illustrations. Dishes you can order are on the homepage, with the cook's own photo.",
+  "video": "Video",
+  "fIgBtn": "Follow on Instagram",
+  "fFbBtn": "Follow on Facebook",
+  "tellH": "Rather hear about real food?",
+  "tellP": "We'll email you when a home cook opens a dish for pickup. No newsletters.",
+  "tellB": "Tell me when there's food"
+ },
+ "zh": {
+  "navFood": "美食",
+  "navHow": "如何使用",
+  "navCook": "成为家厨",
+  "navMood": "食物心情",
+  "navNews": "新闻",
+  "start": "开始上架",
+  "foot": "家厨把多煮的几份，分享给一公里内的邻居。",
+  "fUse": "使用指南",
+  "fGuide": "取餐指南",
+  "fGear": "厨房用品",
+  "fSell": "在家卖菜指南",
+  "fAbout": "关于",
+  "fUs": "关于我们",
+  "fContact": "联系我们",
+  "fLegal": "条款",
+  "fTerms": "使用条款",
+  "fPrivacy": "隐私政策",
+  "title": "最新动态和视频 | CookNextDoor 新加坡",
+  "h1": "最新动态和视频",
+  "lead": "三个简短的介绍视频，还有我们在 Instagram 和 Facebook 的最新帖子。",
+  "vH": "CookNextDoor 怎么用",
+  "v1": "CookNextDoor 是什么",
+  "v1d": "我们的想法、一公里范围，以及为什么零佣金。",
+  "v2": "怎么向家厨买菜",
+  "v2d": "找一道菜，预留，走过去取。",
+  "v3": "怎么卖多煮的份数",
+  "v3d": "拍张照片，定好价钱和取餐时间。",
+  "enOnly": "视频为英语。",
+  "pH": "最新帖子",
+  "ai": "帖子里的食物图片可能是示意图。可以预订的菜在首页，用的是家厨自己拍的照片。",
+  "video": "视频",
+  "fIgBtn": "关注 Instagram",
+  "fFbBtn": "关注 Facebook",
+  "tellH": "只想知道哪里有菜？",
+  "tellP": "有家厨开放预订时，我们会发电邮通知您。不发推广邮件。",
+  "tellB": "有菜时通知我"
+ }
 };
-
-/* ── Time formatting ── */
-function timeAgo(iso) {
-  const diff = (Date.now() - new Date(iso)) / 1000;
-  if (diff < 3600)  return Math.floor(diff/60) + 'm ago';
-  if (diff < 86400) return Math.floor(diff/3600) + 'h ago';
-  if (diff < 604800)return Math.floor(diff/86400) + 'd ago';
-  return new Date(iso).toLocaleDateString('en-SG',{day:'numeric',month:'short'});
-}
-
-/* ── Filter ── */
-function setFilter(val, btn) {
-  activeFilter = val;
-  currentPage  = 1;
-  document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  applyFilter();
-}
-
-function applyFilter() {
-  if (activeFilter === 'all') {
-    filtered = [...allArticles];
-  } else if (activeFilter === 'SG' || activeFilter === 'MY') {
-    filtered = allArticles.filter(a => a.region === activeFilter);
-  } else {
-    filtered = allArticles.filter(a => a.category === activeFilter);
-  }
-  renderPage();
-}
-
-/* ── Render ── */
-function renderPage() {
-  const grid  = document.getElementById('newsGrid');
-  const start = (currentPage - 1) * PER_PAGE;
-  const page  = filtered.slice(start, start + PER_PAGE);
-
-  if (page.length === 0) {
-    grid.innerHTML = `<div class="state-msg"><p>No stories found</p><small>Try a different filter</small></div>`;
-    document.getElementById('pagination').innerHTML = '';
-    return;
-  }
-
-  grid.innerHTML = page.map((a, i) => buildCard(a, i === 0 && currentPage === 1 && activeFilter === 'all')).join('');
-  renderPagination();
-}
-
-function buildCard(a, featured) {
-  const catClass = 'cat-' + (a.category || 'culture');
-  const catLabel = CAT_LABEL[a.category] || a.category;
-  const flag     = REGION_FLAG[a.region] || '';
-  const icon     = CAT_ICON[a.category] || '📰';
-  const bg       = CAT_BG[a.category]   || CAT_BG.culture;
-
-  // Clean title: strip trailing " - Source Name" pattern
-  let cleanTitle = a.title || '';
-  const lastDash = cleanTitle.lastIndexOf(' - ');
-  if (lastDash > 30) cleanTitle = cleanTitle.slice(0, lastDash);
-
-  return `
-    <div class="news-card${featured?' news-card--featured':''}" onclick="window.open('${escHtml(a.url)}','_blank')">
-      <div class="card-img" style="background:${bg};">
-        <div class="card-img-inner" style="font-size:${featured?'4.5':'3'}rem;">${icon}</div>
-        <div class="card-cat ${catClass}">${catLabel}</div>
-        ${flag ? `<div class="region-badge">${flag} ${a.region}</div>` : ''}
-      </div>
-      <div class="card-body">
-        <div class="card-source">
-          <span>${escHtml(a.source || 'News')}</span>
-          <span class="dot"></span>
-          <span>${timeAgo(a.publishedAt)}</span>
-        </div>
-        <div class="card-title">${escHtml(cleanTitle)}</div>
-        ${a.summary ? `<div class="card-summary">${escHtml(a.summary.slice(0,140))}...</div>` : ''}
-        <div class="card-footer">
-          <span class="card-date">${new Date(a.publishedAt).toLocaleDateString('en-SG',{day:'numeric',month:'short',year:'numeric'})}</span>
-          <a class="card-link" href="${escHtml(a.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Read more →</a>
-        </div>
-      </div>
-    </div>`;
-}
-
-function escHtml(s) {
-  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-/* ── Pagination ── */
-function renderPagination() {
-  const total = Math.ceil(filtered.length / PER_PAGE);
-  if (total <= 1) { document.getElementById('pagination').innerHTML=''; return; }
-  let html = '';
-  html += `<button class="pg-btn" onclick="goPage(${currentPage-1})" ${currentPage===1?'disabled':''}>← Prev</button>`;
-  for (let i=1;i<=total;i++) {
-    html += `<button class="pg-btn${i===currentPage?' active':''}" onclick="goPage(${i})">${i}</button>`;
-  }
-  html += `<button class="pg-btn" onclick="goPage(${currentPage+1})" ${currentPage===total?'disabled':''}>Next →</button>`;
-  document.getElementById('pagination').innerHTML = html;
-}
-
-function goPage(n) {
-  currentPage = n;
-  renderPage();
-  window.scrollTo({top: document.querySelector('.filter-wrap').offsetTop - 80, behavior:'smooth'});
-}
-
-/* ── Newsletter (handled by module script below) ── */
-window.subscribeNewsletter = window.subscribeNewsletter || function(e) {
-  e.preventDefault();
-  const btn = e.target.querySelector('button');
-  btn.textContent = '✓ You\'re in!';
-  btn.style.background = '#076653';
-  e.target.querySelector('input').disabled = true;
-  btn.disabled = true;
-};
-
-/* ── Load news-data.json ── */
-async function loadNews() {
-  try {
-    const res  = await fetch('news-data.json?v=' + Date.now());
-    const data = await res.json();
-
-    allArticles = (data.articles || []).sort(
-      (a,b) => new Date(b.publishedAt) - new Date(a.publishedAt)
-    );
-
-    const lu = data.lastUpdated
-      ? new Date(data.lastUpdated).toLocaleDateString('en-SG',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})
-      : 'Unknown';
-    document.getElementById('lastUpdatedEl').textContent = lu;
-
-    filtered = [...allArticles];
-    renderPage();
-  } catch(e) {
-    document.getElementById('newsGrid').innerHTML = `
-      <div class="state-msg">
-        <p>⚠️ Could not load news</p>
-        <small>Run <code>node tools/fetch_news.js</code> to populate news-data.json</small>
-      </div>`;
-    document.getElementById('lastUpdatedEl').textContent = '—';
-  }
-}
-
-loadNews();
+  var zh = function () { return /^zh/.test(document.documentElement.lang); };
+  var T = function (k) { return WORDS[zh() ? 'zh' : 'en'][k]; };
+  function words() { document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T(el.getAttribute('data-t')); }); }
+  var ask = new URLSearchParams(location.search).get('lang');
+  if (ask === 'zh' || ask === 'en') localStorage.setItem('cnd_lang', ask);
+  document.documentElement.lang = localStorage.getItem('cnd_lang') === 'zh' ? 'zh-CN' : 'en';
+  words();
+  new MutationObserver(words).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  var mBtn = document.getElementById('menuBtn'), sheet = document.getElementById('sheet');
+  function menu(open) { sheet.classList.toggle('open', open); mBtn.setAttribute('aria-expanded', open); }
+  mBtn.addEventListener('click', function () { menu(!sheet.classList.contains('open')); });
+  sheet.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
 </script>
-
-  <div id="cnd-chatbot"></div>
-  <script src="widget/chatbot.js"></script>
-  <script>
-    /* Mouse-following interactive blob */
-    (function(){
-      var blob = document.getElementById('cndBlobMouse');
-      if(!blob) return;
-      var tx=50,ty=50,cx=50,cy=50;
-      window.addEventListener('mousemove',function(e){
-        tx = (e.clientX/window.innerWidth)*100;
-        ty = (e.clientY/window.innerHeight)*100;
+<script>
+  // New posts come from our own Instagram through our server. If it's down, the posts above still show.
+  (function () {
+    var API = 'https://api.cooknextdoor.org/social/', list = document.getElementById('postList'), MAX = 6;
+    function show() {
+      var want = zh() ? 'zh' : 'en', n = 0;
+      [].forEach.call(list.children, function (li) { li.hidden = li.dataset.lang !== want || ++n > MAX; });
+      [].forEach.call(list.querySelectorAll('time'), function (t) {
+        t.textContent = new Date(t.dateTime + 'T12:00:00+08:00').toLocaleDateString(zh() ? 'zh-CN' : 'en-SG', { day: 'numeric', month: zh() ? 'long' : 'short', year: 'numeric' });
       });
-      function tick(){
-        cx += (tx-cx)*0.06;
-        cy += (ty-cy)*0.06;
-        blob.style.left=(cx-20)+'%';
-        blob.style.top=(cy-20)+'%';
-        requestAnimationFrame(tick);
-      }
-      tick();
-    })();
-  </script>
-<script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyC3ynPUHYnPQ9msdLJNB5l-gM--CogrXAQ",
-    authDomain: "cooknextdoor-eedbe.firebaseapp.com",
-    projectId: "cooknextdoor-eedbe",
-    storageBucket: "cooknextdoor-eedbe.firebasestorage.app",
-    messagingSenderId: "924339275437",
-    appId: "1:924339275437:web:a97a0a2ba0089dd58e824"
-  };
-  const app = initializeApp(firebaseConfig);
-  const db  = getFirestore(app);
-
-  window.subscribeNewsletter = async function(e) {
-    e.preventDefault();
-    const input = e.target.querySelector('input');
-    const btn   = e.target.querySelector('button');
-    const email = input.value.trim();
-    if (!email) return;
-
-    btn.disabled = true;
-    btn.textContent = 'Saving…';
-    try {
-      await addDoc(collection(db, 'newsletter'), {
-        email,
-        subscribedAt: serverTimestamp(),
-        source: 'news-page'
-      });
-      btn.textContent = '✓ You\'re in!';
-      btn.style.background = '#076653';
-      input.disabled = true;
-    } catch(err) {
-      console.error(err);
-      btn.disabled = false;
-      btn.textContent = 'Notify me';
+      document.querySelectorAll('.posts .vtag').forEach(function (s) { s.textContent = T('video') + ' · '; });
     }
-  };
+    function add(p, before) {
+      if (!/^https:\/\/www\.instagram\.com\//.test(p.url) || !/^\d+\.webp$/.test(p.img) || !/^\d{4}-\d\d-\d\d$/.test(p.date) || !p.title) return;
+      var li = document.createElement('li'), a = document.createElement('a'), i = new Image(640, 800), t = document.createElement('time'), b = document.createElement('b');
+      li.dataset.lang = p.lang === 'zh' ? 'zh' : 'en'; li.lang = p.lang === 'zh' ? 'zh-Hans' : 'en';
+      a.href = p.url; a.target = '_blank'; a.rel = 'noopener'; i.alt = ''; i.loading = 'lazy'; i.src = API + p.img; t.dateTime = p.date; b.textContent = p.title;
+      if (p.video) { var s = document.createElement('span'); s.className = 'vtag'; b.prepend(s); }
+      a.append(i, t, b); li.append(a); list.insertBefore(li, before);
+    }
+    show();
+    new MutationObserver(show).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    fetch(API + 'posts.json').then(function (r) { return r.ok ? r.json() : []; }).then(function (ps) {
+      var first = list.firstElementChild; ps.forEach(function (p) { add(p, first); }); show();
+    }).catch(function () {});
+    // One video at a time
+    var v = document.querySelectorAll('video');
+    v.forEach(function (x) { x.addEventListener('play', function () { v.forEach(function (y) { if (y !== x) y.pause(); }); }); });
+  })();
 </script>
+<div id="cnd-chatbot"></div>
+<script src="widget/chatbot.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});</script>
 <script src="i18n.js"></script>
-<script src="icons.js" defer></script>
-<script src="scroll-animations.js" defer></script>
 <script src="app-shell.js" defer></script>
 <script src="invite.js" defer></script>
 </body>

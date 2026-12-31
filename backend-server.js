@@ -76,6 +76,8 @@ const apiRateLimit = createRateLimiter({
   windowMs: 60 * 1000,
   message: 'Too many requests. Please slow down and try again shortly.'
 });
+// Our newest Instagram posts for the news page, written by social_feed.py on the server.
+app.use('/social', express.static(require('path').join(__dirname, 'social-cache'), { maxAge: '10m', index: false }));
 app.use('/api', (req, res, next) => (req.path === '/health' ? next() : apiRateLimit(req, res, next)));
 // 2 MB is plenty: a Firestore document can't exceed 1 MB anyway (images are compact data-URLs).
 app.use(express.json({ limit: '2mb' }));

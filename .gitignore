@@ -33,3 +33,6 @@ reviews/
 
 # Next.js build/dev cache (never commit: it captured an API key in 2026)
 .next/
+
+# Instagram posts copied for the news page (made on the server)
+social-cache/
