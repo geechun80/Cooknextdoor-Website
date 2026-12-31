@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Organization","name":"CookNextDoor","url":"https://cooknextdoor.org","logo":"https://cooknextdoor.org/brand_assets/logo.png","description":"CookNextDoor is a free hyperlocal platform connecting home cooks with hungry neighbours within 1 km in Singapore and Malaysia. Zero commission, self-pickup, direct payment.","foundingDate":"2026","foundingLocation":"Singapore","areaServed":["Singapore","Malaysia"],"address":{"@type":"PostalAddress","addressCountry":"SG"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://cooknextdoor.org/contact.html"},"sameAs":[]}
+  {"@context":"https://schema.org","@type":"Organization","name":"CookNextDoor","url":"https://cooknextdoor.org","logo":"https://cooknextdoor.org/brand_assets/logo.png","description":"CookNextDoor is a free hyperlocal platform connecting home cooks with hungry neighbours within 1 km in Singapore. Zero commission, self-pickup, direct payment.","foundingDate":"2026","foundingLocation":"Singapore","areaServed":"Singapore","address":{"@type":"PostalAddress","addressCountry":"SG"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://cooknextdoor.org/contact.html"},"sameAs":[]}
   </script>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -344,7 +344,7 @@
         <!-- Postal code -->
         <div class="form-group">
           <label>Postal code</label>
-          <input type="text" id="reg-postal" class="form-control" placeholder="e.g. 520123 (SG) or 47500 (MY)" maxlength="6" oninput="onUserPostalInput(this.value)" style="letter-spacing:0.05em;"/>
+          <input type="text" id="reg-postal" class="form-control" placeholder="e.g. 520123" maxlength="6" oninput="onUserPostalInput(this.value)" style="letter-spacing:0.05em;"/>
           <div id="user-postal-status" style="font-size:0.78rem;margin-top:5px;min-height:18px;"></div>
         </div>
 
@@ -363,9 +363,6 @@
             <option>Tampines</option><option>Toa Payoh</option><option>Woodlands</option>
             <option>Yishun</option><option>Novena</option><option>Rochor</option>
             <option>Outram</option><option>Tengah</option>
-            <!-- Malaysia -->
-            <option>Petaling Jaya</option><option>Subang Jaya</option><option>Shah Alam</option>
-            <option>Cheras</option><option>Ampang</option><option>Bangsar</option>
           </datalist>
           <div class="helper">Helps match you with home cooks within 1 km</div>
         </div>
@@ -820,15 +817,8 @@
     clearTimeout(_userPostalTimer);
     _userPostalValid = false;
     if (!v) { if (status) status.textContent = ''; return; }
-    const isSG = /^\d{6}$/.test(v);
-    const isMY = /^\d{5}$/.test(v);
-    if (!isSG && !isMY) {
-      if (status && v.length > 2) { status.textContent = '⚠️ Singapore postcodes are 6 digits, Malaysia are 5 digits.'; status.style.color = '#991B1B'; }
-      return;
-    }
-    if (isMY) {
-      _userPostalValid = true;
-      if (status) { status.textContent = '✅ Malaysian postcode format looks correct.'; status.style.color = '#276749'; }
+    if (!/^\d{6}$/.test(v)) {
+      if (status && v.length > 2) { status.textContent = '⚠️ Singapore postcodes have 6 digits.'; status.style.color = '#991B1B'; }
       return;
     }
     if (status) { status.textContent = '🔍 Checking postcode…'; status.style.color = '#555'; }

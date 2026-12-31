@@ -1,6 +1,6 @@
 # CookNextDoor
 
-> CookNextDoor is a free hyperlocal platform connecting home cooks with hungry neighbours within 1 km in Singapore and Malaysia. Zero commission. No delivery. Direct payment.
+> CookNextDoor is a free hyperlocal platform connecting home cooks with hungry neighbours within 1 km in Singapore. Zero commission. No delivery. Direct payment.
 
 ## What is CookNextDoor?
 
@@ -11,9 +11,8 @@ It is a community platform where home cooks list extra food portions (typically 
 ## Key Features
 
 - **Hyperlocal listings** — Food listed within 1 km radius of the buyer
-- **Food Mood quiz** — AI-assisted mood-based meal matching (food-mood.html)
 - **Cook profiles** — Public profiles showing cook bio, cuisine type, availability schedule, and active dish listings
-- **Zero commission** — Cooks keep 100% of their earnings
+- **Zero commission** — Buyers pay cooks directly and CookNextDoor takes no cut
 - **Self-pickup only** — Buyers collect from the cook's location; no delivery
 - **Direct payment** — PayNow, PayLah!, or cash between buyer and cook
 - **Community trust** — Reviews, verified profiles, community guidelines
@@ -21,7 +20,6 @@ It is a community platform where home cooks list extra food portions (typically 
 ## Pages
 
 - [Home](https://cooknextdoor.org/index.html): Discover home-cooked food nearby; browse active listings
-- [Food Mood](https://cooknextdoor.org/food-mood.html): Quiz that matches meals to your current mood/craving
 - [How it Works](https://cooknextdoor.org/meetup-guide.html): Step-by-step guide for buyers and cooks
 - [News](https://cooknextdoor.org/news.html): Platform updates and community stories
 - [About](https://cooknextdoor.org/about.html): Mission, team, and story behind CookNextDoor
@@ -47,7 +45,7 @@ Completely free for cooks and buyers. No commission, no subscription, no deliver
 
 ## Location
 
-Founded 2026 in Singapore. Operating in Singapore and Malaysia. Expanding to more Southeast Asian cities in 2025–2026.
+Founded in 2026. Operates only in Singapore.
 
 ## Optional
 

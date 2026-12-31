@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Organization","name":"CookNextDoor","url":"https://cooknextdoor.org","logo":"https://cooknextdoor.org/brand_assets/logo.png","description":"CookNextDoor is a free hyperlocal platform connecting home cooks with hungry neighbours within 1 km in Singapore and Malaysia. Zero commission, self-pickup, direct payment.","foundingDate":"2026","foundingLocation":"Singapore","areaServed":["Singapore","Malaysia"],"address":{"@type":"PostalAddress","addressCountry":"SG"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://cooknextdoor.org/contact.html"},"sameAs":[]}
+  {"@context":"https://schema.org","@type":"Organization","name":"CookNextDoor","url":"https://cooknextdoor.org","logo":"https://cooknextdoor.org/brand_assets/logo.png","description":"CookNextDoor is a free hyperlocal platform connecting home cooks with hungry neighbours within 1 km in Singapore. Zero commission, self-pickup, direct payment.","foundingDate":"2026","foundingLocation":"Singapore","areaServed":"Singapore","address":{"@type":"PostalAddress","addressCountry":"SG"},"contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://cooknextdoor.org/contact.html"},"sameAs":[]}
   </script>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -103,7 +103,6 @@
     .payment-card__name{font-family:'Poppins',sans-serif;font-weight:700;font-size:0.9rem;color:#fff;margin-bottom:4px;}
     .payment-card__desc{font-size:0.75rem;color:rgba(255,255,255,0.55);line-height:1.5;}
     .payment-card__badge{display:inline-block;background:var(--green);color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.65rem;padding:3px 8px;border-radius:100px;margin-top:8px;}
-    .payment-card__badge--my{background:#cc0001;}
 
     /* ── Safety rules ── */
     .rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
@@ -415,7 +414,7 @@
         </div>
         <div class="expand-map__info">
           <div class="expand-map__title">Nearby pickup spot</div>
-          <div class="expand-map__sub">Within 1km · Singapore / Malaysia</div>
+          <div class="expand-map__sub">Within 1km · Singapore</div>
         </div>
       </div>
 
@@ -462,7 +461,7 @@ function cndCollapseMap(e) {
 <div class="section">
   <div class="section-label">Payment</div>
   <h2>How to <em>pay your cook</em></h2>
-  <p>All payments go directly from buyer to cook. CookNextDoor takes zero commission. Agree on your preferred method in the chat before pickup. Malaysia users can also use DuitNow or Touch 'n Go.</p>
+  <p>All payments go directly from buyer to cook. CookNextDoor takes zero commission. Agree on your preferred method in the chat before pickup.</p>
   <div class="payment-grid">
 
     <!-- PayNow -->
@@ -518,26 +517,6 @@ function cndCollapseMap(e) {
       </div>
       <div class="payment-card__name">NETS Pay</div>
       <div class="payment-card__desc">Singapore interbank network — confirm with cook if they accept NETS.</div>
-    </div>
-
-    <!-- DuitNow (Malaysia) -->
-    <div class="payment-card">
-      <div class="payment-card__icon">
-        <img src="payment_icons/Duitnow.png" alt="DuitNow">
-      </div>
-      <div class="payment-card__name">DuitNow</div>
-      <div class="payment-card__desc">Malaysia instant transfer via phone number or IC. Supported by all major MY banks.</div>
-      <div class="payment-card__badge payment-card__badge--my">Malaysia</div>
-    </div>
-
-    <!-- Touch 'n Go (Malaysia) -->
-    <div class="payment-card">
-      <div class="payment-card__icon">
-        <img src="payment_icons/TouchnGo.png" alt="Touch 'n Go eWallet">
-      </div>
-      <div class="payment-card__name">Touch 'n Go</div>
-      <div class="payment-card__desc">MY e-wallet — scan cook's QR to pay instantly via TNG eWallet.</div>
-      <div class="payment-card__badge payment-card__badge--my">Malaysia</div>
     </div>
 
     <!-- Cash -->
