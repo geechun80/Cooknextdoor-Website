@@ -1,4 +1,4 @@
-// node --test notifier/
+// node --test notifier/lib.test.js
 const test = require('node:test'); const assert = require('node:assert');
 const { plan, buildEmail, sign, checkSign } = require('./lib');
 const NOW = +new Date('2027-01-02T09:00:00+08:00'), H = 3600000;
@@ -13,6 +13,10 @@ test('sends a new open dish once', () => {
 test('a new date for the same dish counts as new', () => assert.equal(plan([sub({ sentKeys: ['d1@2026-12-12'] })], [dish()], NOW).length, 1));
 test('never for closed, incomplete or nearly-over dishes', () => {
   for (const o of [{ isActive: false }, { pickupDate: '2026-12-12' }, { pickupTime: '09:30' }, { price: '' }, { pickupDate: '' }]) assert.equal(plan([sub()], [dish(o)], NOW).length, 0, JSON.stringify(o));
+});
+test('45 minutes left is enough, 44 is not', () => {
+  assert.equal(plan([sub()], [dish({ pickupTime: '09:45' })], NOW).length, 1);
+  assert.equal(plan([sub()], [dish({ pickupTime: '09:44' })], NOW).length, 0);
 });
 test('one a day, none after unsubscribing on any duplicate sign-up, no bad addresses', () => {
   assert.equal(plan([sub({ lastSentAt: NOW - 5 * H })], [dish()], NOW).length, 0);

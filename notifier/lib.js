@@ -4,6 +4,7 @@ const crypto = require('crypto');
 const SITE = 'https://cooknextdoor.org/';
 const API = 'https://api.cooknextdoor.org/api/notify/unsubscribe';
 const HOUR = 3600000;
+const MIN_LEFT = 45 * 60000;         // the job runs every 15 min, so a dish listed an hour ahead is always caught
 const MIN_GAP = 20 * HOUR;          // at most one alert a day per person
 
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -26,10 +27,10 @@ function pickupTime(d) {
   return isNaN(t) ? null : t;
 }
 
-// Worth an email: active, complete, and at least an hour left to collect it.
+// Worth an email: active, complete, and at least 45 minutes left to collect it.
 function openDishes(dishes, now) {
   return dishes
-    .filter(d => d.isActive === true && d.cookUid && line(d.dishName) && line(d.price) && pickupTime(d) && pickupTime(d) - now >= HOUR)
+    .filter(d => d.isActive === true && d.cookUid && line(d.dishName) && line(d.price) && pickupTime(d) && pickupTime(d) - now >= MIN_LEFT)
     .map(d => ({ ...d, key: d.id + '@' + d.pickupDate }))
     .sort((a, b) => pickupTime(a) - pickupTime(b));
 }
