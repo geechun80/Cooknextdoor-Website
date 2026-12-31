@@ -1,11 +1,536 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Food Mood is being rebuilt | CookNextDoor</title>
-  <meta http-equiv="refresh" content="0; url=index.html"/>
-  <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#F5F0E8;color:#06231D;font:17px/1.6 Inter,Arial,sans-serif}a{color:inherit;font-weight:600}</style>
+  <meta charset="UTF-8" />
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
+  <link rel="icon" type="image/png" href="brand_assets/logo.png"/>
+  <link rel="apple-touch-icon" href="brand_assets/logo.png"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06231D"/>
+  <link rel="manifest" href="manifest.json"/>
+  <title data-t="title">What to Eat Today? Pick a Mood | CookNextDoor Singapore</title>
+  <meta name="description" content="Can&#x27;t decide what to eat? Tap your mood for one dish idea, then tell us if you&#x27;d like a neighbour to cook it. Free, in Singapore."/>
+  <link rel="canonical" href="https://cooknextdoor.org/food-mood.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CookNextDoor" />
+  <meta property="og:title" content="What should you eat today?" />
+  <meta property="og:description" content="Can&#x27;t decide what to eat? Tap your mood for one dish idea, then tell us if you&#x27;d like a neighbour to cook it. Free, in Singapore." />
+  <meta property="og:url" content="https://cooknextdoor.org/food-mood.html" />
+  <meta property="og:image" content="https://cooknextdoor.org/brand_assets/share-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Two neighbours passing a box of home-cooked food across a doorway" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://cooknextdoor.org/food-mood.html",
+   "url": "https://cooknextdoor.org/food-mood.html",
+   "name": "What should you eat today?",
+   "description": "Can't decide what to eat? Tap your mood for one dish idea, then tell us if you'd like a neighbour to cook it. Free, in Singapore.",
+   "inLanguage": [
+    "en",
+    "zh-Hans"
+   ],
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://cooknextdoor.org/#org",
+    "name": "CookNextDoor",
+    "url": "https://cooknextdoor.org/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://cooknextdoor.org/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Food Mood",
+     "item": "https://cooknextdoor.org/food-mood.html"
+    }
+   ]
+  }
+ ]
+}
+  </script>
+  <style>
+    :root{
+      --forest:#06231D; --deep:#0C342C; --teal:#076653; --lime:#E3EF26; --cream:#F5F0E8;
+      --ink:#06231D; --ink-soft:#40584F; --line:rgba(6,35,29,.14);
+      --on-dark:#F5F0E8; --on-dark-soft:#B9C9C1;
+      --orange:var(--lime); /* name used by shared scripts */
+      --head:'Poppins',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+      --gap:clamp(72px,10vw,128px);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:80px}
+    body{font-family:var(--body);font-size:1.0625rem;line-height:1.6;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    body.lang-zh{--head:'Noto Sans SC','Poppins',sans-serif;--body:'Noto Sans SC','Inter',sans-serif}
+    img{max-width:100%;height:auto;display:block}
+    [hidden]{display:none!important}
+    a{color:inherit}
+    :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+    .dark :focus-visible{outline-color:var(--lime)}
+    .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+    h1,h2,h3{font-family:var(--head);line-height:1.12;letter-spacing:-.022em;text-wrap:balance}
+    .lang-zh h1,.lang-zh h2,.lang-zh h3{letter-spacing:0;line-height:1.28}
+    h1{font-weight:800;font-size:clamp(2.1rem,4.9vw,3.9rem)}
+    h2{font-weight:800;font-size:clamp(1.75rem,3.4vw,2.75rem)}
+    h3{font-weight:700;font-size:1.125rem;letter-spacing:-.01em}
+    .lead{color:var(--ink-soft);max-width:56ch;margin-top:14px;text-wrap:pretty}
+    .dark{background:var(--forest);color:var(--on-dark)} .dark .lead{color:var(--on-dark-soft)}
+    section{padding-block:var(--gap)}
+
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;border:0;cursor:pointer;font:700 1rem/1.2 var(--head);text-decoration:none;text-align:center;transition:transform .15s,background-color .15s}
+    .btn:active{transform:scale(.98)}
+    .btn-lime{background:var(--lime);color:var(--forest)} .btn-dark{background:var(--forest);color:var(--on-dark)}
+    .btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+    .btn-wa{background:#0F7A41;color:#fff;width:100%}
+    .link{font:600 1rem/1.4 var(--head);text-underline-offset:5px;text-decoration-thickness:1.5px;text-decoration-color:currentColor}
+    @media (hover:hover){.btn-lime:hover{background:#EEF85A}.btn-dark:hover{background:var(--deep)}.btn-wa:hover{background:#0B6334}}
+
+    /* Header */
+    nav.top{position:sticky;top:0;z-index:100;background:var(--forest);color:var(--on-dark)}
+    .nav-in{display:flex;align-items:center;gap:28px;height:72px}
+    .brand{display:flex;align-items:center;gap:8px;font:800 1.2rem/1 'Poppins',sans-serif;letter-spacing:-.02em;text-decoration:none;color:var(--cream)}
+    .pot{width:42px;height:42px;overflow:hidden;position:relative;flex:none} .pot img{position:absolute;max-width:none;width:112px;height:auto;left:-35px;top:1px}
+    .nav__links{display:flex;gap:28px;margin-left:auto}
+    .nav__links a{font:600 .95rem/1 var(--head);text-decoration:none;color:var(--on-dark-soft);padding:12px 0}
+    .nav__links a:hover{color:#fff}
+    .nav__cta{display:flex;align-items:center;gap:14px}
+    .nav__cta .btn{min-height:44px;padding:0 20px;font-size:.95rem}
+    .menu-btn{display:none;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer}
+    .sheet{display:none;flex-direction:column;padding:4px 20px 20px;background:var(--forest)}
+    .sheet a{padding:15px 0;font:600 1.1rem/1.2 var(--head);text-decoration:none;border-top:1px solid rgba(245,240,232,.12)}
+    .sheet.open{display:flex}
+
+    footer{background:var(--forest);color:var(--on-dark-soft);padding:56px 0 48px;font-size:.95rem}
+    .foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+    footer p{max-width:34ch} footer h3{color:var(--on-dark);font-size:.95rem;margin-bottom:10px}
+    footer li{list-style:none} footer li a{display:inline-block;padding:6px 0;text-decoration:none} footer li a:hover{color:#fff;text-decoration:underline}
+    footer .copy{max-width:none;margin-top:40px;padding-top:22px;border-top:1px solid rgba(245,240,232,.14)}
+
+    main{padding-block:clamp(36px,6vw,80px) 0}
+    main h1{font-size:clamp(2.1rem,5vw,3.75rem)}
+    .moods{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(24px,3vw,40px)}
+    .moods a{display:flex;flex-direction:column;justify-content:space-between;gap:10px;height:100%;min-height:clamp(112px,14vw,168px);padding:18px 20px;border-radius:18px;background:var(--forest);color:var(--on-dark);text-decoration:none;transition:background-color .15s,color .15s,transform .15s}
+    .moods b{font:700 clamp(1.1rem,2vw,1.55rem)/1.15 var(--head);letter-spacing:-.015em} .moods span{font-size:.95rem;line-height:1.4;color:var(--on-dark-soft)}
+    .moods a:active{transform:scale(.98)}
+    @media (hover:hover){.moods a:hover{background:var(--lime);color:var(--forest)}.moods a:hover span{color:var(--deep)}}
+    .idea{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:56px}
+    .idea img{width:100%;border-radius:22px;aspect-ratio:1/1;object-fit:cover;background:#E7E0D3}
+    .idea h2{outline:none;font-size:clamp(2rem,4.6vw,3.4rem)} .kick{font:600 1rem/1.3 var(--head);color:var(--teal);margin-bottom:8px}
+    .line{font-size:clamp(1.15rem,1.9vw,1.45rem);line-height:1.45;margin-top:14px;max-width:26ch;text-wrap:pretty} .lang-zh .line{max-width:20em}
+    .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px} .acts .btn[disabled]{background:#DDE5D0;color:var(--forest);cursor:default}
+    .fine{font-size:.875rem;line-height:1.5;color:var(--ink-soft);margin-top:16px} .fine+.fine{margin-top:2px}
+    .js .idea{display:none;margin-top:16px;scroll-margin-top:1200px} .js .idea.on{display:grid} .js.picked .intro{display:none}
+    #again{display:none;padding:10px 0} .js.picked #again{display:inline-block}
+    .now{margin-top:20px;background:#fff;border-radius:20px;padding:22px 22px 8px} .now h2{font-size:1.25rem} .now ul{list-style:none;margin-top:12px}
+    .now li a{display:flex;align-items:center;gap:14px;padding:12px 0;text-decoration:none;border-top:1px solid var(--line)} .now img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
+    .now a>span{min-width:0;overflow-wrap:anywhere} .now b{font:700 1rem/1.3 var(--head);display:block} .now span span{font-size:.92rem;color:var(--ink-soft);display:block}
+    .mail{margin-top:clamp(36px,5vw,64px);background:#fff;border-radius:22px;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}
+    .mail h2{font-size:clamp(1.4rem,2.4vw,1.9rem)} .mail label{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
+    .mail input,.mail select{width:100%;height:52px;border-radius:12px;border:1.5px solid rgba(6,35,29,.38);background:#fff;padding:0 16px;font:400 1rem var(--body);color:var(--ink);margin-bottom:16px}
+    .mail .btn{width:100%} .mail form p{font-size:.92rem;margin-top:12px;min-height:1.6em;color:var(--ink-soft)}
+    .about{padding-block:var(--gap)} .about h2{font-size:clamp(1.5rem,2.6vw,2.1rem)} .about p{max-width:66ch;margin-top:16px;color:var(--ink-soft)} .about .go{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:24px}
+    @media (max-width:760px){
+      .moods{grid-template-columns:1fr 1fr;gap:10px} .moods a{padding:14px 16px;border-radius:16px}
+      .idea{grid-template-columns:1fr;gap:18px} .idea img{aspect-ratio:4/3} .acts .btn{flex:1;padding:0 14px} .mail{grid-template-columns:1fr}
+    }
+    body #cnd-chatbot-toggle{background:var(--teal);box-shadow:0 4px 16px rgba(6,35,29,.35)}
+    @media (max-width:900px){
+      .nav__links,.nav__cta .btn{display:none} .nav__cta{margin-left:auto} .menu-btn{display:block;margin-right:-10px}
+      .nav-in{height:60px;gap:6px} .brand{font-size:1.05rem}
+      .foot{grid-template-columns:1fr 1fr} .foot>:first-child{grid-column:1/-1} footer{padding-bottom:120px}
+      /* keep the chat button clear of the bottom tab bar */
+      body #cnd-chatbot-toggle{bottom:calc(74px + env(safe-area-inset-bottom))!important;top:auto!important;right:14px!important;transform:none!important}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
 </head>
-<body><p>Food Mood is being rebuilt. <a href="index.html">Go to the homepage</a></p></body>
+<body>
+
+<nav class="top dark" id="mainNav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><span class="pot"><img src="brand_assets/logo-nav.png?v=20261213" alt="" width="345" height="188"/></span>CookNextDoor</a>
+    <div class="nav__links">
+      <a href="index.html#listings" data-t="navFood">Food</a><a href="index.html#how" data-t="navHow">How it works</a><a href="index.html#cook" data-t="navCook">Cook with us</a><a href="food-mood.html" data-t="navMood">Food Mood</a><a href="news.html" data-t="navNews">News</a>
+    </div>
+    <div class="nav__cta"><a class="btn btn-lime" href="cook-register.html" data-t="start">Start cooking</a></div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="sheet"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  </div>
+  <div class="sheet" id="sheet">
+    <a href="index.html#listings" data-t="navFood">Food</a><a href="index.html#how" data-t="navHow">How it works</a><a href="index.html#cook" data-t="navCook">Cook with us</a><a href="food-mood.html" data-t="navMood">Food Mood</a><a href="news.html" data-t="navNews">News</a><a href="cook-register.html" data-t="start">Start cooking</a>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <div class="intro">
+      <h1 data-t="h1">What should you eat today?</h1>
+      <p class="lead" data-t="lead">Tap the mood that fits. You get one dish idea.</p>
+      <ul class="moods">
+        <li><a href="#tired"><b data-t="tiredM">Tired</b><span data-t="tiredF">Battery at 3%.</span></a></li>
+        <li><a href="#comfort"><b data-t="comfortM">Comfort</b><span data-t="comfortF">I need a hug, or rice.</span></a></li>
+        <li><a href="#celebrating"><b data-t="celebratingM">Celebrating</b><span data-t="celebratingF">Something went right.</span></a></li>
+        <li><a href="#light"><b data-t="lightM">Something light</b><span data-t="lightF">Food, but no food coma.</span></a></li>
+        <li><a href="#spicy"><b data-t="spicyM">Spicy</b><span data-t="spicyF">Wake me up.</span></a></li>
+        <li><a href="#sweet"><b data-t="sweetM">Sweet</b><span data-t="sweetF">Just one bite. Okay, six.</span></a></li>
+      </ul>
+    </div>
+    <a class="link" id="again" href="food-mood.html" data-t="again">Pick another mood</a>
+    <div class="now" id="now" hidden><h2 data-t="openH">Open for pickup now</h2><ul id="nowList"></ul></div>
+    <article class="idea" id="tired" data-dish="chicken-soup">
+      <img src="food_images/mood-chicken-soup.webp" alt="" width="800" height="800" loading="lazy"/>
+      <div>
+        <p class="kick" data-t="tiredM">Tired</p>
+        <h2 tabindex="-1" data-t="tiredD">Chicken soup</h2>
+        <p class="line" data-t="tiredL">You're chicken soup. Warm, quiet, no more decisions today.</p>
+        <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button></div>
+        <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+      </div>
+    </article>
+    <article class="idea" id="comfort" data-dish="nasi-lemak">
+      <img src="food_images/mood-nasi-lemak.webp" alt="" width="800" height="800" loading="lazy"/>
+      <div>
+        <p class="kick" data-t="comfortM">Comfort</p>
+        <h2 tabindex="-1" data-t="comfortD">Nasi lemak</h2>
+        <p class="line" data-t="comfortL">You're nasi lemak. One plate and everything feels a bit more okay.</p>
+        <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button></div>
+        <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+      </div>
+    </article>
+    <article class="idea" id="celebrating" data-dish="biryani">
+      <img src="food_images/mood-biryani.webp" alt="" width="800" height="800" loading="lazy"/>
+      <div>
+        <p class="kick" data-t="celebratingM">Celebrating</p>
+        <h2 tabindex="-1" data-t="celebratingD">Biryani</h2>
+        <p class="line" data-t="celebratingL">You're biryani. You turned up, so now it's a party.</p>
+        <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button></div>
+        <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+      </div>
+    </article>
+    <article class="idea" id="light" data-dish="thosai">
+      <img src="food_images/mood-thosai.webp" alt="" width="800" height="800" loading="lazy"/>
+      <div>
+        <p class="kick" data-t="lightM">Something light</p>
+        <h2 tabindex="-1" data-t="lightD">Thosai</h2>
+        <p class="line" data-t="lightL">You're thosai. Light and crisp, but you still fill the plate.</p>
+        <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button></div>
+        <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+        <p class="fine"><span data-t="credit">Photo</span>: <a href="https://commons.wikimedia.org/wiki/File:Dosa_at_Sri_Ganesha_Restauran,_Bangkok_(44570742744).jpg" target="_blank" rel="noopener">Vee Satayamas</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener license">CC BY 2.0</a></p>
+      </div>
+    </article>
+    <article class="idea" id="spicy" data-dish="laksa">
+      <img src="food_images/mood-laksa.webp" alt="" width="800" height="800" loading="lazy"/>
+      <div>
+        <p class="kick" data-t="spicyM">Spicy</p>
+        <h2 tabindex="-1" data-t="spicyD">Laksa</h2>
+        <p class="line" data-t="spicyL">You're laksa. Small bowl, big opinions.</p>
+        <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button></div>
+        <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+      </div>
+    </article>
+    <article class="idea" id="sweet" data-dish="ondeh-ondeh">
+      <img src="food_images/mood-ondeh-ondeh.webp" alt="" width="800" height="800" loading="lazy"/>
+      <div>
+        <p class="kick" data-t="sweetM">Sweet</p>
+        <h2 tabindex="-1" data-t="sweetD">Ondeh-ondeh</h2>
+        <p class="line" data-t="sweetL">You're ondeh-ondeh. Soft outside, gula melaka waiting to burst.</p>
+        <div class="acts" hidden><button class="btn btn-lime want" type="button" data-t="want">I'd eat this</button><button class="btn btn-line share" type="button" data-t="share">Share mine</button></div>
+        <p class="fine" data-t="idea">A dish idea, not a listing. Picture for illustration.</p>
+        <p class="fine"><span data-t="credit">Photo</span>: <a href="https://commons.wikimedia.org/wiki/File:Ondeh_ondeh_kueh.jpg" target="_blank" rel="noopener">ProjectManhattan</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener license">CC BY-SA 3.0</a></p>
+      </div>
+    </article>
+    <div class="mail" id="mail" hidden>
+      <div><h2 data-t="mailH">Want to know when a neighbour cooks?</h2><p class="lead"><span id="none" data-t="none" hidden>No neighbour has food open for pickup right now.</span> <span data-t="mailP">We'll email you when someone lists food.</span></p></div>
+      <form id="mailForm">
+        <label for="mEmail" data-t="email">Your email</label><input id="mEmail" type="email" autocomplete="email" maxlength="254" required/>
+        <label for="mArea" data-t="area">Your area (optional)</label><select id="mArea"><option value="" data-t="areaNone">Choose an area</option><option>Ang Mo Kio</option><option>Bedok</option><option>Bishan</option><option>Bukit Batok</option><option>Bukit Merah</option><option>Bukit Panjang</option><option>Bukit Timah</option><option>Choa Chu Kang</option><option>Clementi</option><option>Geylang</option><option>Hougang</option><option>Jurong East</option><option>Jurong West</option><option>Kallang</option><option>Marine Parade</option><option>Novena</option><option>Pasir Ris</option><option>Punggol</option><option>Queenstown</option><option>Sembawang</option><option>Sengkang</option><option>Serangoon</option><option>Tampines</option><option>Tengah</option><option>Toa Payoh</option><option>Woodlands</option><option>Yishun</option></select>
+        <button class="btn btn-dark" data-t="mailBtn">Email me when food opens</button>
+        <p id="mailMsg" role="status" data-t="mailNote">No newsletters. Your area helps us look for cooks near you.</p>
+      </form>
+    </div>
+  </div>
+  <section class="about"><div class="wrap">
+    <h2 data-t="aH">Ideas first, neighbours next</h2>
+    <p data-t="a1">These are dish ideas, not listings. Seeing a dish here doesn't mean someone is cooking it today. When you tap "I'd eat this", we add one to that dish's count, with no name attached. We use the counts to show home cooks what people would like to eat.</p>
+    <p data-t="a2">CookNextDoor is a free platform where home cooks in Singapore offer extra portions to neighbours, usually within 1 km. You reserve on WhatsApp, collect the food yourself and pay the cook directly by PayNow, PayLah or cash. There is no delivery and no commission.</p>
+    <div class="go"><a class="link" href="index.html#listings" data-t="aFood">See today's food</a><a class="link" href="sell-home-cooked-food.html" data-t="aCook">Cooking extra? How to sell it</a></div>
+  </div></section>
+</main>
+
+<footer class="dark">
+  <div class="wrap">
+    <div class="foot">
+      <p data-t="foot">Home cooks sharing extra portions with neighbours within 1 km.</p>
+      <div><h3 data-t="fUse">Using CookNextDoor</h3><ul><li><a href="meetup-guide.html" data-t="fGuide">Pickup guide</a></li><li><a href="food-mood.html" data-t="navMood">Food Mood</a></li><li><a href="sell-home-cooked-food.html" data-t="fSell">Sell from home</a></li><li><a href="gear.html" data-t="fGear">Kitchen gear</a></li></ul></div>
+      <div><h3 data-t="fAbout">About</h3><ul><li><a href="about.html" data-t="fUs">About us</a></li><li><a href="contact.html" data-t="fContact">Contact</a></li><li><a href="https://www.instagram.com/cooknextdoor_org/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61570689063836" target="_blank" rel="noopener">Facebook</a></li></ul></div>
+      <div><h3 data-t="fLegal">Legal</h3><ul><li><a href="terms.html" data-t="fTerms">Terms</a></li><li><a href="privacy.html" data-t="fPrivacy">Privacy</a></li><li><a href="cookies.html">Cookies</a></li></ul></div>
+    </div>
+    <p class="copy">© 2026 CookNextDoor</p>
+  </div>
+</footer>
+
+<script>
+  // Words for this page. EN and ZH keep the same keys; the EN text is also in the HTML above.
+  var WORDS = {
+ "en": {
+  "navFood": "Food",
+  "navHow": "How it works",
+  "navCook": "Cook with us",
+  "navMood": "Food Mood",
+  "navNews": "News",
+  "start": "Start cooking",
+  "foot": "Home cooks sharing extra portions with neighbours within 1 km.",
+  "fUse": "Using CookNextDoor",
+  "fGuide": "Pickup guide",
+  "fGear": "Kitchen gear",
+  "fSell": "Sell from home",
+  "fAbout": "About",
+  "fUs": "About us",
+  "fContact": "Contact",
+  "fLegal": "Legal",
+  "fTerms": "Terms",
+  "fPrivacy": "Privacy",
+  "title": "What to Eat Today? Pick a Mood | CookNextDoor Singapore",
+  "h1": "What should you eat today?",
+  "lead": "Tap the mood that fits. You get one dish idea.",
+  "want": "I'd eat this",
+  "wanted": "Counted. Thank you.",
+  "wantBad": "Didn't save. Try again",
+  "share": "Share mine",
+  "copied": "Copied",
+  "again": "Pick another mood",
+  "idea": "A dish idea, not a listing. Picture for illustration.",
+  "credit": "Photo",
+  "none": "No neighbour has food open for pickup right now.",
+  "openH": "Open for pickup now",
+  "mailH": "Want to know when a neighbour cooks?",
+  "mailP": "We'll email you when someone lists food.",
+  "email": "Your email",
+  "area": "Your area (optional)",
+  "areaNone": "Choose an area",
+  "mailBtn": "Email me when food opens",
+  "mailNote": "No newsletters. Your area helps us look for cooks near you.",
+  "mailOk": "Done. We'll write when there's new food.",
+  "mailBad": "That didn't save. Please check your connection and try again.",
+  "aH": "Ideas first, neighbours next",
+  "a1": "These are dish ideas, not listings. Seeing a dish here doesn't mean someone is cooking it today. When you tap \"I'd eat this\", we add one to that dish's count, with no name attached. We use the counts to show home cooks what people would like to eat.",
+  "a2": "CookNextDoor is a free platform where home cooks in Singapore offer extra portions to neighbours, usually within 1 km. You reserve on WhatsApp, collect the food yourself and pay the cook directly by PayNow, PayLah or cash. There is no delivery and no commission.",
+  "aFood": "See today's food",
+  "aCook": "Cooking extra? How to sell it",
+  "shareTail": "What are you today?",
+  "tiredM": "Tired",
+  "tiredF": "Battery at 3%.",
+  "tiredD": "Chicken soup",
+  "tiredL": "You're chicken soup. Warm, quiet, no more decisions today.",
+  "comfortM": "Comfort",
+  "comfortF": "I need a hug, or rice.",
+  "comfortD": "Nasi lemak",
+  "comfortL": "You're nasi lemak. One plate and everything feels a bit more okay.",
+  "celebratingM": "Celebrating",
+  "celebratingF": "Something went right.",
+  "celebratingD": "Biryani",
+  "celebratingL": "You're biryani. You turned up, so now it's a party.",
+  "lightM": "Something light",
+  "lightF": "Food, but no food coma.",
+  "lightD": "Thosai",
+  "lightL": "You're thosai. Light and crisp, but you still fill the plate.",
+  "spicyM": "Spicy",
+  "spicyF": "Wake me up.",
+  "spicyD": "Laksa",
+  "spicyL": "You're laksa. Small bowl, big opinions.",
+  "sweetM": "Sweet",
+  "sweetF": "Just one bite. Okay, six.",
+  "sweetD": "Ondeh-ondeh",
+  "sweetL": "You're ondeh-ondeh. Soft outside, gula melaka waiting to burst."
+ },
+ "zh": {
+  "navFood": "美食",
+  "navHow": "如何使用",
+  "navCook": "成为家厨",
+  "navMood": "食物心情",
+  "navNews": "新闻",
+  "start": "开始上架",
+  "foot": "家厨把多煮的几份，分享给一公里内的邻居。",
+  "fUse": "使用指南",
+  "fGuide": "取餐指南",
+  "fGear": "厨房用品",
+  "fSell": "在家卖菜指南",
+  "fAbout": "关于",
+  "fUs": "关于我们",
+  "fContact": "联系我们",
+  "fLegal": "条款",
+  "fTerms": "使用条款",
+  "fPrivacy": "隐私政策",
+  "title": "今天吃什么？选个心情 | CookNextDoor 新加坡",
+  "h1": "今天该吃什么？",
+  "lead": "点一个最像你的心情，给你一道菜的灵感。",
+  "want": "这个我想吃",
+  "wanted": "已记下，谢谢您。",
+  "wantBad": "没存好，再试一次",
+  "share": "分享我的",
+  "copied": "已复制",
+  "again": "换个心情",
+  "idea": "这是菜式灵感，不是在售菜品。图片仅供示意。",
+  "credit": "照片",
+  "none": "目前没有邻居开放取餐。",
+  "openH": "现在可以取餐",
+  "mailH": "想知道邻居什么时候开煮？",
+  "mailP": "有人上架新菜时，我们会写信通知您。",
+  "email": "您的电邮",
+  "area": "您的地区（可不填）",
+  "areaNone": "选择地区",
+  "mailBtn": "有新菜时通知我",
+  "mailNote": "不发广告。填写地区，方便我们在您附近找家厨。",
+  "mailOk": "好了。有新菜时我们会写信给您。",
+  "mailBad": "没有保存成功，请检查网络后再试一次。",
+  "aH": "先有灵感，再有邻居",
+  "a1": "这里是菜式灵感，不是在售菜品。看到一道菜，不代表今天有人在煮。您点“这个我想吃”时，我们只为那道菜加一，不记录姓名。我们用这些数字告诉家厨，大家想吃什么。",
+  "a2": "CookNextDoor 是免费平台，让新加坡的家厨把多煮的几份分享给邻居，距离通常在一公里内。用 WhatsApp 预留，自己取餐，用 PayNow、PayLah 或现金直接付给家厨。没有外送，也不收佣金。",
+  "aFood": "看看今天的菜",
+  "aCook": "多煮了几份？看看怎么卖",
+  "shareTail": "你今天是什么？",
+  "tiredM": "累了",
+  "tiredF": "电量剩 3%。",
+  "tiredD": "鸡汤",
+  "tiredL": "你是鸡汤：暖暖的，安安静静，今天不再做决定。",
+  "comfortM": "求安慰",
+  "comfortF": "需要抱抱，或者一碗饭。",
+  "comfortD": "椰浆饭",
+  "comfortL": "你是椰浆饭：一盘下肚，什么都好一点。",
+  "celebratingM": "想庆祝",
+  "celebratingF": "今天有好事。",
+  "celebratingD": "印度香饭",
+  "celebratingL": "你是印度香饭：你一到，气氛就来了。",
+  "lightM": "想吃清淡",
+  "lightF": "想吃，但不想吃撑。",
+  "lightD": "印度薄饼 Thosai",
+  "lightL": "你是 Thosai：又薄又脆，却占满整个盘子。",
+  "spicyM": "想吃辣",
+  "spicyF": "让我醒一醒。",
+  "spicyD": "叻沙",
+  "spicyL": "你是叻沙：碗不大，意见很多。",
+  "sweetM": "想吃甜",
+  "sweetF": "就吃一口。好吧，六口。",
+  "sweetD": "椰糖糯米球 Ondeh-ondeh",
+  "sweetL": "你是 Ondeh-ondeh：外表软软的，心里的椰糖一咬就爆。"
+ }
+};
+  var zh = function () { return /^zh/.test(document.documentElement.lang); };
+  var T = function (k) { return WORDS[zh() ? 'zh' : 'en'][k]; };
+  function words() { document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = T(el.getAttribute('data-t')); }); }
+  var ask = new URLSearchParams(location.search).get('lang');
+  if (ask === 'zh' || ask === 'en') localStorage.setItem('cnd_lang', ask);
+  document.documentElement.lang = localStorage.getItem('cnd_lang') === 'zh' ? 'zh-CN' : 'en';
+  words();
+  new MutationObserver(words).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  var mBtn = document.getElementById('menuBtn'), sheet = document.getElementById('sheet');
+  function menu(open) { sheet.classList.toggle('open', open); mBtn.setAttribute('aria-expanded', open); }
+  mBtn.addEventListener('click', function () { menu(!sheet.classList.contains('open')); });
+  sheet.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
+</script>
+<script type="module">
+  const $ = id => document.getElementById(id), root = document.documentElement;
+  const ideas = [...document.querySelectorAll('.idea')];
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const saved = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const label = (el, key) => { el.dataset.t = key; el.textContent = T(key); };
+  const lang = () => zh() ? 'zh' : 'en';
+
+  // The address (#tired) decides what shows, so Back and shared links work.
+  function show(focus) {
+    const pick = ideas.find(a => '#' + a.id === location.hash);
+    ideas.forEach(a => a.classList.toggle('on', a === pick));
+    root.classList.toggle('picked', !!pick);
+    let done = false;
+    if (pick) {
+      const b = pick.querySelector('.want');
+      done = !!saved('cnd_wish_' + pick.dataset.dish);
+      b.disabled = done; label(b, done ? 'wanted' : 'want');
+    }
+    $('mail').hidden = !done;
+    scrollTo({ top: 0, behavior: 'instant' });
+    if (focus) (pick ? pick.querySelector('h2') : document.querySelector('.moods a')).focus({ preventScroll: true });
+  }
+  root.classList.add('js');
+  document.querySelectorAll('.acts').forEach(a => { a.hidden = false; });
+  if (location.hash) show(false);
+  addEventListener('hashchange', () => show(true));
+  addEventListener('popstate', () => { if (!location.hash) show(false); });
+  $('again').addEventListener('click', e => { e.preventDefault(); history.pushState(null, '', location.pathname + location.search); show(true); });
+
+  const fb = Promise.all([import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js'), import('https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js')]).then(([a, f]) => {
+    const app = a.getApps()[0] || a.initializeApp({ apiKey: "AIzaSyC3ynPUHYnPQ9msdLJNB5l-gM--CogrXAQ", authDomain: "cooknextdoor-eedbe.firebaseapp.com", projectId: "cooknextdoor-eedbe", appId: "1:924339275437:web:a97a0a2ba0089dd58e824" });
+    return { ...f, db: f.getFirestore(app) };
+  });
+  fb.catch(() => {});
+  // A write waits forever when offline, so give up after 10 seconds.
+  const save = (col, data, time) => Promise.race([
+    fb.then(f => f.addDoc(f.collection(f.db, col), { ...data, [time]: f.serverTimestamp() })),
+    new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 10000))
+  ]);
+
+  document.querySelectorAll('.want').forEach(b => b.addEventListener('click', async () => {
+    const a = b.closest('.idea'); b.disabled = true;
+    try {
+      await save('dish_wishes', { dish: a.dataset.dish, mood: a.id, lang: lang() }, 'ts');
+      try { localStorage.setItem('cnd_wish_' + a.dataset.dish, '1'); } catch (e) {}
+      label(b, 'wanted');
+    } catch (e) { b.disabled = false; label(b, 'wantBad'); }
+    if (a.classList.contains('on')) $('mail').hidden = false;
+  }));
+
+  document.querySelectorAll('.share').forEach(b => b.addEventListener('click', async () => {
+    const id = b.closest('.idea').id;
+    const url = 'https://cooknextdoor.org/food-mood.html?utm_source=share&utm_medium=food-mood&utm_campaign=food-mood&utm_content=' + id;
+    const text = T(id + 'L').replace(/^You're/, "I'm").replace(/^你是/, '我是') + ' ' + T('shareTail');
+    try {
+      if (navigator.share) await navigator.share({ text, url });
+      else { await navigator.clipboard.writeText(text + ' ' + url); label(b, 'copied'); setTimeout(() => label(b, 'share'), 2500); }
+    } catch (e) {}
+  }));
+
+  $('mailForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const b = e.target.querySelector('button'), area = $('mArea').value; b.disabled = true;
+    try {
+      await save('notify_subscriptions', { email: $('mEmail').value.trim(), source: 'food-mood', lang: lang(), ...(area ? { area } : {}) }, 'createdAt');
+      e.target.reset(); label($('mailMsg'), 'mailOk');
+    } catch (err) { label($('mailMsg'), 'mailBad'); }
+    b.disabled = false;
+  });
+
+  // Real dishes that are open right now. Pickup times are Singapore time.
+  const at = d => d.pickupDate ? new Date(`${d.pickupDate}T${/^\d\d:\d\d$/.test(d.pickupTime) ? d.pickupTime : '23:59'}:00+08:00`) : null;
+  const photo = d => /^(data:image\/|https:\/\/|food_images\/)/.test(d.imageUrl || '') ? `<img src="${esc(d.imageUrl)}" alt="">` : '';
+  fb.then(async f => {
+    const s = await f.getDocs(f.query(f.collection(f.db, 'dishes'), f.where('isActive', '==', true), f.orderBy('createdAt', 'desc'), f.limit(30)));
+    const open = s.docs.map(d => ({ ...d.data(), id: d.id })).filter(d => !at(d) || at(d) >= new Date()).sort((a, b) => (at(a) || Infinity) - (at(b) || Infinity));
+    $('now').hidden = !open.length;
+    $('none').hidden = !!open.length;
+    $('nowList').innerHTML = open.slice(0, 3).map(d => `<li><a href="cook-profile.html?uid=${encodeURIComponent(d.cookUid || '')}&dish=${encodeURIComponent(d.id)}">${photo(d)}<span><b>${esc(d.dishName)}</b><span>${esc(d.cookName)}, ${esc(d.neighborhood)}</span></span></a></li>`).join('');
+  }).catch(e => console.warn('dishes:', e.code || e.message));
+</script>
+
+<div id="cnd-chatbot"></div>
+<script src="widget/chatbot.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function () {});</script>
+<script src="i18n.js"></script>
+<script src="app-shell.js" defer></script>
+<script src="invite.js" defer></script>
+</body>
 </html>

@@ -28,34 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "CookNextDoor",
-    "alternateName": ["邻居厨房", "CookNextDoor新加坡", "CookNextDoor Singapore"],
-    "url": "https://cooknextdoor.org",
-    "logo": "https://cooknextdoor.org/brand_assets/logo.png",
-    "description": "CookNextDoor is a free hyperlocal platform connecting home cooks with hungry neighbours within 1 km in Singapore. Zero commission, self-pickup, direct payment.",
-    "description-zh": "CookNextDoor是一个免费的超本地平台，连接新加坡1公里范围内的家庭厨师与饥饿邻居。零佣金，自取，直接付款。",
-    "inLanguage": ["en", "zh-Hans"],
-    "foundingDate": "2026",
-    "foundingLocation": "Singapore",
-    "areaServed": "Singapore",
-    "address": {
-      "@type": "PostalAddress",
-      "addressCountry": "SG"
-    },
-    "contactPoint": {
-      "@type": "ContactPoint",
-      "contactType": "customer support",
-      "url": "https://cooknextdoor.org/contact.html"
-    },
-    "sameAs": [
-      "https://www.facebook.com/profile.php?id=61570689063836",
-      "https://www.instagram.com/cooknextdoor_org/",
-      "https://www.tiktok.com/@cooknextdoor"
-    ]
-  }
+  {"@context": "https://schema.org", "@type": "Organization", "@id": "https://cooknextdoor.org/#org", "name": "CookNextDoor", "alternateName": ["邻居厨房", "CookNextDoor新加坡", "CookNextDoor Singapore"], "url": "https://cooknextdoor.org", "logo": "https://cooknextdoor.org/brand_assets/logo.png", "foundingDate": "2026", "foundingLocation": "Singapore", "areaServed": "Singapore", "address": {"@type": "PostalAddress", "addressCountry": "SG"}, "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": "https://cooknextdoor.org/contact.html"}, "sameAs": ["https://www.facebook.com/profile.php?id=61570689063836", "https://www.instagram.com/cooknextdoor_org/", "https://www.tiktok.com/@cooknextdoor"], "description": "CookNextDoor is a free platform where home cooks in Singapore offer extra portions to neighbours, usually within 1 km. Buyers reserve on WhatsApp, collect the food themselves and pay the cook directly. There is no delivery and no commission."}
   </script>
   <script type="application/ld+json">{
  "@context": "https://schema.org",
@@ -366,6 +339,7 @@
       <h2 data-t="cookH">Already cooking? Make a few more.</h2>
       <p class="lead" data-t="cookP">List the extra portions from a meal you were making anyway. It's free, and you stop whenever you like.</p>
       <a class="btn btn-lime" href="cook-register.html" data-t="start">Start cooking</a>
+      <p style="margin-top:18px"><a class="link" href="sell-home-cooked-food.html" data-t="cookGuide">Read the rules first</a></p>
     </div>
     <dl>
       <div><dt data-t="c1">0% commission</dt><dd data-t="c1p">Sell a portion for $5 and you receive $5.</dd></div>
@@ -400,7 +374,7 @@
   <div class="wrap">
     <div class="foot">
       <p data-t="foot">Home cooks sharing extra portions with neighbours within 1 km.</p>
-      <div><h3 data-t="fUse">Using CookNextDoor</h3><ul><li><a href="meetup-guide.html" data-t="fGuide">Pickup guide</a></li><li><a href="food-mood.html" data-t="navMood">Food Mood</a></li><li><a href="gear.html" data-t="fGear">Kitchen gear</a></li></ul></div>
+      <div><h3 data-t="fUse">Using CookNextDoor</h3><ul><li><a href="meetup-guide.html" data-t="fGuide">Pickup guide</a></li><li><a href="food-mood.html" data-t="navMood">Food Mood</a></li><li><a href="sell-home-cooked-food.html" data-t="fSell">Sell from home</a></li><li><a href="gear.html" data-t="fGear">Kitchen gear</a></li></ul></div>
       <div><h3 data-t="fAbout">About</h3><ul><li><a href="about.html" data-t="fUs">About us</a></li><li><a href="contact.html" data-t="fContact">Contact</a></li><li><a href="https://www.instagram.com/cooknextdoor_org/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/profile.php?id=61570689063836" target="_blank" rel="noopener">Facebook</a></li></ul></div>
       <div><h3 data-t="fLegal">Legal</h3><ul><li><a href="terms.html" data-t="fTerms">Terms</a></li><li><a href="privacy.html" data-t="fPrivacy">Privacy</a></li><li><a href="cookies.html">Cookies</a></li></ul></div>
     </div>
@@ -427,7 +401,7 @@
       q3:"Is the food safe?", a3:"Cooks here are home cooks, not licensed restaurants, and we don't inspect their kitchens. Message the cook to ask what's in the dish, when it was cooked and how to store it. After pickup, you can leave a review.",
       q4:"Do I need a licence to sell food from home?", a4:"SFA doesn't currently require a licence for home-based food businesses in Singapore, but its food safety rules and limits still apply, and so do HDB or URA home-business rules. Please read them before you list.", a4link:"Read SFA's requirements",
       q5:"What does it cost?", a5:"Nothing. Browsing, reserving and listing are free, and we take no cut of any sale.",
-      endH:"What's your best dish?", foot:"Home cooks sharing extra portions with neighbours within 1 km.", fUse:"Using CookNextDoor", fGuide:"Pickup guide", fGear:"Kitchen gear", fAbout:"About", fUs:"About us", fContact:"Contact", fLegal:"Legal", fTerms:"Terms", fPrivacy:"Privacy"
+      endH:"What's your best dish?", foot:"Home cooks sharing extra portions with neighbours within 1 km.", fUse:"Using CookNextDoor", fGuide:"Pickup guide", fGear:"Kitchen gear", fSell:"Sell from home", cookGuide:"Read the rules first", fAbout:"About", fUs:"About us", fContact:"Contact", fLegal:"Legal", fTerms:"Terms", fPrivacy:"Privacy"
     },
     zh: {
       navFood:"美食", navHow:"如何使用", navCook:"成为家厨", navMood:"食物心情", navNews:"新闻", start:"开始上架",
@@ -445,7 +419,7 @@
       q3:"食物安全吗？", a3:"这里的家厨是普通家庭，不是持牌餐馆，我们也不会检查厨房。请先联系家厨，问清楚食材、烹煮时间和保存方法。取餐后可以留下评价。",
       q4:"在家卖食物需要执照吗？", a4:"新加坡食品局（SFA）目前不要求家庭式食品生意申请执照，但食品安全规定和限制仍然适用，建屋局（HDB）或市建局（URA）的居家生意规定也适用。上架前请先阅读。", a4link:"阅读 SFA 的规定（英文）",
       q5:"需要付费吗？", a5:"不需要。浏览、预留和上架都免费，我们也不从任何交易中抽成。",
-      endH:"您的拿手菜是什么？", foot:"家厨把多煮的几份，分享给一公里内的邻居。", fUse:"使用指南", fGuide:"取餐指南", fGear:"厨房用品", fAbout:"关于", fUs:"关于我们", fContact:"联系我们", fLegal:"条款", fTerms:"使用条款", fPrivacy:"隐私政策"
+      endH:"您的拿手菜是什么？", foot:"家厨把多煮的几份，分享给一公里内的邻居。", fUse:"使用指南", fGuide:"取餐指南", fGear:"厨房用品", fSell:"在家卖菜指南", cookGuide:"先看看规定", fAbout:"关于", fUs:"关于我们", fContact:"联系我们", fLegal:"条款", fTerms:"使用条款", fPrivacy:"隐私政策"
     }
   };
   window.homeT = function (k) {

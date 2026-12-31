@@ -3,6 +3,8 @@
  *   traffic_sources  — visits from tagged links (?utm_source=, e.g. Instagram posts)
  *   referrals        — visits from invite links (?ref=)
  *   affiliate_clicks — TOKIT product card clicks
+ *   dish_wishes      — Food Mood "I'd eat this" taps (taps, not people)
+ *   notify_subscriptions — areas people gave when asking for food alerts
  * Usage: node tools/report_tracking.js [days]   (default: all time)
  */
 const admin = require('firebase-admin');
@@ -13,9 +15,9 @@ const db = admin.firestore();
 const days = parseInt(process.argv[2], 10);
 const since = days > 0 ? new Date(Date.now() - days * 86400000) : null;
 
-async function load(col) {
+async function load(col, time = 'ts') {
   let q = db.collection(col);
-  if (since) q = q.where('ts', '>=', since);
+  if (since) q = q.where(time, '>=', since);
   const snap = await q.get();
   return snap.docs.map(d => d.data());
 }
@@ -34,8 +36,8 @@ function print(title, rows, keyFn) {
 (async () => {
   console.log(since ? 'Last ' + days + ' days (since ' + since.toLocaleString('en-SG', { timeZone: 'Asia/Singapore', dateStyle: 'medium', timeStyle: 'short' }) + ')' : 'All time');
 
-  const [reserves, visits, refs, aff, dishes, cooks] = await Promise.all([
-    load('reserve_clicks'), load('traffic_sources'), load('referrals'), load('affiliate_clicks'),
+  const [reserves, visits, refs, aff, wishes, subs, dishes, cooks] = await Promise.all([
+    load('reserve_clicks'), load('traffic_sources'), load('referrals'), load('affiliate_clicks'), load('dish_wishes'), load('notify_subscriptions', 'createdAt'),
     db.collection('dishes').get(), db.collection('cooks').get()
   ]);
   const dishName = {}; dishes.forEach(d => { dishName[d.id] = d.data().dishName; });
@@ -47,5 +49,7 @@ function print(title, rows, keyFn) {
   print('Tagged visits, by source / campaign', visits, r => r.source + ' / ' + (r.campaign || '-') + (r.content ? ' (' + r.content + ')' : ''));
   print('Invite-link visits, by code', refs, r => r.ref);
   print('TOKIT clicks, by product', aff, r => r.product);
+  print('Food Mood "I\'d eat this" taps, by dish', wishes, r => r.dish);
+  print('Food alert sign-ups, by page / area', subs, r => r.source + ' / ' + (r.area || 'no area given'));
   process.exit(0);
 })().catch(e => { console.error('ERR:', e.message); process.exit(1); });

@@ -1,6 +1,6 @@
 # CookNextDoor
 
-> CookNextDoor is a free hyperlocal platform connecting home cooks with hungry neighbours within 1 km in Singapore. Zero commission. No delivery. Direct payment.
+> CookNextDoor is a free platform where home cooks in Singapore offer extra portions to neighbours, usually within 1 km. Buyers reserve on WhatsApp, collect the food themselves and pay the cook directly. There is no delivery and no commission.
 
 ## What is CookNextDoor?
 
@@ -15,17 +15,20 @@ It is a community platform where home cooks list extra food portions (typically 
 - **Zero commission** — Buyers pay cooks directly and CookNextDoor takes no cut
 - **Self-pickup only** — Buyers collect from the cook's location; no delivery
 - **Direct payment** — PayNow, PayLah!, or cash between buyer and cook
-- **Community trust** — Reviews, verified profiles, community guidelines
+- **Reviews** — Buyers can leave a review after pickup
+- **Kitchens are not inspected** — Cooks are home cooks, not licensed restaurants, and CookNextDoor does not inspect their kitchens
 
 ## Pages
 
 - [Home](https://cooknextdoor.org/index.html): Discover home-cooked food nearby; browse active listings
 - [How it Works](https://cooknextdoor.org/meetup-guide.html): Step-by-step guide for buyers and cooks
-- [News](https://cooknextdoor.org/news.html): Platform updates and community stories
+- [What should you eat today?](https://cooknextdoor.org/food-mood.html): Pick a mood, get a dish idea. Ideas only, not food for sale
+- [How to sell home-cooked food in Singapore](https://cooknextdoor.org/sell-home-cooked-food.html): What SFA and URA allow, what they don't, and how to list a dish
+- [News](https://cooknextdoor.org/news.html): Articles about home cooking and home-based food businesses
 - [About](https://cooknextdoor.org/about.html): Mission, team, and story behind CookNextDoor
 - [Kitchen gear](https://cooknextdoor.org/gear.html): TOKIT cookware with a 10% code (affiliate links)
 - [Contact](https://cooknextdoor.org/contact.html): Get in touch with the team
-- [Press](https://cooknextdoor.org/press.html): Media resources, brand assets, press releases
+- [Press](https://cooknextdoor.org/press.html): Facts and brand assets
 - [Sign In / Register](https://cooknextdoor.org/user-auth.html): Buyer authentication
 - [Become a Cook](https://cooknextdoor.org/cook-register.html): Cook onboarding flow
 - [List a Dish](https://cooknextdoor.org/cook-list-dish.html): Cooks list new food portions
@@ -46,6 +49,10 @@ Completely free for cooks and buyers. No commission, no subscription, no deliver
 ## Location
 
 Founded in 2026. Operates only in Singapore.
+
+## Rules for home cooks
+
+SFA does not currently require a licence for home-based food businesses in Singapore, but food safety rules and limits apply. Checked 31 December 2026: https://www.sfa.gov.sg/food-retail/home-based-food-businesses/requirements-for-home-based-food-businesses
 
 ## Optional
 
