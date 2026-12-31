@@ -575,7 +575,7 @@ Tips:
 
     <div class="info-box" style="margin-top:20px;">
       <span class="icon">📍</span>
-      <span>This listing will be visible to neighbors within <strong>1 km</strong> of your registered address. Your exact address is never shown — only your neighborhood name.</span>
+      <span>Your listing will show on the homepage with your neighborhood name. Your address is never shown.</span>
     </div>
 
     <div class="btn-actions" style="margin-top:8px;">
@@ -583,7 +583,7 @@ Tips:
       <button class="btn-secondary" onclick="goBackFromReview()">← Edit details</button>
     </div>
     <div id="publish-error" style="display:none;background:#FFF0F0;border:2px solid #F87171;border-radius:12px;padding:12px 16px;margin-top:12px;font-size:0.83rem;color:#991B1B;"></div>
-    <p class="terms">By publishing you confirm this food is freshly prepared and safe. You agree to our <a href="meetup-guide.html">Cook Guidelines</a> and <a href="meetup-guide.html">Community Standards</a>.</p>
+    <p class="terms">By publishing you confirm this food is freshly prepared and safe. You agree to the <a href="sell-home-cooked-food.html">rules for selling home-cooked food</a> and our <a href="terms.html">Terms</a>.</p>
   </div>
 
   <!-- ─────────────── STEP 4 — Success ─────────────── -->
@@ -591,13 +591,13 @@ Tips:
     <div class="success-card">
       <div class="success-icon">🎉</div>
       <div class="success-title">Dish is live!</div>
-      <div class="success-sub">Your listing is now visible to neighbors within 1 km. Here's what happens next:</div>
+      <div class="success-sub">Your listing is on the homepage now. Here's what happens next:</div>
       <div class="next-steps">
         <div class="next-step">
           <div class="next-step__icon">📱</div>
           <div>
-            <div class="next-step__title">You'll get notified when someone reserves</div>
-            <div class="next-step__sub">We'll SMS and email you with the buyer's name and pickup time</div>
+            <div class="next-step__title">Neighbors message you on WhatsApp</div>
+            <div class="next-step__sub">Reserve opens a chat to your number, so watch your WhatsApp</div>
           </div>
         </div>
         <div class="next-step">
@@ -1289,8 +1289,8 @@ setDefaultPickup();
       const successSub   = document.querySelector('.success-sub');
       if (successTitle) successTitle.textContent = total > 1 ? `${total} dishes are live! 🎉` : 'Dish is live!';
       if (successSub)   successSub.textContent   = total > 1
-        ? `All ${total} listings are now visible to neighbors within 1 km.`
-        : 'Your listing is now visible to neighbors within 1 km. Here\'s what happens next:';
+        ? `All ${total} listings are on the homepage now.`
+        : 'Your listing is on the homepage now. Here\'s what happens next:';
 
       _dishBatch = [];
       nextStep(3);
