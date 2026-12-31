@@ -1,0 +1,8 @@
+{
+  "name": "cooknextdoor-food-alerts",
+  "private": true,
+  "description": "Emails homepage subscribers when a dish opens. Uses firebase-admin from the parent folder.",
+  "dependencies": {
+    "nodemailer": "^11.4.1"
+  }
+}

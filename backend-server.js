@@ -168,6 +168,38 @@ app.get('/api/health', (req, res) => {
 });
 
 // ============================================================================
+// FOOD ALERT EMAILS: unsubscribe (link is signed by notifier/lib.js)
+// GET shows a button, because mail scanners open links by themselves.
+// POST does it; mail apps' own Unsubscribe button also uses POST.
+// ============================================================================
+
+const alerts = require('./notifier/lib');
+const alertPage = (title, body) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${title}</title>
+<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#F5F0E8;color:#06231D;font:17px/1.6 Arial,sans-serif"><main style="max-width:420px;padding:24px"><h1 style="font-size:28px;line-height:1.2">${title}</h1>${body}</main></body></html>`;
+
+function alertLink(req, res, next) {
+  const e = typeof req.query.e === 'string' ? req.query.e : '';
+  if (alerts.checkSign(e, req.query.s, serviceAccount.private_key)) { req.alertEmail = alerts.normal(e); return next(); }
+  res.status(400).send(alertPage('This link doesn\'t work', '<p>Please use the link in your latest email, or write to service@cooknextdoor.org and we\'ll remove you.</p>'));
+}
+
+app.get('/api/notify/unsubscribe', alertLink, (req, res) => {
+  res.send(alertPage('Stop food alerts?', `<p>We\'ll stop emailing ${alerts.esc(req.alertEmail)} about new food.</p><form method="post"><button style="background:#06231D;color:#F5F0E8;border:0;border-radius:12px;padding:15px 24px;font:bold 16px Arial;cursor:pointer">Stop the emails</button></form>`));
+});
+
+app.post('/api/notify/unsubscribe', alertLink, async (req, res) => {
+  try {
+    const all = await db.collection('notify_subscriptions').get();
+    const mine = all.docs.filter(d => alerts.normal(d.data().email) === req.alertEmail);
+    await Promise.all(mine.map(d => d.ref.update({ unsubscribedAt: admin.firestore.FieldValue.serverTimestamp() })));
+    res.send(alertPage('Done', '<p>You won\'t get any more food alerts. You can sign up again at <a href="https://cooknextdoor.org" style="color:inherit">cooknextdoor.org</a>.</p>'));
+  } catch (err) {
+    console.error('unsubscribe failed:', err.message);
+    res.status(500).send(alertPage('That didn\'t work', '<p>Please try again, or write to service@cooknextdoor.org.</p>'));
+  }
+});
+
+// ============================================================================
 // INSTAGRAM FEED (read-only proxy — keeps the Meta access token server-side)
 // ============================================================================
 
