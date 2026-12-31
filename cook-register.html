@@ -987,7 +987,8 @@
       }).catch(() => {});
       // Re-sync profile to Firestore server (in case it was only saved to local IndexedDB)
       try {
-        await setDoc(doc(db, 'cooks', user.uid), { ...data, _syncedAt: serverTimestamp() }, { merge: true });
+        const { email, block, street, postal, pickupInstructions, ...publicData } = data;
+        await setDoc(doc(db, 'cooks', user.uid), { ...publicData, _syncedAt: serverTimestamp() }, { merge: true });
         waitForPendingWrites(db).catch(() => {});
       } catch (syncErr) { console.warn('Profile sync:', syncErr); }
       // Show active / inactive status
@@ -1141,16 +1142,25 @@
       const prefix         = el('inp-phone-prefix') ? el('inp-phone-prefix').value.replace(/[^+\d]/g,'') : '+65';
       const phone          = (prefix + ' ' + (el('inp-phone-number')?.value || '')).trim();
 
-      const data = {
-        uid,
-        cookName:           el('inp-cookname')?.value || '',
+      // Kept in cooks_private/{uid}: only the cook and an admin can read it.
+      // Everything in cooks/{uid} is public, so none of this may go there.
+      const privateData = {
         email:              user.email || el('inp-email')?.value || '',
-        phone,
         block:              el('inp-block')?.value || '',
         street:             el('inp-street')?.value || '',
         postal:             el('inp-postal')?.value || '',
-        neighborhood:       el('inp-neighborhood')?.value || '',
         pickupInstructions: el('inp-pickup')?.value || '',
+        ...(window._cndLat && window._cndLng ? { lat: window._cndLat, lng: window._cndLng } : {}),
+        updatedAt:          serverTimestamp(),
+      };
+      // Public map position: snapped to a grid of about 500 m, so it shows the area, not the block
+      const areaOnly = v => Math.round(v * 200) / 200;
+
+      const data = {
+        uid,
+        cookName:           el('inp-cookname')?.value || '',
+        phone,
+        neighborhood:       el('inp-neighborhood')?.value || '',
         categories,
         dietary,
         mealTimes,
@@ -1165,7 +1175,7 @@
         hasFoodPhotos:      (document.getElementById('foodThumbs')?.children.length || 0) > 0,
         isActive:           true,
         updatedAt:          serverTimestamp(),
-        ...(window._cndLat && window._cndLng ? { lat: window._cndLat, lng: window._cndLng } : {}),
+        ...(window._cndLat && window._cndLng ? { lat: areaOnly(window._cndLat), lng: areaOnly(window._cndLng) } : {}),
         ...(window._chefPhotoUrl ? { profilePhotoUrl: window._chefPhotoUrl } : {}),
       };
       // Only set createdAt on first save (merge won't overwrite existing value
@@ -1176,6 +1186,8 @@
 
       // setDoc with offline persistence resolves immediately from local cache
       await setDoc(doc(db, 'cooks', uid), data, { merge: true });
+      setDoc(doc(db, 'cooks_private', uid), privateData, { merge: true })
+        .catch(e => console.warn('[submitProfile] private details not saved:', e.code || e.message));
       console.log('[submitProfile] ✅ Written to local cache — waiting for server sync…');
 
       // Wire "View live profile" link and go to success screen NOW

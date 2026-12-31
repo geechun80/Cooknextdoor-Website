@@ -163,7 +163,12 @@
       getDocs(query(collection(db, 'appeals'), where('status', '==', 'pending')))
     ]);
 
-    const cooks = cooksSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+    // Emails live in cooks_private, which only the admin claim can list
+    const emails = {};
+    try {
+      (await getDocs(collection(db, 'cooks_private'))).forEach(d => { emails[d.id] = d.data().email; });
+    } catch (e) { console.warn('cooks_private:', e.code || e.message); }
+    const cooks = cooksSnap.docs.map(d => ({ id: d.id, ...d.data(), email: emails[d.id] }));
     const flagged = cooks.filter(c => (c.badReviewCount || 0) >= 1).sort((a,b) => (b.badReviewCount||0) - (a.badReviewCount||0));
     const appeals = appealsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
 

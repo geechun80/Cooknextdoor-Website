@@ -1963,7 +1963,6 @@
           </div>`
         ).join('');
         const moreCount = c.dishes.length > 3 ? `<div style="font-size:0.75rem;color:#888;padding-top:4px;">+${c.dishes.length - 3} more dish${c.dishes.length - 3 > 1 ? 'es' : ''}</div>` : '';
-        const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lng}`;
 
         const popup = L.popup({ maxWidth: 260, className: 'cook-popup' }).setContent(`
           <div style="font-family:'Poppins',sans-serif;padding:4px 2px;">
@@ -1972,7 +1971,6 @@
             <div style="margin-bottom:10px;">${dishList}${moreCount}</div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <a href="cook-profile.html?uid=${uid}" style="flex:1;background:#E3EF26;color:#06231D;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.75rem;padding:7px 10px;border-radius:8px;text-decoration:none;text-align:center;">View listings</a>
-              <a href="${directionsUrl}" target="_blank" rel="noopener" style="flex:1;background:#06231D;color:#fff;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.75rem;padding:7px 10px;border-radius:8px;text-decoration:none;text-align:center;">🗺️ Directions</a>
             </div>
           </div>`);
 
@@ -2481,7 +2479,7 @@
     const lng = parseFloat(localStorage.getItem('cnd_lng'));
     if (lat && lng && d.lat && d.lng) {
       const km = haversine(lat, lng, d.lat, d.lng);
-      return km < 1 ? Math.round(km * 1000) + ' m' : km.toFixed(1) + ' km';
+      return km < 1 ? '< 1 km' : '~' + Math.round(km) + ' km';  // cook positions are approximate
     }
     return d.neighborhood || 'Nearby';
   }
